@@ -31,7 +31,7 @@
 
 [36] OpenAI. [Codex Memories](https://developers.openai.com/codex/memories) и [Dreaming для ChatGPT](https://openai.com/index/chatgpt-memory-dreaming/).
 
-[37] OpenAI. Codex 0.173.0, извлечение, консолидация и добавление памяти в контекст. Коммит fcff6f6. https://github.com/openai/codex/tree/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/memories/write и https://github.com/openai/codex/tree/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/ext/memories
+[37] OpenAI. Codex 0.173.0. [Фазы записи обоих поколений](https://github.com/openai/codex/tree/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/memories/write), [извлечение из потока](https://github.com/openai/codex/blob/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/memories/write/templates/memories/stage_one_system_v2.md), [консолидация](https://github.com/openai/codex/blob/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/memories/write/templates/memories/consolidation_v2.md), [загрузка сводки](https://github.com/openai/codex/blob/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/ext/memories/src/prompts.rs#L31-L63), [роль сообщения](https://github.com/openai/codex/blob/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/ext/memories/src/extension.rs#L56-L103) и [правила чтения](https://github.com/openai/codex/blob/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/ext/memories/templates/memories/read_path_v2.md).
 
 [38] OpenAI. Codex 0.173.0, [конфигурация памяти](https://github.com/openai/codex/blob/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/config/src/types.rs#L58-L63) и [исполнение отбора](https://github.com/openai/codex/blob/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/state/src/runtime/memories.rs).
 
@@ -39,9 +39,9 @@
 
 [40] Anthropic. [Dreams в Managed Agents](https://platform.claude.com/docs/en/managed-agents/dreams), [права подключения хранилища](https://platform.claude.com/docs/en/managed-agents/memory#attach-a-memory-store-to-a-session) и [обсуждение фонового режима Claude Code](https://github.com/anthropics/claude-code/issues/39135).
 
-[41] OpenClaw. Memory architecture. https://docs.openclaw.ai/concepts/memory-architecture
+[41] OpenClaw. [Слои памяти и пути чтения](https://github.com/openclaw/openclaw/blob/03019c2831f552a86d3ed0b976a0bbe83ba20e41/docs/concepts/memory-architecture.md), коммит 03019c2.
 
-[42] OpenClaw. [Dreaming](https://docs.openclaw.ai/concepts/dreaming) и [происхождение памяти](https://docs.openclaw.ai/concepts/memory-provenance).
+[42] OpenClaw. [Фазы Dreaming](https://docs.openclaw.ai/concepts/dreaming), [учёт происхождения и пределы удаления](https://github.com/openclaw/openclaw/blob/03019c2831f552a86d3ed0b976a0bbe83ba20e41/docs/concepts/memory-provenance.md) и [тест допуска записи к продвижению](https://github.com/openclaw/openclaw/blob/03019c2831f552a86d3ed0b976a0bbe83ba20e41/extensions/memory-core/src/short-term-promotion-provenance.test.ts#L110).
 
 [43] Nous Research. Hermes Agent. [Память](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), [фоновая проверка](https://hermes-agent.nousresearch.com/docs/user-guide/features/codex-app-server-runtime#self-improvement-loop-memory--skill-nudges), [Curator](https://hermes-agent.nousresearch.com/docs/user-guide/features/curator), [hermes-dreaming](https://hermes-agent.nousresearch.com/marketplace/hermes-dreaming).
 
@@ -55,11 +55,11 @@
 
 [48] OWASP. Top 10 for Agentic Applications, ASI06 Memory & Context Poisoning. https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/
 
-[49] Nous Research. Hermes Agent v0.23.6. [Релиз](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6), [память](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/website/docs/user-guide/features/memory.md), [инициализация](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/agent_init.py#L1125-L1201), [проверка при загрузке](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/tools/memory_tool_store.py#L223-L258), [обновление промпта](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/system_prompt.py#L850-L868), [вызов при компактизации](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/conversation_compression.py#L2996-L3034).
+[49] Nous Research. Hermes Agent v0.23.6. [Релиз](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6), [память](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/website/docs/user-guide/features/memory.md), [инициализация](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/agent_init.py#L1125-L1201), [проверка при загрузке](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/tools/memory_tool_store.py#L223-L258), [обновление промпта](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/system_prompt.py#L850-L868), [вызов при компактизации](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/conversation_compression.py#L2996-L3034), [изоляция фонового прохода](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/background_review.py#L1097-L1115).
 
 [50] Nous Research. [Сессии](https://hermes-agent.nousresearch.com/docs/user-guide/sessions), [хранение](https://hermes-agent.nousresearch.com/docs/developer-guide/session-storage), [компактизация](https://hermes-agent.nousresearch.com/docs/developer-guide/context-compression-and-caching), [контекст проекта](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files), [профили](https://hermes-agent.nousresearch.com/docs/user-guide/profiles).
 
-[51] Nous Research и Hindsight. [Провайдеры](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers), [Honcho](https://hermes-agent.nousresearch.com/docs/user-guide/features/honcho), [интеграция Hindsight](https://hindsight.ai/oss/sdks/integrations/hermes), [интерфейс движка контекста](https://hermes-agent.nousresearch.com/docs/developer-guide/context-engine-plugin).
+[51] Nous Research и Hindsight. [Провайдеры](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers), [Honcho](https://hermes-agent.nousresearch.com/docs/user-guide/features/honcho), [интеграция Hindsight](https://hindsight.ai/oss/sdks/integrations/hermes), [интерфейс движка контекста](https://hermes-agent.nousresearch.com/docs/developer-guide/context-engine-plugin), [методы провайдера](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/memory_provider.py#L140-L163), [сборка текстового сообщения](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/turn_context.py#L115-L137) и [событие записи](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/memory_provider.py#L226-L234).
 
 [52] Hermes Agent. [Навыки](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills), [Memory Wiki](https://github.com/NousResearch/hermes-official-plugins/tree/main/memory-wiki), [LLM Wiki](https://github.com/NousResearch/hermes-agent/tree/v0.23.6/optional-skills/research/llm-wiki), [LCM-X](https://hermes-agent.nousresearch.com/docs/plugins/hermes-lcm-x), [траектории](https://hermes-agent.nousresearch.com/docs/developer-guide/trajectory-format).
 
@@ -77,9 +77,9 @@
 
 [59] Hindsight. [Демонстрационная статья ACL](https://aclanthology.org/2026.acl-demo.27/), [API](https://hindsight.ai/oss/developer/api/memories), [тесты инвалидации](https://github.com/hindsightai/hindsight/blob/75a7b99b197596afaad617a876341f6ea1114f5c/hindsight-api-slim/tests/test_observation_invalidation.py).
 
-[60] Zep и Graphiti. [Статья](https://arxiv.org/abs/2501.13956), [снимок Graphiti](https://github.com/getzep/graphiti/tree/736cc2a1bf96a375242c94d2642b5ecb1b1fe1e2).
+[60] Zep и Graphiti. [Статья](https://arxiv.org/abs/2501.13956), [удаление эпизода в Graphiti](https://github.com/getzep/graphiti/blob/736cc2a1bf96a375242c94d2642b5ecb1b1fe1e2/graphiti_core/graphiti.py#L2663-L2734).
 
-[61] LongMemEval и LoCoMo. [Статья LongMemEval](https://arxiv.org/abs/2410.10813), [набор LongMemEval](https://github.com/xiaowu0162/LongMemEval), [статья LoCoMo](https://aclanthology.org/2024.acl-long.747/), [набор LoCoMo](https://github.com/snap-research/locomo).
+[61] LongMemEval и LoCoMo. [Статья LongMemEval](https://arxiv.org/abs/2410.10813), [разметка LongMemEval](https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/README.md#L75-L88), [оценка поиска](https://github.com/xiaowu0162/LongMemEval/blob/9e0b455f4ef0e2ab8f2e582289761153549043fc/README.md#L206), [статья LoCoMo](https://aclanthology.org/2024.acl-long.747/), [набор LoCoMo](https://github.com/snap-research/locomo).
 
 [62] MemoryAgentBench. [Статья](https://arxiv.org/abs/2507.05257), [код и данные](https://github.com/HUST-AI-HYZ/MemoryAgentBench).
 
