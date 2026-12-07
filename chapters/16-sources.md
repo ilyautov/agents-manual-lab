@@ -24,6 +24,36 @@
 [32] Cemri M., Pan M. Z., Yang S. et al. Why Do Multi-Agent LLM Systems Fail? NeurIPS, 2025. arXiv:2503.13657. DOI:10.52202/085713-4082.
 
 [33] Liu N. F. et al. Lost in the Middle: How Language Models Use Long Contexts. 2023. arXiv:2307.03172.
+
+[34] Sumers T. R. et al. Cognitive Architectures for Language Agents. 2023. arXiv:2309.02427.
+
+[35] OpenAI. [Codex App Server](https://learn.chatgpt.com/docs/app-server) и [руководство по AGENTS.md](https://developers.openai.com/codex/guides/agents-md).
+
+[36] OpenAI. [Codex Memories](https://developers.openai.com/codex/memories) и [Dreaming для ChatGPT](https://openai.com/index/chatgpt-memory-dreaming/).
+
+[37] OpenAI. Codex 0.173.0, извлечение, консолидация и добавление памяти в контекст. Коммит fcff6f6. https://github.com/openai/codex/tree/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/memories/write и https://github.com/openai/codex/tree/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/ext/memories
+
+[38] OpenAI. Codex 0.173.0, [конфигурация памяти](https://github.com/openai/codex/blob/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/config/src/types.rs#L58-L63) и [исполнение отбора](https://github.com/openai/codex/blob/fcff6f6317b59220fa4a928b10c8f75cc706960d/codex-rs/state/src/runtime/memories.rs).
+
+[39] Anthropic. Claude Code. [Память](https://code.claude.com/docs/en/memory), [контекст](https://code.claude.com/docs/en/context-window), [навыки](https://code.claude.com/docs/en/skills), [субагенты](https://code.claude.com/docs/en/sub-agents), [права](https://code.claude.com/docs/en/permissions), [журнал версий](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md).
+
+[40] Anthropic. [Dreams в Managed Agents](https://platform.claude.com/docs/en/managed-agents/dreams), [права подключения хранилища](https://platform.claude.com/docs/en/managed-agents/memory#attach-a-memory-store-to-a-session) и [обсуждение фонового режима Claude Code](https://github.com/anthropics/claude-code/issues/39135).
+
+[41] OpenClaw. Memory architecture. https://docs.openclaw.ai/concepts/memory-architecture
+
+[42] OpenClaw. [Dreaming](https://docs.openclaw.ai/concepts/dreaming) и [происхождение памяти](https://docs.openclaw.ai/concepts/memory-provenance).
+
+[43] Nous Research. Hermes Agent. [Память](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory), [фоновая проверка](https://hermes-agent.nousresearch.com/docs/user-guide/features/codex-app-server-runtime#self-improvement-loop-memory--skill-nudges), [Curator](https://hermes-agent.nousresearch.com/docs/user-guide/features/curator), [hermes-dreaming](https://hermes-agent.nousresearch.com/marketplace/hermes-dreaming).
+
+[44] Letta. [MemFS](https://docs.letta.com/concepts/memfs), [Dreaming](https://docs.letta.com/configuration/memory#dreaming) и [V1 SDK](https://docs.letta.com/v1-sdk).
+
+[45] Zep. Граф v4. [Факты](https://help.getzep.com/facts), [получение контекста](https://help.getzep.com/v4/retrieving-context), [удаление](https://help.getzep.com/v4/deleting-data-from-the-graph), [хранение](https://help.getzep.com/v4/context-retention), [безопасность](https://help.getzep.com/v4/memory-security).
+
+[46] LangChain. LangGraph JS, Add memory. https://docs.langchain.com/oss/javascript/langgraph/add-memory
+
+[47] Lin K. et al. Sleep-time Compute: Beyond Inference Scaling at Test-time. 2025. arXiv:2504.13171.
+
+[48] OWASP. Top 10 for Agentic Applications, ASI06 Memory & Context Poisoning. https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/
 :::
 
 ## Надёжность распределённых систем
