@@ -41,6 +41,7 @@
     "release:feedback": "node labs/release-engineer/feedback.ts",
     "release:state": "node labs/release-state/run.ts",
     "eval:judge": "node labs/eval-methods/judge.ts",
-    "release:incident": "node labs/release-incident/run.ts"
+    "release:incident": "node labs/release-incident/run.ts",
+    "release:security": "node labs/release-security/run.ts"
   }
 }

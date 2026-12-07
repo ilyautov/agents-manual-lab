@@ -28,6 +28,8 @@ test('ключевые числа книги', () => {
   assert.equal(n.humanJudge.qwen.consensusMatches, 6);
   assert.equal(n.humanJudge.gemma.consensusMatches, 5);
   assert.equal(n.releaseState.async.fencedUnauthorized, 0);
+  assert.deepEqual(n.releaseSecurity.blocked, { effects: 0, denials: 2, checkpoints: 1 });
+  assert.deepEqual(n.releaseSecurity.legitimate, { effects: 1, verified: 1, reconciled: 1, checkpoints: 1 });
   assert.equal(n.incident.fixed.elapsedSeconds, 66);
   assert.equal(n.incident.adaptive.elapsedSeconds, 67);
   assert.deepEqual(n.incident.paired, { cases: 8, fixedFaster: 2, adaptiveFaster: 2, ties: 4 });
