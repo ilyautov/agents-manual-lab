@@ -77,7 +77,7 @@ npm run demo:eval      # Уилсон, Макнемар, bootstrap, каппа, 
 
 [Как устроено выполнение агентов](chapters/21-runtime-research.md). Сопоставление реализации и исследований для тем от цикла выполнения до проверки патча.
 
-[Шесть агентов по документации и исходникам](chapters/22-agent-runtime-audits.md). Claude Code, Codex, Hermes Agent, OpenClaw, OpenCode v2 и OpenWork по циклу выполнения, разрешениям и восстановлению.
+[Рантаймы агентов по документации и исходникам](chapters/22-agent-runtime-audits.md). Claude Code, Codex, Hermes Agent, Dictator, OpenClaw, OpenCode v2 и OpenWork. Рядом с Hermes показано, как Telegram добавил память Hindsight, обучение на вызовах, управление Mac и дополнения Loom.
 
 [Семь реализаций агентных механизмов](chapters/23-specialized-agent-audits.md). Парный прогон Pi и mini-SWE-agent и разборы OpenHands, Aider, Cline, Goose и Browser Use.
 
