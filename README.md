@@ -76,6 +76,8 @@ npm run demo:eval      # Уилсон, Макнемар, bootstrap, каппа, 
 
 [Шесть агентов по документации и исходникам](chapters/22-agent-runtime-audits.md). Claude Code, Codex, Hermes Agent, OpenClaw, OpenCode v2 и OpenWork по циклу выполнения, разрешениям и восстановлению.
 
+[Семь реализаций агентных механизмов](chapters/23-specialized-agent-audits.md). Парный прогон Pi и mini-SWE-agent и разборы OpenHands, Aider, Cline, Goose и Browser Use.
+
 [Итоговый практикум по сверке счёта](labs/invoice-transfer/README.md) проверяет, можно ли передать счёт на согласование.
 
 ### Что здесь моделируется честно, а что нет
