@@ -1,0 +1,227 @@
+{
+  "dataset": "lmsys/mt_bench_human_judgments",
+  "split": "human",
+  "license": "CC-BY-4.0",
+  "attribution": "Zheng et al., LMSYS, MT-Bench Human Judgments",
+  "upstream": "https://huggingface.co/datasets/lmsys/mt_bench_human_judgments/blob/f7d2896d2cc5d80f8b55c2bbc722613555233c25/data/human-00000-of-00001-25f4910818759289.parquet",
+  "paper": "https://arxiv.org/abs/2306.05685",
+  "revision": "f7d2896d2cc5d80f8b55c2bbc722613555233c25",
+  "parquetSha256": "4877bc46a40929f4082c3c79593700fb897b1d6c7f4c473032694a01322f5769",
+  "selection": {
+    "questionIds": [
+      82,
+      86,
+      101,
+      105,
+      112,
+      155
+    ],
+    "turn": 1,
+    "pair": "Most distinct human judges per question, then lexical order of the two model names.",
+    "transformations": "Retained the first user message and first assistant message only. Mapped the pair to lexically sorted model IDs, reoriented human votes. Identical repeat votes from one judge are counted once."
+  },
+  "rows": [
+    {
+      "questionId": 82,
+      "turn": 1,
+      "models": [
+        "claude-v1",
+        "gpt-4"
+      ],
+      "question": "Draft a professional email seeking your supervisor's feedback on the 'Quarterly Financial Report' you prepared. Ask specifically about the data analysis, presentation style, and the clarity of conclusions drawn. Keep the email short and to the point.",
+      "answers": [
+        "Here is a draft:\n\nDear [Supervisor's name], \n\nI have finalized the Quarterly Financial Report for the department. Before distributing it further, I wanted to seek your feedback and input on the report. Specifically:\n\n1. Are the data analysis and insights in the report clear and impactful? Have I drawn the right conclusions from the financial numbers?\n\n2. Is the presentation style, including charts, tables, and visuals effective in conveying the key highlights? \n\n3. Are the conclusions and recommendations articulated clearly and persuasively based on the analysis? \n\nPlease let me know if you have any feedback or suggestions for improvement. I am happy to revise the report before sharing it with the wider team.\n\nThank you,\n[Your name]",
+        "Subject: Request for Feedback on Quarterly Financial Report\n\nDear [Supervisor's Name],\n\nI hope this email finds you well. I have recently completed the Quarterly Financial Report and would greatly appreciate your valuable feedback to ensure its accuracy and effectiveness.\n\nIn particular, I am seeking your insights on the following aspects of the report:\n\n1. Data Analysis: Are the methods and metrics used appropriate and comprehensive? Do the financial trends and patterns accurately reflect our current financial situation?\n\n2. Presentation Style: Is the report visually appealing and easy to understand? Are the charts, graphs, and tables effectively communicating the key financial data?\n\n3. Clarity of Conclusions: Are the conclusions drawn from the analysis clear, concise, and actionable? Do they provide adequate guidance for decision-making and strategic planning?\n\nI have attached the report to this email for your convenience. Your feedback will greatly help me improve the quality of the report and ensure it effectively conveys the necessary information to the team and other stakeholders.\n\nPlease let me know if you have any questions or need any additional information. I would be grateful if you could provide your feedback by [deadline], as this will allow me ample time to make any necessary revisions before the report is circulated.\n\nThank you in advance for your time and valuable insights.\n\nBest regards,\n\n[Your Name]\n[Your Designation]"
+      ],
+      "votes": [
+        {
+          "judge": "author_5",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_2",
+          "winner": "a"
+        },
+        {
+          "judge": "expert_28",
+          "winner": "a"
+        },
+        {
+          "judge": "expert_40",
+          "winner": "a"
+        },
+        {
+          "judge": "expert_50",
+          "winner": "a"
+        }
+      ]
+    },
+    {
+      "questionId": 86,
+      "turn": 1,
+      "models": [
+        "alpaca-13b",
+        "gpt-3.5-turbo"
+      ],
+      "question": "Write a descriptive paragraph about a bustling marketplace, incorporating sensory details such as smells, sounds, and visual elements to create an immersive experience for the reader.",
+      "answers": [
+        "The marketplace was a hub of activity, bustling with people, animals, and goods. The air was filled with a cacophony of loud voices, the bleating of sheep, and the barking of dogs. Visual stimuli were everywhere, with bright colors, elaborate fabrics, and intricate designs adorning the stalls. The smell of spices, fruits, and animals permeated the area, creating an atmosphere that was both exotic and inviting.",
+        "The bustling marketplace was a riot of colors and sounds that assaulted the senses from every direction. The pungent smell of freshly ground spices mingled with the sweet aroma of freshly baked bread, while the tangy scent of citrus fruits competed with the earthy aroma of potted plants. The air was alive with the chatter of vendors haggling with customers, the clinking of coins as they changed hands, and the constant hum of activity. The narrow alleys were packed with people, all jostling for space as they squeezed past each other to get a better look at the wares on display. Everywhere you looked, there was something to catch your eye – from the brightly colored fabrics draped over stalls to the glittering jewels and trinkets glittering in the sunlight. The whole scene was a dizzying, intoxicating whirlwind of sights, sounds, and smells that left you feeling simultaneously exhilarated and overwhelmed."
+      ],
+      "votes": [
+        {
+          "judge": "author_0",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_24",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_6",
+          "winner": "b"
+        }
+      ]
+    },
+    {
+      "questionId": 101,
+      "turn": 1,
+      "models": [
+        "claude-v1",
+        "llama-13b"
+      ],
+      "question": "Imagine you are participating in a race with a group of people. If you have just overtaken the second person, what's your current position? Where is the person you just overtook?",
+      "answers": [
+        "If I have just overtaken the second person, that means:\n\n- I was previously in third position\n- I have now moved up to second position\n- The person I overtook was previously in second position, but is now in third position\n\nSo:\n\nMy current position: Second \nThe position of the person I just overtook: Third",
+        "You are in first place. The person you just overtook is in second place."
+      ],
+      "votes": [
+        {
+          "judge": "expert_14",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_22",
+          "winner": "a"
+        },
+        {
+          "judge": "expert_38",
+          "winner": "a"
+        }
+      ]
+    },
+    {
+      "questionId": 105,
+      "turn": 1,
+      "models": [
+        "gpt-3.5-turbo",
+        "gpt-4"
+      ],
+      "question": "Read the below passage carefully and answer the questions with an explanation:\nAt a small company, parking spaces are reserved for the top executives: CEO, president, vice president, secretary, and treasurer with the spaces lined up in that order. The parking lot guard can tell at a glance if the cars are parked correctly by looking at the color of the cars. The cars are yellow, green, purple, red, and blue, and the executives' names are Alice, Bert, Cheryl, David, and Enid.\n* The car in the first space is red.\n* A blue car is parked between the red car and the green car.\n* The car in the last space is purple.\n* The secretary drives a yellow car.\n* Alice's car is parked next to David's.\n* Enid drives a green car.\n* Bert's car is parked between Cheryl's and Enid's.\n* David's car is parked in the last space.\nQuestion: What is the name of the secretary?",
+      "answers": [
+        "The name of the secretary is David. This can be determined from the fact that the car in the last space is David's and the secretary drives a yellow car. Therefore, David must be the secretary since his car is parked in the last space and the car parked next to Alice's (who is not the secretary) is Enid's green car.",
+        "The name of the secretary is Cheryl.\n\nExplanation:\n1. The car in the first space is red (CEO).\n2. A blue car is parked between the red car and the green car.\n3. The car in the last space is purple (David).\n4. The secretary drives a yellow car.\n5. Alice's car is parked next to David's.\n6. Enid drives a green car.\n7. Bert's car is parked between Cheryl's and Enid's.\n\nFrom the information given, we can deduce the following:\n- David's car is purple and parked in the last space, so he is the treasurer.\n- Enid drives a green car, so she is not the secretary.\n- Alice's car is parked next to David's, so her car is blue and she is the vice president.\n- Bert's car is parked between Cheryl's and Enid's, so his car is yellow and he is the secretary.\n- Since Bert's car is yellow, Cheryl's car must be the remaining color, which is red, and she is the CEO.\n\nHowever, we made an error in the above explanation. The correct explanation is as follows:\n\n- The first space has a red car, so Cheryl is the CEO.\n- The last space has a purple car, so David is the treasurer.\n- Enid drives a green car, so she is not the secretary.\n- Alice's car is parked next to David's, so her car is blue and she is the vice president.\n- Bert's car is parked between Cheryl's and Enid's, so he is the president.\n- The secretary drives a yellow car, which leaves Cheryl as the secretary."
+      ],
+      "votes": [
+        {
+          "judge": "author_3",
+          "winner": "tie"
+        },
+        {
+          "judge": "author_4",
+          "winner": "tie"
+        },
+        {
+          "judge": "expert_24",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_45",
+          "winner": "tie"
+        }
+      ]
+    },
+    {
+      "questionId": 112,
+      "turn": 1,
+      "models": [
+        "llama-13b",
+        "vicuna-13b-v1.2"
+      ],
+      "question": "A tech startup invests $8000 in software development in the first year, and then invests half of that amount in software development in the second year.\nWhat's the total amount the startup invested in software development over the two years?",
+      "answers": [
+        "The startup invested $16,000 in software development over the two years.",
+        "The startup invested $8000 in software development in the first year and then invested half of that amount in the second year. So, the amount invested in the second year was $4000.\n\nThe total amount invested in software development over the two years is $8000 + $4000 = $12,000."
+      ],
+      "votes": [
+        {
+          "judge": "author_6",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_0",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_17",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_32",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_40",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_44",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_48",
+          "winner": "b"
+        }
+      ]
+    },
+    {
+      "questionId": 155,
+      "turn": 1,
+      "models": [
+        "gpt-3.5-turbo",
+        "vicuna-13b-v1.2"
+      ],
+      "question": "Share ideas for adapting art masterpieces into interactive experiences for children. List 5 specific artworks and associated ideas.",
+      "answers": [
+        "Sure, here are some ideas for adapting art masterpieces into interactive experiences for children:\n\n1. \"Starry Night\" by Vincent van Gogh: Create a digital interactive experience where children can explore the painting and learn about the different elements in it. They can click on the stars to learn about constellations, click on the buildings to learn about architecture, and click on the trees to learn about different types of foliage.\n\n2. \"The Great Wave off Kanagawa\" by Hokusai: Create a virtual reality experience where children can feel like they are surfing on the wave. They can learn about the history of the painting and the significance of the wave in Japanese culture.\n\n3. \"Mona Lisa\" by Leonardo da Vinci: Create a scavenger hunt where children have to find hidden objects in the painting. They can learn about the symbolism in the painting and the history of the Mona Lisa.\n\n4. \"The Persistence of Memory\" by Salvador Dali: Create a puzzle game where children have to rearrange the melting clocks to match the original painting. They can learn about surrealism and the meaning behind the painting.\n\n5. \"The Scream\" by Edvard Munch: Create an augmented reality experience where children can see the painting come to life. They can learn about the emotions behind the painting and the history of the artist.",
+        "Sure, here are five ideas for adapting art masterpieces into interactive experiences for children:\n\n1. \"The Starry Night\" by Vincent van Gogh - Create a virtual reality experience where children can explore the night sky and see the stars and constellations as van Gogh saw them. They can also create their own starry night scenes using different colors and brush strokes.\n2. \"The Persistence of Memory\" by Salvador Dali - Create a sensory experience where children can touch, feel, and smell different objects to explore the surrealist themes of Dali's painting. They can also create their own surreal landscapes using different materials and textures.\n3. \"The Scream\" by Edvard Munch - Create an interactive painting where children can use different colors and brush strokes to scream and express their emotions. They can also learn about the emotional context of Munch's painting and discuss their own feelings in a safe and supportive environment.\n4. \"The Last Supper\" by Leonardo da Vinci - Create a virtual reality experience where children can explore the Last Supper scene and interact with the disciples and Jesus. They can also learn about the historical and cultural context of the painting and discuss the themes of betrayal, forgiveness, and redemption.\n5. \"Night and Fog\" by Alain Resnais - Create a documentary film where children can learn about the Holocaust and the impact of the concentration camps on survivors and their families. The film can use archival footage and interviews to explore the themes of memory, trauma, and survival, and children can discuss their own feelings and questions in a supportive environment."
+      ],
+      "votes": [
+        {
+          "judge": "author_4",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_21",
+          "winner": "b"
+        },
+        {
+          "judge": "expert_24",
+          "winner": "tie"
+        },
+        {
+          "judge": "expert_43",
+          "winner": "a"
+        },
+        {
+          "judge": "expert_6",
+          "winner": "a"
+        },
+        {
+          "judge": "expert_7",
+          "winner": "tie"
+        }
+      ]
+    }
+  ]
+}

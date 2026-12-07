@@ -49,3 +49,8 @@ test('кандидат заблокирован, исправление допу
   assert.deepEqual(replayRelease().versions.map(({ decision }) => decision), ['block', 'allow-shadow']);
   assert.deepEqual(portableNumbers(), { cases: 2, candidatePassed: 0, fixedPassed: 2 });
 });
+
+test('последний документ о соседнем событии не даёт правильного ответа', () => {
+  const { latestControl } = replayRelease();
+  assert.deepEqual(latestControl.map(({ result }) => result), ['wrong-date', 'wrong-date']);
+});

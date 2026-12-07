@@ -1,4 +1,4 @@
-/** Глава 11: трасса из спанов, поиск причины сбоя, перцентили времени ответа. */
+/** Глава 11: трасса из спанов, сигналы об ошибке, перцентили времени ответа. */
 import { mulberry32, normal } from './util.ts';
 
 export interface Span {
@@ -34,16 +34,16 @@ export class Tracer {
   }
 }
 
-/**
- * Причина сбоя: среди спанов с ошибкой берём тот, у которого нет дочерних спанов с ошибкой,
- * и из таких самый ранний по окончанию. Родители с ошибкой только пересказывают её.
- */
-export function rootCause(spans: Span[]): Span | null {
+/** Самый ранний ошибочный спан без ошибочного непосредственного потомка. */
+export function firstErrorLeaf(spans: Span[]): Span | null {
   const errors = spans.filter((s) => s.status === 'error');
   const leaves = errors.filter((e) => !errors.some((c) => c.parentId === e.id));
   leaves.sort((a, b) => a.endMs - b.endMs);
   return leaves.length > 0 ? leaves[0] : null;
 }
+
+/** @deprecated Историческое имя эвристики. Используйте firstErrorLeaf для сигнала об ошибке. */
+export const rootCause = firstErrorLeaf;
 
 export function pathTo(spans: Span[], id: string): string[] {
   const names: string[] = [];

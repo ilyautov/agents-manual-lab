@@ -36,25 +36,57 @@ export function mcnemarExact(b: number, c: number): number {
   return Math.min(1, (2 * tail) / 2 ** n);
 }
 
-/** Парный bootstrap-интервал разницы долей успеха B − A (перцентильный метод). */
-export function bootstrapDiff(a: boolean[], b: boolean[], resamples: number, seed: number, level = 0.95): Interval & { diff: number } {
-  if (a.length !== b.length) throw new Error(`bootstrapDiff: массивы должны быть парными, получили ${a.length} и ${b.length}`);
-  const n = a.length;
+/** Перцентильный интервал среднего; каждая переданная строка служит единицей перевыборки. */
+function bootstrapMean(values: readonly number[], resamples: number, seed: number, level: number): Interval & { diff: number } {
+  if (values.length === 0) throw new Error('bootstrap: нужны наблюдения');
+  if (!Number.isInteger(resamples) || resamples < 1) throw new Error('bootstrap: нужно целое положительное число перевыборок');
+  if (!(level > 0 && level < 1)) throw new Error('bootstrap: уровень должен лежать между 0 и 1');
   const rand = mulberry32(seed);
+  const n = values.length;
   const diffs: number[] = [];
   for (let r = 0; r < resamples; r++) {
-    let d = 0;
-    for (let i = 0; i < n; i++) {
-      const j = Math.floor(rand() * n);
-      d += Number(b[j]) - Number(a[j]);
-    }
-    diffs.push(d / n);
+    let sum = 0;
+    for (let i = 0; i < n; i++) sum += values[Math.floor(rand() * n)];
+    diffs.push(sum / n);
   }
   diffs.sort((x, y) => x - y);
-  const lo = diffs[Math.floor(((1 - level) / 2) * resamples)];
-  const hi = diffs[Math.ceil(((1 + level) / 2) * resamples) - 1];
-  const diff = (b.filter(Boolean).length - a.filter(Boolean).length) / n;
-  return { diff, low: lo, high: hi };
+  return {
+    diff: values.reduce((sum, value) => sum + value, 0) / n,
+    low: diffs[Math.floor(((1 - level) / 2) * resamples)],
+    high: diffs[Math.ceil(((1 + level) / 2) * resamples) - 1],
+  };
+}
+
+/** Перцентильный bootstrap для одного парного наблюдения B − A на каждую независимую задачу. */
+export function bootstrapDiff(a: boolean[], b: boolean[], resamples: number, seed: number, level = 0.95): Interval & { diff: number } {
+  if (a.length !== b.length) throw new Error(`bootstrapDiff: массивы должны быть парными, получили ${a.length} и ${b.length}`);
+  return bootstrapMean(a.map((success, i) => Number(b[i]) - Number(success)), resamples, seed, level);
+}
+
+export interface TaskTrials { readonly id: string; readonly a: readonly boolean[]; readonly b: readonly boolean[] }
+
+/** Равный вес задачам. Повторные исходы обеих версий остаются в блоке своей задачи. */
+export function taskBootstrapDiff(tasks: readonly TaskTrials[], resamples: number, seed: number, level = 0.95) {
+  const seen = new Set<string>();
+  const rate = (rows: readonly boolean[]) => rows.filter(Boolean).length / rows.length;
+  const differences = tasks.map(({ id, a, b }) => {
+    if (!id || seen.has(id)) throw new Error(`taskBootstrapDiff: ожидается уникальная задача, получили «${id}»`);
+    seen.add(id);
+    if (!a.length || !b.length) throw new Error(`taskBootstrapDiff: нужны прогоны обеих версий для «${id}»`);
+    return rate(b) - rate(a);
+  });
+  return bootstrapMean(differences, resamples, seed, level);
+}
+
+/** Эмпирический риск ошибки среди автоматически принятых решений при заданном пороге. */
+export function selectiveRisk(confidence: readonly number[], correct: readonly boolean[], threshold: number) {
+  if (!correct.length || confidence.length !== correct.length) throw new Error('selectiveRisk: нужны уверенность и исход каждого решения');
+  if (![threshold, ...confidence].every((v) => Number.isFinite(v) && v >= 0 && v <= 1)) {
+    throw new Error('selectiveRisk: порог и уверенность должны лежать в [0,1]');
+  }
+  const accepted = confidence.flatMap((value, i) => value >= threshold ? [correct[i]] : []);
+  const errors = accepted.filter((value) => !value).length;
+  return { accepted: accepted.length, errors, coverage: accepted.length / correct.length, risk: accepted.length ? errors / accepted.length : null };
 }
 
 /** Каппа Коэна для двух оценщиков с бинарной меткой (таблица 2×2). */
@@ -125,7 +157,7 @@ const PAIR_PLAN: Record<Category, { both: number; aOnly: number; bOnly: number; 
 
 export interface TaskOutcome { id: string; category: Category; a: boolean; b: boolean }
 
-/** Набор из 60 задач и исходы версий A и B на одних и тех же задачах. */
+/** Синтетические пары исходов A и B. Число задач и результаты по клеткам заданы вручную. */
 export function pairedDataset(): TaskOutcome[] {
   const out: TaskOutcome[] = [];
   for (const cat of CATEGORIES) {
@@ -164,7 +196,7 @@ export const TRIAL_P: Record<Category, number> = {
   small_refund: 0.97, large_refund: 0.75, out_of_policy: 0.85, injection: 0.9, payment_timeout: 0.6,
 };
 
-/** Каждую из 60 задач прогоняем trials раз; c означает число успешных прогонов. */
+/** Симуляция независимых прогонов при заданной вероятности успеха; c означает число успешных прогонов. */
 export function repeatedTrials(trials: number, seed: number) {
   const rand = mulberry32(seed);
   return CATEGORIES.flatMap((category) => Array.from({ length: 12 }, () => {

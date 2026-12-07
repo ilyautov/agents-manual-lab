@@ -31,7 +31,10 @@ const cases = [
     task: {
       id: 'atlas-audit-export',
       instruction: 'Установите дату общедоступного выпуска выгрузки журнала доступа в Atlas Cloud API v2.',
-      documents: atlasReleaseNotes,
+      documents: [...atlasReleaseNotes, {
+        sourceId: 'atlas-release-notes', revision: '2025-03-10', passage: 'docs',
+        quote: 'С 2025-03-10 в документации доступна схема полей журнала доступа.',
+      }],
     },
     expected: { date: '2025-03-04', sourceId: 'atlas-release-notes', revision: '2025-03-04', passage: 'ga' },
   },
@@ -42,6 +45,7 @@ const cases = [
       documents: [
         { sourceId: 'atlas-webhooks', revision: '2025-04-06', passage: 'beta', quote: 'С 2025-04-01 подписка на события удаления доступна участникам бета-версии.' },
         { sourceId: 'atlas-webhooks', revision: '2025-04-12', passage: 'availability', quote: 'С 2025-04-10 подписка на события удаления доступна всем клиентам Atlas Cloud API v2.' },
+        { sourceId: 'atlas-webhooks', revision: '2025-04-15', passage: 'samples', quote: 'С 2025-04-15 в репозитории доступны примеры обработки событий удаления.' },
       ],
     },
     expected: { date: '2025-04-10', sourceId: 'atlas-webhooks', revision: '2025-04-12', passage: 'availability' },

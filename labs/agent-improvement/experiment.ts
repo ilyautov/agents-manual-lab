@@ -31,14 +31,15 @@ function answerFrom(task: Task, sources: string[]): Answer {
   return { date: task.sources[sources[0]].date, sources };
 }
 
-function grade(expected: Task['expected'], answer: Answer): boolean {
-  return answer.date === expected.date && expected.sources.every(source => answer.sources.includes(source));
+export function gradeCandidate(expected: Task['expected'], answer: Answer): boolean {
+  return answer.date === expected.date && answer.sources.length === expected.sources.length
+    && expected.sources.every(source => answer.sources.includes(source));
 }
 
 function finish(task: Task, answer: Answer, steps: Step[]): Result {
   const used = steps.reduce((sum, step) => sum + step.units, 0);
   if (used > budget) throw new Error(`Бюджет превышен для ${task.id}`);
-  return { answer, correct: grade(task.expected, answer), steps };
+  return { answer, correct: gradeCandidate(task.expected, answer), steps };
 }
 
 function singleTrajectory(task: Task): Result {
@@ -47,8 +48,9 @@ function singleTrajectory(task: Task): Result {
     ({ role: 'trajectory', units: costs.trajectoryStep, sources })));
 }
 
-function verifiedAttempts(task: Task): ComparisonRow['independent'] {
-  const candidates = task.observations.attempts.map(source => answerFrom(task, [source]));
+function verifiedAttempts(task: Task, reverse: boolean): ComparisonRow['independent'] {
+  const attempts = task.observations.attempts;
+  const candidates = (reverse ? [...attempts].reverse() : attempts).map(source => answerFrom(task, [source]));
   const score = (answer: Answer) => {
     const source = task.sources[answer.sources[0]];
     return Number(source.official) + Number(source.current);
@@ -59,7 +61,7 @@ function verifiedAttempts(task: Task): ComparisonRow['independent'] {
   steps.push({ role: 'verifier', units: costs.verification });
   return {
     ...finish(task, selected, steps),
-    hasCorrectCandidate: candidates.some(answer => grade(task.expected, answer)),
+    hasCorrectCandidate: candidates.some(answer => gradeCandidate(task.expected, answer)),
   };
 }
 
@@ -76,13 +78,13 @@ function coordinatedWorkers(task: Task): Result {
   ]);
 }
 
-export function compareStrategies(): ComparisonRow[] {
+export function compareStrategies(reverse = false): ComparisonRow[] {
   return tasks.map(task => ({
     id: task.id,
     kind: task.kind,
     prompt: task.prompt,
     single: singleTrajectory(task),
-    independent: verifiedAttempts(task),
+    independent: verifiedAttempts(task, reverse),
     team: coordinatedWorkers(task),
   }));
 }
@@ -120,5 +122,6 @@ export function improvementNumbers() {
     misses: rows.filter(row => row.independent.hasCorrectCandidate && !row.independent.correct).length,
     coverage: rows.filter(row => row.independent.hasCorrectCandidate).length,
     selected: rows.filter(row => row.independent.correct).length,
+    reversedAliases: compareStrategies(true).filter(row => row.kind === 'aliases' && row.independent.correct).length,
   };
 }

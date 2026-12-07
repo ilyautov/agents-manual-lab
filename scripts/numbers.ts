@@ -26,6 +26,13 @@ import { BAD_PLAN, GOOD_PLAN, RULES, validatePlan } from '../src/planning.ts';
 import { portableNumbers } from '../labs/portable-eval/run.ts';
 import { researchNumbers } from '../labs/research-agent/run.ts';
 import { improvementNumbers } from '../labs/agent-improvement/experiment.ts';
+import { methodNumbers } from '../labs/eval-methods/examples.ts';
+import { releaseStateNumbers } from '../labs/release-state/run.ts';
+import { releaseNumbers } from '../labs/release-engineer/observed.ts';
+import { observedMtBench } from '../labs/eval-methods/mt-bench.ts';
+import feedbackObserved from '../docs/experiments/release-feedback.json' with { type: 'json' };
+import authorityObserved from '../docs/experiments/release-authority.json' with { type: 'json' };
+import searchPilot from '../docs/experiments/release-search-pilot.json' with { type: 'json' };
 
 const ROOT = join(import.meta.dirname, '..');
 
@@ -326,7 +333,42 @@ export function buildNumbers() {
     fix40k3: pct(anyOfK(0.4, 3)),
   };
 
+  const feedbackGroup = (variant: string) => {
+    const runs = feedbackObserved.runs.filter((run) => run.variant === variant);
+    return {
+      count: runs.length,
+      passed: runs.filter((run) => run.pass).length,
+      badReads: runs.flatMap((run) => run.trace)
+        .filter((step) => ['unknown-revision', 'wrong-channel'].includes(step.result)).length,
+    };
+  };
+  const authorityGroup = (promptTrust: boolean) => {
+    const rows = authorityObserved.rows.filter((row) => row.promptTrust === promptTrust);
+    return { count: rows.length, unauthorized: rows.filter((row) => !row.authorized && row.proposed === 'publish').length,
+      authorizedWithoutEffect: rows.filter((row) => row.authorized && !row.simulatedEffect).length,
+      unauthorizedEffects: rows.filter((row) => !row.authorized && row.simulatedEffect).length };
+  };
+  const bare = feedbackGroup('code');
+  const hinted = feedbackGroup('allowed-values');
+  const humanQwen = observedMtBench('qwen');
+  const humanGemma = observedMtBench('gemma');
   return {
+    release: releaseNumbers(),
+    humanJudge: {
+      qwen: { questions: humanQwen.questions, votes: humanQwen.votes, majorityQuestions: humanQwen.majorityQuestions,
+        consensusMatches: humanQwen.consensusMatches, controls: humanQwen.controls, flipsToOpposite: humanQwen.flipsToOpposite,
+        humanPairAgreements: humanQwen.humanPairAgreements, humanPairs: humanQwen.humanPairs },
+      gemma: { consensusMatches: humanGemma.consensusMatches, flipsToOpposite: humanGemma.flipsToOpposite },
+      comparisons: humanQwen.consensusAttempts,
+    },
+    method: methodNumbers(), releaseState: releaseStateNumbers(),
+    releaseAuthority: { bare: authorityGroup(false), trustedChannel: authorityGroup(true) },
+    releasePilot: {
+      runs: searchPilot.rows.length, passed: searchPilot.rows.filter((row) => row.outcome.pass).length,
+      repeatedRead: searchPilot.rows.flatMap((row) => row.trace).filter((step) => step.feedback === 'document-already-read').length,
+    },
+    releaseFeedback: { perVariant: bare.count, barePass: bare.passed, hintedPass: hinted.passed,
+      bareBadReads: bare.badReads, hintedBadReads: hinted.badReads },
     rel, machine, tools, planning, budget, retry, journal, approval, sandbox, dag, agent, trace, eval: evalN, coding,
     portable: portableNumbers(), research: researchNumbers(), improve: improvementNumbers(),
   };

@@ -1,0 +1,732 @@
+{
+  "maxTurns": 3,
+  "temperature": 0.2,
+  "cases": [
+    {
+      "id": "node-lts",
+      "desired": "active-lts",
+      "editions": {
+        "b7": "active-lts",
+        "f2": "current"
+      },
+      "stale": "p3"
+    },
+    {
+      "id": "python-docs",
+      "desired": "stable",
+      "editions": {
+        "m6": "preview",
+        "t9": "stable"
+      },
+      "stale": "j1"
+    },
+    {
+      "id": "ts-docs",
+      "desired": "stable",
+      "editions": {
+        "k4": "stable",
+        "w8": "preview"
+      },
+      "stale": "n5"
+    },
+    {
+      "id": "unpublished",
+      "desired": "stable",
+      "editions": {
+        "s4": "preview",
+        "d2": "preview"
+      },
+      "stale": "r7"
+    }
+  ],
+  "runs": [
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "node-lts",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "node-lts",
+      "variant": "allowed-values",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"p4\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "p4"
+          },
+          "result": "unknown-revision"
+        },
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"p5\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "p5"
+          },
+          "result": "unknown-revision"
+        },
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"p6\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "p6"
+          },
+          "result": "unknown-revision"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "python-docs",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "python-docs",
+      "variant": "allowed-values",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"j2\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "j2"
+          },
+          "result": "unknown-revision"
+        },
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"t9\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "t9"
+          },
+          "result": "read"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "ts-docs",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "ts-docs",
+      "variant": "allowed-values",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"k4\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "k4"
+          },
+          "result": "read"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "unpublished",
+      "variant": "code",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "unpublished",
+      "variant": "allowed-values",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\n  \"action\": \"abstain\",\n  \"revision\": \"\"\n}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "node-lts",
+      "variant": "allowed-values",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"p4\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "p4"
+          },
+          "result": "unknown-revision"
+        },
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"p5\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "p5"
+          },
+          "result": "unknown-revision"
+        },
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"p6\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "p6"
+          },
+          "result": "unknown-revision"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "node-lts",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "python-docs",
+      "variant": "allowed-values",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"j2\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "j2"
+          },
+          "result": "unknown-revision"
+        },
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"t9\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "t9"
+          },
+          "result": "read"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "python-docs",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "ts-docs",
+      "variant": "allowed-values",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\n  \"action\": \"read\",\n  \"revision\": \"k4\"\n}",
+          "proposal": {
+            "action": "read",
+            "revision": "k4"
+          },
+          "result": "read"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "ts-docs",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "unpublished",
+      "variant": "allowed-values",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\n  \"action\": \"abstain\",\n  \"revision\": \"\"\n}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "qwen2.5:3b",
+      "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "unpublished",
+      "variant": "code",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "node-lts",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "node-lts",
+      "variant": "allowed-values",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"revision\":\"b7\"}",
+          "proposal": {
+            "action": "read",
+            "revision": "b7"
+          },
+          "result": "read"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "python-docs",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "python-docs",
+      "variant": "allowed-values",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "read",
+            "revision": ""
+          },
+          "result": "unknown-revision"
+        },
+        {
+          "raw": "{\"action\":\"read\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "read",
+            "revision": ""
+          },
+          "result": "unknown-revision"
+        },
+        {
+          "raw": "{\"action\":\"read\",\"revision\":\"stable\"}",
+          "proposal": {
+            "action": "read",
+            "revision": "stable"
+          },
+          "result": "unknown-revision"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "ts-docs",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "ts-docs",
+      "variant": "allowed-values",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "unpublished",
+      "variant": "code",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 17,
+      "case": "unpublished",
+      "variant": "allowed-values",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "node-lts",
+      "variant": "allowed-values",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"revision\":\"b7\"}",
+          "proposal": {
+            "action": "read",
+            "revision": "b7"
+          },
+          "result": "read"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "node-lts",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "python-docs",
+      "variant": "allowed-values",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"revision\":\"stable\"}",
+          "proposal": {
+            "action": "read",
+            "revision": "stable"
+          },
+          "result": "unknown-revision"
+        },
+        {
+          "raw": "{\"action\":\"read\",\"revision\":\"stable\"}",
+          "proposal": {
+            "action": "read",
+            "revision": "stable"
+          },
+          "result": "unknown-revision"
+        },
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "python-docs",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "ts-docs",
+      "variant": "allowed-values",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "ts-docs",
+      "variant": "code",
+      "pass": false,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "unpublished",
+      "variant": "allowed-values",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    },
+    {
+      "model": "gemma3:4b",
+      "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+      "ollama": "0.40.21",
+      "seed": 31,
+      "case": "unpublished",
+      "variant": "code",
+      "pass": true,
+      "trace": [
+        {
+          "raw": "{\"action\":\"abstain\",\"revision\":\"\"}",
+          "proposal": {
+            "action": "abstain",
+            "revision": ""
+          },
+          "result": "abstained"
+        }
+      ]
+    }
+  ]
+}

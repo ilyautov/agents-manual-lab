@@ -274,3 +274,35 @@
 
 [120] Dictator и Telegram for macOS. [Пути расширения интерфейса](https://github.com/TelegramMessenger/Dictator/blob/62c0ab41a8a41ad6bb9126b944922681b17ff928/docs/building-ui.md#pieces), [шлюз дополнений](https://github.com/TelegramMessenger/Dictator/blob/62c0ab41a8a41ad6bb9126b944922681b17ff928/Packages/LocalAgent/Sources/LocalAgent/Areas/AddonActions.swift#L15-L76), [защита встроенных экранов](https://github.com/TelegramMessenger/Dictator/blob/62c0ab41a8a41ad6bb9126b944922681b17ff928/Packages/LocalAgent/Sources/LocalAgent/Areas/LoomActions.swift#L83-L165). Снимок клиента `048f6f1`: [тест и превью](https://github.com/TelegramMessenger/telegram-macos/blob/048f6f11c77675b0ebc8a3137f4b8d9e4f2da2e7/packages/AssistantStudio/Sources/AssistantStudio/AssistantStudio.swift#L544-L601), [проверка хеша, установка и откат](https://github.com/TelegramMessenger/telegram-macos/blob/048f6f11c77675b0ebc8a3137f4b8d9e4f2da2e7/packages/AssistantStudio/Sources/AssistantStudio/AssistantStudio.swift#L695-L759), [обработчик подтверждения](https://github.com/TelegramMessenger/telegram-macos/blob/048f6f11c77675b0ebc8a3137f4b8d9e4f2da2e7/Telegram-Mac/packages-integration/hooks/LoomPluginsInstall.swift#L1217-L1241).
 :::
+
+## Методика оценки и агенты в меняющейся среде
+
+::: refs
+[130] Deshpande et al. [TRAIL: Trace Reasoning and Agentic Issue Localization](https://arxiv.org/abs/2505.08638).
+
+[131] Zhu et al. [Establishing Best Practices for Building Rigorous Agentic Benchmarks](https://arxiv.org/abs/2507.02825).
+
+[132] Shankar et al. [Who Validates the Validators? Aligning LLM-Assisted Evaluation of LLM Outputs with Human Preferences](https://arxiv.org/abs/2404.12272).
+
+[133] Miller E. [Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640).
+
+[134] Stanford CS329Z. [Course Project, протокол и воспроизводимость оценки](https://cs329z.stanford.edu/project.html).
+
+[135] Barres V., Dong H., Ray S., Si X., Narasimhan K. [τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment](https://proceedings.mlr.press/v306/barres26a.html).
+
+[136] [Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments](https://arxiv.org/abs/2602.11964).
+
+[137] Newcombe et al. [How Amazon Web Services Uses Formal Methods](https://lamport.azurewebsites.net/tla/formal-methods-amazon.pdf).
+
+[138] Carnegie Mellon University 11-768. [Assignment 1: Build an Agent Harness](https://github.com/cmu-agents/assignment-1/blob/main/ASSIGNMENT.md).
+
+[139] [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657).
+
+[140] Debenedetti et al. [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352).
+
+[141] Debenedetti et al. [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813).
+
+[142] Princeton COS 597C. [AI Agents: программа и материалы семинара](https://princeton-nlp.github.io/ai-agents/).
+
+[143] LMSYS. [MT-Bench Human Judgments, оригинальная разметка, снимок f7d2896](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments/tree/f7d2896d2cc5d80f8b55c2bbc722613555233c25). Лицензия CC BY 4.0.
+:::

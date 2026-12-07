@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
   compareStrategies,
+  gradeCandidate,
   improvementNumbers,
   type ComparisonRow,
 } from '../labs/agent-improvement/experiment.ts';
@@ -51,5 +52,13 @@ test('числа книги учитывают классы задач и оши
     misses: 1,
     coverage: 3,
     selected: 2,
+    reversedAliases: 0,
   });
+});
+
+test('лишнее свидетельство не зачтётся вместе с правильными ссылками', () => {
+  const answer = { date: '2025-03-04', sources: ['notes', 'registry'] };
+  assert.equal(gradeCandidate(answer, { ...answer, sources: ['registry', 'notes'] }), true);
+  assert.equal(gradeCandidate(answer, { ...answer, sources: [...answer.sources, 'beta'] }), false);
+  assert.equal(gradeCandidate(answer, { ...answer, sources: ['notes', 'notes'] }), false);
 });

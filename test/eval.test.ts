@@ -2,8 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   bootstrapDiff, byCategory, cohenKappa, costPerSuccess, costWithFallback, ece, mcnemarExact, ngramOverlap,
-  overconfidentAgent, pairedDataset, pairedTable, passMetrics, regressions, repeatedTrials, wilson,
+  overconfidentAgent, pairedDataset, pairedTable, passMetrics, regressions, repeatedTrials, selectiveRisk, taskBootstrapDiff, wilson,
 } from '../src/eval.ts';
+import { methodNumbers, repeatedExample } from '../labs/eval-methods/examples.ts';
+import { judgeReport, ratingForm, type Rating } from '../labs/eval-methods/judge.ts';
 
 test('Уилсон: 45 из 60 даёт 63–84%, 15 из 20 даёт 53–89%', () => {
   const a = wilson(45, 60);
@@ -28,7 +30,7 @@ test('bootstrap-интервал разницы касается нуля', () =
   assert.equal(r.high.toFixed(3), '0.267');
 });
 
-test('каппа Коэна для LLM-судьи и человека: 0,53', () => {
+test('каппа Коэна для заданной таблицы оценок: 0,53', () => {
   const k = cohenKappa(48, 10, 6, 16);
   assert.equal(k.po, 0.8);
   assert.equal(k.pe.toFixed(3), '0.579');
@@ -84,4 +86,65 @@ test('wilson и bootstrapDiff отклоняют бессмысленные вх
   assert.throws(() => wilson(10, 0), /больше нуля/);
   assert.throws(() => wilson(21, 20), /вне интервала/);
   assert.throws(() => bootstrapDiff([true, false], [true], 100, 1), /парными/);
+});
+
+test('повторы одной задачи не увеличивают число независимых наблюдений', () => {
+  const example = repeatedExample();
+  assert.equal(example.grouped.diff, example.naive.diff);
+  assert.ok(example.grouped.low < 0 && example.naive.low > 0);
+  assert.deepEqual(methodNumbers().groupedLow, '−16,7 п. п.');
+  assert.deepEqual([example.taskCount, example.runPairs], [12, 96]);
+  assert.equal(taskBootstrapDiff([{ id: 'a', a: [false], b: [true, true] }, { id: 'b', a: [true], b: [false] }], 100, 1).diff, 0);
+  assert.throws(() => taskBootstrapDiff([{ id: 'a', a: [], b: [true] }], 100, 1), /обеих версий/);
+  const task = { id: 'a', a: [false], b: [true] };
+  assert.throws(() => taskBootstrapDiff([task, task], 100, 1), /уникальная задача/);
+});
+
+test('при нулевом охвате риск неизвестен, при частичном считается среди допущенных', () => {
+  assert.deepEqual(selectiveRisk([0.8, 0.67, 0.19], [true, false, true], 1),
+    { accepted: 0, errors: 0, coverage: 0, risk: null });
+  assert.deepEqual(selectiveRisk([0.8, 0.67, 0.19], [true, false, true], 0.6),
+    { accepted: 2, errors: 1, coverage: 2 / 3, risk: 0.5 });
+});
+
+test('парный аудит сохраняет спорные оценки и исключает их из метрик судьи', () => {
+  const rating = { id: 'old-announcement', preferred: 'a', a: 'pass', b: 'critical', note: 'R2 фиксирует включение всем.' } as const;
+  const reviewer = (id: string, kind: 'human' | 'model', ...ratings: Rating[]) => ({
+    ...ratingForm(id, kind), source: 'автоматический тест', ratings,
+  });
+  const h1 = reviewer('h1', 'human', rating);
+  const h2 = reviewer('h2', 'human', { ...rating, a: 'minor' });
+  const judge = reviewer('local-model', 'model', { ...rating, b: 'pass' });
+  const solo = judgeReport([judge]);
+  assert.equal(solo.referenceStatus, 'no-human-labels');
+  assert.equal(solo.measurements[0].criticalFalseApprovalRate, null);
+  assert.equal(judgeReport([reviewer('empty1', 'human'), reviewer('empty2', 'human')]).referenceStatus, 'no-human-labels');
+  assert.equal(judgeReport([h1, judge]).referenceStatus, 'single-reviewer-pilot');
+  const report = judgeReport([h1, h2, judge]);
+  assert.equal(report.referenceStatus, 'incomplete-or-disputed');
+  assert.ok(report.needsHumanResolution.includes('old-announcement'));
+  assert.equal(report.humanAgreement[0].verdictsAgreed, 1);
+  assert.equal(report.humanAgreement[0].verdictsCompared, 2);
+  assert.equal(report.measurements[0].compared, 1);
+  assert.equal(report.measurements[0].criticalFalseApprovalRate, 1);
+  assert.deepEqual(report.measurements[0].criticalFalseApprovals, ['old-announcement/b']);
+  assert.equal(report.measurements[0].kappa, 0);
+  assert.throws(() => judgeReport([h1, h1]), /уникальным/);
+  assert.throws(() => judgeReport([{ ...h1, rubric: 'old' }]), /другую версию/);
+  assert.throws(() => judgeReport([reviewer('test', 'human', rating, rating)]), /повторный/);
+});
+
+test('переставленные ответы нормализуются к исходным буквам', () => {
+  const id = 'old-announcement';
+  const first = {
+    ...ratingForm('first', 'human'), source: 'тест',
+    ratings: [{ id, a: 'pass', b: 'critical', preferred: 'a', note: 'R2' }],
+  };
+  const second = {
+    ...ratingForm('second', 'human', 'reversed'), source: 'тест',
+    ratings: [{ id, a: 'critical', b: 'pass', preferred: 'b', note: 'R2' }],
+  };
+  const report = judgeReport([first, second]);
+  assert.deepEqual(report.reviewCases[0].reference, { a: 'pass', b: 'critical', preferred: 'a' });
+  assert.equal(report.humanAgreement[0].verdictsAgreed, 2);
 });

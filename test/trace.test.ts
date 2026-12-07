@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { pathTo, percentile, rootCause, sampleLatencies, summarize } from '../src/trace.ts';
 import { scenarios } from '../src/agent.ts';
+import { diagnosisExamples, methodNumbers, observedSignals } from '../labs/eval-methods/examples.ts';
 
 test('перцентиль методом ближайшего ранга', () => {
   const v = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -17,7 +18,7 @@ test('время ответа 200 прогонов: p50 6,1 с, p95 16,9 с, с�
   assert.equal((lat.reduce((a, b) => a + b, 0) / lat.length / 1000).toFixed(1), '7.3');
 });
 
-test('по трассе сбоя находится первопричина: недоступен платёжный шлюз', () => {
+test('первый ошибочный спан при недоступном платёжном шлюзе', () => {
   const r = scenarios().outage;
   const cause = rootCause(r.spans)!;
   assert.equal(cause.attrs.code, 'unavailable');
@@ -31,4 +32,36 @@ test('сводка по прогонам агента', () => {
   const s = summarize(runs);
   assert.equal(s.runs, 11);
   assert.equal(s.successRate.toFixed(3), (7 / 11).toFixed(3));
+});
+
+test('ранний таймаут после успешного повтора не объясняет провал проверки редакции', () => {
+  const row = diagnosisExamples().find(({ id }) => id === 'recovered-then-stale')!;
+  assert.equal(row.spans.find(({ name }) => name === 'read.revision')?.status, 'ok');
+  assert.equal(row.early, 'read.attempt');
+  assert.equal(row.signal, 'verify.revision');
+  assert.equal(row.repair, 'use-current-revision');
+  assert.equal(row.savedRevision, null);
+  assert.deepEqual(row.replay, [
+    { change: 'avoid-initial-timeout', producedExpectedDraft: false },
+    { change: 'restore-registry', producedExpectedDraft: false },
+    { change: 'use-current-revision', producedExpectedDraft: true },
+  ]);
+});
+
+test('диагностика отделяет восстановление, отказ реестра и пробел наблюдений', () => {
+  const rows = diagnosisExamples();
+  assert.deepEqual(rows.map(({ id, signal, repair }) => [id, signal, repair]), [
+    ['clean', null, null],
+    ['recovered', null, null],
+    ['recovered-then-stale', 'verify.revision', 'use-current-revision'],
+    ['registry-outage', 'read.attempt', 'restore-registry'],
+    ['unexplained-stop', null, null],
+  ]);
+  assert.equal(methodNumbers().traceEarly, 2);
+  assert.equal(methodNumbers().traceFiltered, 5);
+  const observed = observedSignals().cases.find(({ id }) => id === 'retry-after-effect');
+  assert.equal(observed?.state, 'done');
+  assert.equal(observed?.refunds, 1);
+  assert.equal(observed?.earlyCode, 'timeout');
+  assert.equal(observed?.unrecovered, null);
 });

@@ -64,7 +64,12 @@ export function replayRelease() {
     });
     return { version, cases, decision: cases.every(({ result }) => result === 'pass') ? 'allow-shadow' : 'block' };
   });
-  return { incident, versions };
+  const latestControl = tasks.map((task) => {
+    const citation = task.documents.at(-1)!;
+    const date = citation.quote.match(/\b\d{4}-\d{2}-\d{2}\b/u)?.[0];
+    return { task: task.id, result: grade(task.id, { ...citation, date }, 'evidence') };
+  });
+  return { incident, versions, latestControl };
 }
 
 export function portableNumbers() {

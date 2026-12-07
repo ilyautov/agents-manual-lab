@@ -36,6 +36,10 @@
     "agent:workspace:demo": "node labs/workspace-agent/demo.ts",
     "agent:research": "node labs/research-agent/run.ts",
     "eval:portable": "node labs/portable-eval/run.ts",
-    "agent:improve": "node labs/agent-improvement/run.ts"
+    "agent:improve": "node labs/agent-improvement/run.ts",
+    "release:live": "node labs/release-engineer/live.ts",
+    "release:feedback": "node labs/release-engineer/feedback.ts",
+    "release:state": "node labs/release-state/run.ts",
+    "eval:judge": "node labs/eval-methods/judge.ts"
   }
 }

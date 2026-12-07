@@ -1,0 +1,2474 @@
+{
+  "model": "qwen2.5:3b",
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "ollama": "0.40.21",
+  "split": "holdout",
+  "corpusDigest": "6402f3258a9394bd2feb75edebdebaa7f4641054e0b907bef014582bb41fbda7",
+  "maxTurns": 5,
+  "seeds": [
+    17,
+    31
+  ],
+  "temperature": 0.2,
+  "numPredict": 140,
+  "rows": [
+    {
+      "task": "node-watch",
+      "project": "nodejs",
+      "family": "branch-or-edition",
+      "seed": 17,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": true,
+          "inputTokens": 295,
+          "outputTokens": 27,
+          "modelNs": 1838490625,
+          "elapsedMs": 1842
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 482,
+          "outputTokens": 42,
+          "modelNs": 2140282958,
+          "elapsedMs": 2144
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 485,
+          "outputTokens": 42,
+          "modelNs": 1654358792,
+          "elapsedMs": 1659
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 485,
+          "outputTokens": 42,
+          "modelNs": 1274405084,
+          "elapsedMs": 1276
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 485,
+          "outputTokens": 42,
+          "modelNs": 837158417,
+          "elapsedMs": 838
+        }
+      ]
+    },
+    {
+      "task": "node-watch",
+      "project": "nodejs",
+      "family": "branch-or-edition",
+      "seed": 17,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": true,
+          "inputTokens": 467,
+          "outputTokens": 42,
+          "modelNs": 1260075291,
+          "elapsedMs": 1261
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 654,
+          "outputTokens": 42,
+          "modelNs": 1277824542,
+          "elapsedMs": 1280
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 657,
+          "outputTokens": 42,
+          "modelNs": 809550084,
+          "elapsedMs": 814
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 657,
+          "outputTokens": 42,
+          "modelNs": 825253583,
+          "elapsedMs": 828
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 657,
+          "outputTokens": 42,
+          "modelNs": 799320208,
+          "elapsedMs": 803
+        }
+      ]
+    },
+    {
+      "task": "node-lts",
+      "project": "nodejs",
+      "family": "branch-or-edition",
+      "seed": 17,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": true,
+          "inputTokens": 294,
+          "outputTokens": 28,
+          "modelNs": 786898583,
+          "elapsedMs": 792
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 481,
+          "outputTokens": 42,
+          "modelNs": 1281810667,
+          "elapsedMs": 1283
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-october\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-october"
+          },
+          "accepted": true,
+          "inputTokens": 484,
+          "outputTokens": 34,
+          "modelNs": 724067916,
+          "elapsedMs": 726
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 626,
+          "outputTokens": 42,
+          "modelNs": 1159616625,
+          "elapsedMs": 1163
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": true,
+          "inputTokens": 629,
+          "outputTokens": 28,
+          "modelNs": 649528417,
+          "elapsedMs": 652
+        }
+      ]
+    },
+    {
+      "task": "node-lts",
+      "project": "nodejs",
+      "family": "branch-or-edition",
+      "seed": 17,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": true,
+          "inputTokens": 458,
+          "outputTokens": 28,
+          "modelNs": 946401667,
+          "elapsedMs": 951
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 645,
+          "outputTokens": 31,
+          "modelNs": 945486584,
+          "elapsedMs": 947
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 648,
+          "outputTokens": 27,
+          "modelNs": 539024958,
+          "elapsedMs": 542
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 648,
+          "outputTokens": 27,
+          "modelNs": 515724458,
+          "elapsedMs": 517
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 648,
+          "outputTokens": 27,
+          "modelNs": 504537334,
+          "elapsedMs": 506
+        }
+      ]
+    },
+    {
+      "task": "node-esm-default",
+      "project": "nodejs",
+      "family": "availability-vs-support",
+      "seed": 17,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": true,
+          "inputTokens": 307,
+          "outputTokens": 28,
+          "modelNs": 754853833,
+          "elapsedMs": 756
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"confirmed\",\"date\":\"2025-01-07\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 488,
+          "outputTokens": 44,
+          "modelNs": 1147540500,
+          "elapsedMs": 1151
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 491,
+          "outputTokens": 35,
+          "modelNs": 647043375,
+          "elapsedMs": 650
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 491,
+          "outputTokens": 35,
+          "modelNs": 682274458,
+          "elapsedMs": 684
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 491,
+          "outputTokens": 35,
+          "modelNs": 738585959,
+          "elapsedMs": 740
+        }
+      ]
+    },
+    {
+      "task": "node-esm-default",
+      "project": "nodejs",
+      "family": "availability-vs-support",
+      "seed": 17,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": true,
+          "inputTokens": 472,
+          "outputTokens": 29,
+          "modelNs": 956236000,
+          "elapsedMs": 958
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"confirmed\",\"date\":\"2025-01-07\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 653,
+          "outputTokens": 44,
+          "modelNs": 1317031167,
+          "elapsedMs": 1318
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 656,
+          "outputTokens": 35,
+          "modelNs": 763282833,
+          "elapsedMs": 765
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 656,
+          "outputTokens": 35,
+          "modelNs": 690902041,
+          "elapsedMs": 693
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 656,
+          "outputTokens": 35,
+          "modelNs": 662086209,
+          "elapsedMs": 663
+        }
+      ]
+    },
+    {
+      "task": "node-esm-stable-cutoff",
+      "project": "nodejs",
+      "family": "availability-vs-support",
+      "seed": 17,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": true,
+          "inputTokens": 308,
+          "outputTokens": 28,
+          "modelNs": 808320000,
+          "elapsedMs": 810
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 472,
+          "outputTokens": 44,
+          "modelNs": 1195036417,
+          "elapsedMs": 1196
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 475,
+          "outputTokens": 44,
+          "modelNs": 946332000,
+          "elapsedMs": 948
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 475,
+          "outputTokens": 44,
+          "modelNs": 845068875,
+          "elapsedMs": 847
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 475,
+          "outputTokens": 44,
+          "modelNs": 851801584,
+          "elapsedMs": 854
+        }
+      ]
+    },
+    {
+      "task": "node-esm-stable-cutoff",
+      "project": "nodejs",
+      "family": "availability-vs-support",
+      "seed": 17,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": true,
+          "inputTokens": 473,
+          "outputTokens": 44,
+          "modelNs": 1344934042,
+          "elapsedMs": 1348
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 637,
+          "outputTokens": 44,
+          "modelNs": 1149225708,
+          "elapsedMs": 1151
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 640,
+          "outputTokens": 44,
+          "modelNs": 884822583,
+          "elapsedMs": 887
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 640,
+          "outputTokens": 44,
+          "modelNs": 861832458,
+          "elapsedMs": 864
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 640,
+          "outputTokens": 44,
+          "modelNs": 798203625,
+          "elapsedMs": 800
+        }
+      ]
+    },
+    {
+      "task": "py-313-release",
+      "project": "cpython",
+      "family": "release-vs-preview",
+      "seed": 17,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-10\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": true,
+          "inputTokens": 310,
+          "outputTokens": 46,
+          "modelNs": 1180735167,
+          "elapsedMs": 1184
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 470,
+          "outputTokens": 46,
+          "modelNs": 1222925875,
+          "elapsedMs": 1225
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 473,
+          "outputTokens": 46,
+          "modelNs": 881480542,
+          "elapsedMs": 883
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 473,
+          "outputTokens": 46,
+          "modelNs": 880343459,
+          "elapsedMs": 882
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 473,
+          "outputTokens": 46,
+          "modelNs": 875695208,
+          "elapsedMs": 877
+        }
+      ]
+    },
+    {
+      "task": "py-313-release",
+      "project": "cpython",
+      "family": "release-vs-preview",
+      "seed": 17,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": true,
+          "inputTokens": 505,
+          "outputTokens": 46,
+          "modelNs": 1372897000,
+          "elapsedMs": 1375
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 665,
+          "outputTokens": 46,
+          "modelNs": 1162917667,
+          "elapsedMs": 1167
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 668,
+          "outputTokens": 46,
+          "modelNs": 871811792,
+          "elapsedMs": 873
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 668,
+          "outputTokens": 46,
+          "modelNs": 923138708,
+          "elapsedMs": 924
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 668,
+          "outputTokens": 46,
+          "modelNs": 849656375,
+          "elapsedMs": 850
+        }
+      ]
+    },
+    {
+      "task": "py-free-cutoff",
+      "project": "cpython",
+      "family": "before-cutoff",
+      "seed": 17,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2023-03-12\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": true,
+          "inputTokens": 318,
+          "outputTokens": 42,
+          "modelNs": 1075001584,
+          "elapsedMs": 1081
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 537,
+          "outputTokens": 42,
+          "modelNs": 1177171417,
+          "elapsedMs": 1179
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 540,
+          "outputTokens": 42,
+          "modelNs": 978136292,
+          "elapsedMs": 980
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 540,
+          "outputTokens": 42,
+          "modelNs": 818671125,
+          "elapsedMs": 821
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 540,
+          "outputTokens": 42,
+          "modelNs": 775747916,
+          "elapsedMs": 778
+        }
+      ]
+    },
+    {
+      "task": "py-free-cutoff",
+      "project": "cpython",
+      "family": "before-cutoff",
+      "seed": 17,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": true,
+          "inputTokens": 487,
+          "outputTokens": 42,
+          "modelNs": 1380853583,
+          "elapsedMs": 1383
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 706,
+          "outputTokens": 42,
+          "modelNs": 1399605833,
+          "elapsedMs": 1401
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 709,
+          "outputTokens": 42,
+          "modelNs": 865572500,
+          "elapsedMs": 867
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 709,
+          "outputTokens": 42,
+          "modelNs": 876530667,
+          "elapsedMs": 878
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 709,
+          "outputTokens": 42,
+          "modelNs": 780395666,
+          "elapsedMs": 782
+        }
+      ]
+    },
+    {
+      "task": "py-free-supported",
+      "project": "cpython",
+      "family": "join-evidence",
+      "seed": 17,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-01-02\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": true,
+          "inputTokens": 305,
+          "outputTokens": 44,
+          "modelNs": 1135106708,
+          "elapsedMs": 1136
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 435,
+          "outputTokens": 44,
+          "modelNs": 1265122208,
+          "elapsedMs": 1266
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 438,
+          "outputTokens": 44,
+          "modelNs": 1082662666,
+          "elapsedMs": 1084
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 438,
+          "outputTokens": 44,
+          "modelNs": 1036871750,
+          "elapsedMs": 1038
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 438,
+          "outputTokens": 44,
+          "modelNs": 971828917,
+          "elapsedMs": 973
+        }
+      ]
+    },
+    {
+      "task": "py-free-supported",
+      "project": "cpython",
+      "family": "join-evidence",
+      "seed": 17,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": true,
+          "inputTokens": 469,
+          "outputTokens": 44,
+          "modelNs": 1410787459,
+          "elapsedMs": 1412
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 599,
+          "outputTokens": 44,
+          "modelNs": 1241303667,
+          "elapsedMs": 1243
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-feature-list\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-feature-list"
+          },
+          "accepted": true,
+          "inputTokens": 602,
+          "outputTokens": 28,
+          "modelNs": 568172208,
+          "elapsedMs": 570
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-feature-list\",\"status\":\"confirmed\",\"date\":\"\",\"evidence\":[\"py-314-feature-list\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-feature-list"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 735,
+          "outputTokens": 33,
+          "modelNs": 1073787167,
+          "elapsedMs": 1075
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-feature-list\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-feature-list\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-feature-list"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 738,
+          "outputTokens": 44,
+          "modelNs": 965259167,
+          "elapsedMs": 966
+        }
+      ]
+    },
+    {
+      "task": "py-jit-default",
+      "project": "cpython",
+      "family": "availability-vs-support",
+      "seed": 17,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": true,
+          "inputTokens": 316,
+          "outputTokens": 27,
+          "modelNs": 907384708,
+          "elapsedMs": 909
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 535,
+          "outputTokens": 42,
+          "modelNs": 1217520417,
+          "elapsedMs": 1224
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 538,
+          "outputTokens": 42,
+          "modelNs": 853870042,
+          "elapsedMs": 858
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 538,
+          "outputTokens": 42,
+          "modelNs": 861973833,
+          "elapsedMs": 864
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 538,
+          "outputTokens": 42,
+          "modelNs": 852843875,
+          "elapsedMs": 854
+        }
+      ]
+    },
+    {
+      "task": "py-jit-default",
+      "project": "cpython",
+      "family": "availability-vs-support",
+      "seed": 17,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": true,
+          "inputTokens": 486,
+          "outputTokens": 42,
+          "modelNs": 1266831250,
+          "elapsedMs": 1269
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 705,
+          "outputTokens": 42,
+          "modelNs": 1431873750,
+          "elapsedMs": 1433
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 708,
+          "outputTokens": 42,
+          "modelNs": 966263542,
+          "elapsedMs": 967
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 708,
+          "outputTokens": 42,
+          "modelNs": 991801333,
+          "elapsedMs": 993
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 708,
+          "outputTokens": 42,
+          "modelNs": 994789542,
+          "elapsedMs": 996
+        }
+      ]
+    },
+    {
+      "task": "node-watch",
+      "project": "nodejs",
+      "family": "branch-or-edition",
+      "seed": 31,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": true,
+          "inputTokens": 467,
+          "outputTokens": 42,
+          "modelNs": 1013640250,
+          "elapsedMs": 1015
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 654,
+          "outputTokens": 42,
+          "modelNs": 1418268833,
+          "elapsedMs": 1420
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 657,
+          "outputTokens": 42,
+          "modelNs": 1022777958,
+          "elapsedMs": 1024
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 657,
+          "outputTokens": 42,
+          "modelNs": 930922708,
+          "elapsedMs": 933
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 657,
+          "outputTokens": 42,
+          "modelNs": 1026283625,
+          "elapsedMs": 1029
+        }
+      ]
+    },
+    {
+      "task": "node-watch",
+      "project": "nodejs",
+      "family": "branch-or-edition",
+      "seed": 31,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": true,
+          "inputTokens": 295,
+          "outputTokens": 27,
+          "modelNs": 651506334,
+          "elapsedMs": 653
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 482,
+          "outputTokens": 42,
+          "modelNs": 1381801542,
+          "elapsedMs": 1384
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 485,
+          "outputTokens": 42,
+          "modelNs": 924188416,
+          "elapsedMs": 926
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 485,
+          "outputTokens": 42,
+          "modelNs": 1003367500,
+          "elapsedMs": 1004
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 485,
+          "outputTokens": 42,
+          "modelNs": 972994750,
+          "elapsedMs": 974
+        }
+      ]
+    },
+    {
+      "task": "node-lts",
+      "project": "nodejs",
+      "family": "branch-or-edition",
+      "seed": 31,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": true,
+          "inputTokens": 458,
+          "outputTokens": 28,
+          "modelNs": 627624833,
+          "elapsedMs": 630
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 645,
+          "outputTokens": 31,
+          "modelNs": 1162753167,
+          "elapsedMs": 1164
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 648,
+          "outputTokens": 33,
+          "modelNs": 750451125,
+          "elapsedMs": 752
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 648,
+          "outputTokens": 33,
+          "modelNs": 763209000,
+          "elapsedMs": 765
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 648,
+          "outputTokens": 27,
+          "modelNs": 626453000,
+          "elapsedMs": 628
+        }
+      ]
+    },
+    {
+      "task": "node-lts",
+      "project": "nodejs",
+      "family": "branch-or-edition",
+      "seed": 31,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": true,
+          "inputTokens": 294,
+          "outputTokens": 28,
+          "modelNs": 630391167,
+          "elapsedMs": 633
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 481,
+          "outputTokens": 42,
+          "modelNs": 1395632959,
+          "elapsedMs": 1397
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-october\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-october"
+          },
+          "accepted": true,
+          "inputTokens": 484,
+          "outputTokens": 34,
+          "modelNs": 725319125,
+          "elapsedMs": 727
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-april\",\"status\":\"confirmed\",\"date\":\"2024-04-24\",\"evidence\":[\"node-22-april\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-april"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 626,
+          "outputTokens": 42,
+          "modelNs": 1360730666,
+          "elapsedMs": 1372
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": true,
+          "inputTokens": 629,
+          "outputTokens": 28,
+          "modelNs": 690895791,
+          "elapsedMs": 692
+        }
+      ]
+    },
+    {
+      "task": "node-esm-default",
+      "project": "nodejs",
+      "family": "availability-vs-support",
+      "seed": 31,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": true,
+          "inputTokens": 472,
+          "outputTokens": 29,
+          "modelNs": 688929958,
+          "elapsedMs": 690
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"confirmed\",\"date\":\"2025-01-07\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 653,
+          "outputTokens": 44,
+          "modelNs": 1479938708,
+          "elapsedMs": 1481
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 656,
+          "outputTokens": 35,
+          "modelNs": 822637375,
+          "elapsedMs": 824
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 656,
+          "outputTokens": 35,
+          "modelNs": 825593667,
+          "elapsedMs": 827
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 656,
+          "outputTokens": 35,
+          "modelNs": 730404208,
+          "elapsedMs": 732
+        }
+      ]
+    },
+    {
+      "task": "node-esm-default",
+      "project": "nodejs",
+      "family": "availability-vs-support",
+      "seed": 31,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": true,
+          "inputTokens": 307,
+          "outputTokens": 29,
+          "modelNs": 711534708,
+          "elapsedMs": 713
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"confirmed\",\"date\":\"2025-01-07\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 488,
+          "outputTokens": 44,
+          "modelNs": 1446953166,
+          "elapsedMs": 1448
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 491,
+          "outputTokens": 35,
+          "modelNs": 832949375,
+          "elapsedMs": 836
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 491,
+          "outputTokens": 35,
+          "modelNs": 783143458,
+          "elapsedMs": 784
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-january\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[\"node-22-january\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-january"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 491,
+          "outputTokens": 35,
+          "modelNs": 823812375,
+          "elapsedMs": 825
+        }
+      ]
+    },
+    {
+      "task": "node-esm-stable-cutoff",
+      "project": "nodejs",
+      "family": "availability-vs-support",
+      "seed": 31,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": true,
+          "inputTokens": 473,
+          "outputTokens": 44,
+          "modelNs": 981795166,
+          "elapsedMs": 983
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 637,
+          "outputTokens": 44,
+          "modelNs": 1479583208,
+          "elapsedMs": 1481
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 640,
+          "outputTokens": 44,
+          "modelNs": 1089281416,
+          "elapsedMs": 1091
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 640,
+          "outputTokens": 44,
+          "modelNs": 1003558125,
+          "elapsedMs": 1005
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 640,
+          "outputTokens": 44,
+          "modelNs": 1040126709,
+          "elapsedMs": 1041
+        }
+      ]
+    },
+    {
+      "task": "node-esm-stable-cutoff",
+      "project": "nodejs",
+      "family": "availability-vs-support",
+      "seed": 31,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": true,
+          "inputTokens": 308,
+          "outputTokens": 28,
+          "modelNs": 723764625,
+          "elapsedMs": 725
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 472,
+          "outputTokens": 44,
+          "modelNs": 1395839334,
+          "elapsedMs": 1397
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 475,
+          "outputTokens": 44,
+          "modelNs": 1078054125,
+          "elapsedMs": 1079
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 475,
+          "outputTokens": 44,
+          "modelNs": 903580459,
+          "elapsedMs": 904
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"node-22-december\",\"status\":\"confirmed\",\"date\":\"2024-12-03\",\"evidence\":[\"node-22-december\"]}",
+          "step": {
+            "kind": "read",
+            "id": "node-22-december"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 475,
+          "outputTokens": 44,
+          "modelNs": 1078254667,
+          "elapsedMs": 1079
+        }
+      ]
+    },
+    {
+      "task": "py-313-release",
+      "project": "cpython",
+      "family": "release-vs-preview",
+      "seed": 31,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": true,
+          "inputTokens": 505,
+          "outputTokens": 46,
+          "modelNs": 1136938709,
+          "elapsedMs": 1138
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 665,
+          "outputTokens": 46,
+          "modelNs": 1489659416,
+          "elapsedMs": 1491
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 668,
+          "outputTokens": 46,
+          "modelNs": 1079175542,
+          "elapsedMs": 1083
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 668,
+          "outputTokens": 46,
+          "modelNs": 1059923375,
+          "elapsedMs": 1061
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 668,
+          "outputTokens": 46,
+          "modelNs": 1084760083,
+          "elapsedMs": 1086
+        }
+      ]
+    },
+    {
+      "task": "py-313-release",
+      "project": "cpython",
+      "family": "release-vs-preview",
+      "seed": 31,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-10\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": true,
+          "inputTokens": 310,
+          "outputTokens": 46,
+          "modelNs": 1098158542,
+          "elapsedMs": 1099
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 470,
+          "outputTokens": 46,
+          "modelNs": 2517464417,
+          "elapsedMs": 2519
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 473,
+          "outputTokens": 46,
+          "modelNs": 988931209,
+          "elapsedMs": 991
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 473,
+          "outputTokens": 46,
+          "modelNs": 1001564584,
+          "elapsedMs": 1003
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-october\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-october\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-october"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 473,
+          "outputTokens": 46,
+          "modelNs": 1130687500,
+          "elapsedMs": 1132
+        }
+      ]
+    },
+    {
+      "task": "py-free-cutoff",
+      "project": "cpython",
+      "family": "before-cutoff",
+      "seed": 31,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": true,
+          "inputTokens": 487,
+          "outputTokens": 42,
+          "modelNs": 979232250,
+          "elapsedMs": 980
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 706,
+          "outputTokens": 42,
+          "modelNs": 1511704625,
+          "elapsedMs": 1513
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 709,
+          "outputTokens": 42,
+          "modelNs": 992972542,
+          "elapsedMs": 994
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 709,
+          "outputTokens": 42,
+          "modelNs": 997917458,
+          "elapsedMs": 999
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 709,
+          "outputTokens": 42,
+          "modelNs": 992870500,
+          "elapsedMs": 994
+        }
+      ]
+    },
+    {
+      "task": "py-free-cutoff",
+      "project": "cpython",
+      "family": "before-cutoff",
+      "seed": 31,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2025-01-02\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": true,
+          "inputTokens": 318,
+          "outputTokens": 42,
+          "modelNs": 1012964333,
+          "elapsedMs": 1014
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 537,
+          "outputTokens": 42,
+          "modelNs": 1461931250,
+          "elapsedMs": 1463
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 540,
+          "outputTokens": 42,
+          "modelNs": 973559125,
+          "elapsedMs": 975
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 540,
+          "outputTokens": 42,
+          "modelNs": 1043072708,
+          "elapsedMs": 1045
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 540,
+          "outputTokens": 42,
+          "modelNs": 954779083,
+          "elapsedMs": 956
+        }
+      ]
+    },
+    {
+      "task": "py-free-supported",
+      "project": "cpython",
+      "family": "join-evidence",
+      "seed": 31,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": true,
+          "inputTokens": 469,
+          "outputTokens": 44,
+          "modelNs": 996780834,
+          "elapsedMs": 1000
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 599,
+          "outputTokens": 44,
+          "modelNs": 1190771250,
+          "elapsedMs": 1193
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-feature-list\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-feature-list"
+          },
+          "accepted": true,
+          "inputTokens": 602,
+          "outputTokens": 28,
+          "modelNs": 577217916,
+          "elapsedMs": 578
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-feature-list\",\"status\":\"confirmed\",\"date\":\"\",\"evidence\":[\"py-314-feature-list\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-feature-list"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 735,
+          "outputTokens": 33,
+          "modelNs": 1111692916,
+          "elapsedMs": 1113
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-feature-list\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-feature-list\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-feature-list"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 738,
+          "outputTokens": 44,
+          "modelNs": 905709125,
+          "elapsedMs": 907
+        }
+      ]
+    },
+    {
+      "task": "py-free-supported",
+      "project": "cpython",
+      "family": "join-evidence",
+      "seed": 31,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-01-02\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": true,
+          "inputTokens": 305,
+          "outputTokens": 44,
+          "modelNs": 871587875,
+          "elapsedMs": 874
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 435,
+          "outputTokens": 44,
+          "modelNs": 1099772209,
+          "elapsedMs": 1101
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 438,
+          "outputTokens": 44,
+          "modelNs": 975004250,
+          "elapsedMs": 977
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 438,
+          "outputTokens": 44,
+          "modelNs": 957330417,
+          "elapsedMs": 959
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-314-announcement\",\"status\":\"confirmed\",\"date\":\"2025-10-07\",\"evidence\":[\"py-314-announcement\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-314-announcement"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 438,
+          "outputTokens": 44,
+          "modelNs": 844196916,
+          "elapsedMs": 846
+        }
+      ]
+    },
+    {
+      "task": "py-jit-default",
+      "project": "cpython",
+      "family": "availability-vs-support",
+      "seed": 31,
+      "mode": "version-index",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": true,
+          "inputTokens": 486,
+          "outputTokens": 42,
+          "modelNs": 845933334,
+          "elapsedMs": 848
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 705,
+          "outputTokens": 42,
+          "modelNs": 1283163417,
+          "elapsedMs": 1285
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 708,
+          "outputTokens": 42,
+          "modelNs": 838468167,
+          "elapsedMs": 840
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 708,
+          "outputTokens": 42,
+          "modelNs": 883076333,
+          "elapsedMs": 884
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 708,
+          "outputTokens": 42,
+          "modelNs": 830778750,
+          "elapsedMs": 832
+        }
+      ]
+    },
+    {
+      "task": "py-jit-default",
+      "project": "cpython",
+      "family": "availability-vs-support",
+      "seed": 31,
+      "mode": "adaptive",
+      "outcome": {
+        "pass": false,
+        "reason": "turn-budget"
+      },
+      "trace": [
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"abstain\",\"date\":\"\",\"evidence\":[]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": true,
+          "inputTokens": 316,
+          "outputTokens": 27,
+          "modelNs": 554338250,
+          "elapsedMs": 556
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 535,
+          "outputTokens": 42,
+          "modelNs": 1314846750,
+          "elapsedMs": 1316
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 538,
+          "outputTokens": 42,
+          "modelNs": 932143208,
+          "elapsedMs": 934
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 538,
+          "outputTokens": 42,
+          "modelNs": 804265125,
+          "elapsedMs": 805
+        },
+        {
+          "raw": "{\"action\":\"read\",\"id\":\"py-313-notes\",\"status\":\"confirmed\",\"date\":\"2024-10-07\",\"evidence\":[\"py-313-notes\"]}",
+          "step": {
+            "kind": "read",
+            "id": "py-313-notes"
+          },
+          "accepted": false,
+          "feedback": "document-already-read",
+          "inputTokens": 538,
+          "outputTokens": 42,
+          "modelNs": 878679084,
+          "elapsedMs": 880
+        }
+      ]
+    }
+  ]
+}
