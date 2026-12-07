@@ -74,12 +74,14 @@ function headingsOf(html) {
 }
 
 function cover() {
+  const image = pathToFileURL(join(ROOT, book.coverImage)).href;
+  const title = book.title.split('\n').map((line) => `<span>${esc(line)}</span>`).join('');
   return `<div class="cover">
   <div class="eyebrow">${esc(book.eyebrow)}</div>
-  <h1 class="cover-title notoc">${book.title.split('\n').map(esc).join('<br>')}</h1>
+  <h1 class="cover-title notoc">${title}</h1>
+  <img class="cover-art" src="${esc(image)}" alt="Горо сверяет чек возврата с журналом у принтера">
   <div class="subtitle">${esc(book.subtitle)}</div>
-  <div class="motif">${book.coverSvg ?? ''}</div>
-  <div class="meta"><div class="bar"></div>${esc(book.author)} · РЕДАКЦИЯ ${esc(book.edition)}</div>
+  <div class="meta">${esc(book.author)} <span>Редакция ${esc(book.edition)}</span></div>
 </div>`;
 }
 
@@ -93,7 +95,7 @@ function buildFingerprint() {
     .filter((file) => /\.(?:otf|ttf|woff2?)$/iu.test(file))
     .map((file) => `fonts/${file}`);
   const files = [
-    'book.json', 'build/build.mjs', 'build/style.css', 'build/numbers.json',
+    'book.json', 'build/build.mjs', 'build/style.css', 'build/numbers.json', book.coverImage,
     ...book.chapters.map((file) => `chapters/${file}`), ...fonts,
   ];
   const hash = (data) => createHash('sha256').update(data).digest('hex');
