@@ -96,6 +96,28 @@
 [68] EverMemOS и EverOS. [Статья ACL](https://aclanthology.org/2026.acl-long.2125/), [каскадное удаление](https://github.com/EverMind-AI/EverOS/blob/bc271a37b61c3ebaa05feccce08479c35daac97c/src/everos/service/memory/_delete.py#L1-L25), [проверка источника при консолидации](https://github.com/EverMind-AI/EverOS/blob/bc271a37b61c3ebaa05feccce08479c35daac97c/src/everos/memory/strategies/trigger_profile_clustering.py#L74-L179).
 
 [69] MemOps. [Препринт](https://arxiv.org/abs/2607.12893), [код и данные](https://github.com/MemTensor/MemOps).
+
+[70] OpenAI Agents SDK. [Цикл и лимит ходов](https://openai.github.io/openai-agents-python/running_agents/), [реализация раннера](https://github.com/openai/openai-agents-python/blob/892d4ae5a57f785f18c8ada1bfd930bdc0387a29/src/agents/run.py#L305-L327) и [проверка лимита](https://github.com/openai/openai-agents-python/blob/892d4ae5a57f785f18c8ada1bfd930bdc0387a29/src/agents/run.py#L1609-L1627).
+
+[71] LangGraph JS. [Граф и reducers](https://docs.langchain.com/oss/javascript/langgraph/graph-api), [конфликт обновлений](https://docs.langchain.com/oss/javascript/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE), [checkpoints и pending writes](https://docs.langchain.com/oss/javascript/langgraph/checkpointers), [возобновление из interrupt](https://docs.langchain.com/oss/javascript/langgraph/interrupts).
+
+[72] MCP и Berkeley Function Calling Leaderboard. [Контракт Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), [BFCL](https://gorilla.cs.berkeley.edu/leaderboard.html).
+
+[73] METR. [Measuring AI Ability to Complete Long Software Tasks](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/).
+
+[74] Temporal и AWS. [Event History](https://docs.temporal.io/workflow-execution/event), [политики повтора](https://docs.temporal.io/encyclopedia/retry-policies), [Timeouts, retries, and backoff with jitter](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/).
+
+[75] OpenAI Agents SDK. [Одобрение инструментов](https://openai.github.io/openai-agents-python/human_in_the_loop/), [реализация состояния одобрения](https://github.com/openai/openai-agents-python/blob/892d4ae5a57f785f18c8ada1bfd930bdc0387a29/src/agents/run_state.py#L1430-L1452) и [передача управления](https://openai.github.io/openai-agents-python/handoffs/).
+
+[76] OpenAI. [Running Codex safely at OpenAI](https://openai.com/index/running-codex-safely/).
+
+[77] Anthropic. [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system).
+
+[78] OpenTelemetry. [Семантические соглашения для GenAI](https://github.com/open-telemetry/semantic-conventions-genai/blob/366c18d5cae0644756042093a0b14061bfa47788/docs/gen-ai/gen-ai-agent-spans.md).
+
+[79] SWE-agent. [Обработка результата и исполнения действия](https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/agents.py#L870-L974).
+
+[80] METR. [Эксперимент по продуктивности разработчиков](https://arxiv.org/abs/2507.09089), [обновление дизайна эксперимента](https://metr.org/blog/2026-02-24-uplift-update/).
 :::
 
 ## Надёжность распределённых систем
