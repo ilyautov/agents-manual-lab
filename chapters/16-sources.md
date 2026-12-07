@@ -315,3 +315,15 @@
 [147] Tedrake R. [Planning Under Uncertainty](https://underactuated.mit.edu/belief.html). Конспект курса MIT Underactuated Robotics, раздел о частично наблюдаемых задачах принятия решений.
 
 :::
+
+## Сроки хранения, персональные данные и телеметрия
+
+::: refs
+[148] OWASP. [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Какие данные исключать из журнала, как проверять запись и назначать сроки хранения.
+
+[149] OpenTelemetry. [Handling sensitive data](https://opentelemetry.io/docs/security/handling-sensitive-data/). Минимизация сбора, фильтрация и преобразование атрибутов в OpenTelemetry Collector.
+
+[150] Information Commissioner's Office. [Right to erasure](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/). Пример раздельных сроков для прекращения использования данных и ротации резервных копий в рекомендациях британского регулятора.
+
+[151] European Data Protection Board. [Anonymisation / pseudonymisation](https://www.edpb.europa.eu/topics/ai-and-technology/anonymisation-pseudonymisation_en). Различие между анонимизацией и псевдонимизацией.
+:::

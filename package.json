@@ -32,6 +32,7 @@
     "refund:recover": "node labs/refund-pilot/recovery.ts",
     "agent:first": "node labs/first-agent/run.ts",
     "agent:context": "node labs/context-memory/run.ts",
+    "agent:data": "node labs/agent-data/run.ts",
     "agent:workspace": "node labs/workspace-agent/cli.ts",
     "agent:workspace:demo": "node labs/workspace-agent/demo.ts",
     "agent:research": "node labs/research-agent/run.ts",

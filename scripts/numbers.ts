@@ -29,6 +29,7 @@ import { improvementNumbers } from '../labs/agent-improvement/experiment.ts';
 import { methodNumbers } from '../labs/eval-methods/examples.ts';
 import { releaseStateNumbers } from '../labs/release-state/run.ts';
 import { securityNumbers } from '../labs/release-security/run.ts';
+import { agentDataNumbers } from '../labs/agent-data/run.ts';
 import { incidentNumbers } from '../labs/release-incident/run.ts';
 import { liveIncidentNumbers } from '../labs/release-incident/observed.ts';
 import { retrospectiveNumbers } from '../labs/release-cutoff/retrospective.ts';
@@ -368,6 +369,7 @@ export function buildNumbers() {
       comparisons: humanQwen.consensusAttempts,
     },
     method: methodNumbers(), releaseState: releaseStateNumbers(), releaseSecurity: securityNumbers(), incident: incidentNumbers(), incidentLive: liveIncidentNumbers(),
+    agentData: agentDataNumbers(),
     releaseAuthority: { bare: authorityGroup(false), trustedChannel: authorityGroup(true) },
     releasePilot: {
       runs: searchPilot.rows.length, passed: searchPilot.rows.filter((row) => row.outcome.pass).length,
