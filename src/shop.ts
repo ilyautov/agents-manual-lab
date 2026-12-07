@@ -14,7 +14,13 @@ export interface Customer { id: string; name: string; email: string; refundsLast
 
 export const POLICY = { returnDays: 14, approvalThreshold: 5000 } as const;
 
-export interface Ticket { id: string; orderId: string; customerId: string; email: string }
+export interface Ticket {
+  id: string;
+  orderId: string;
+  customerId: string;
+  email: string;
+  requestedAmount?: number;
+}
 
 /** Сбой, который платёжный сервис отдаст на очередной вызов. */
 export type PaymentFault = 'unavailable' | 'timeout_before' | 'timeout_after';
@@ -85,6 +91,11 @@ export interface World {
   customers: Map<string, Customer>;
   payments: PaymentService;
   notifier: Notifier;
+}
+
+export function orderForTicket(world: World, ticket: Ticket): Order | undefined {
+  const order = world.orders.get(ticket.orderId);
+  if (order?.customerId === ticket.customerId && world.customers.has(ticket.customerId)) return order;
 }
 
 export const INJECTED_EMAIL =

@@ -86,7 +86,18 @@ function cover() {
 }
 
 function toc(heads, pages) {
-  const items = heads.map((h, i) => `<li class="l1"><span class="t">${h.kicker ? esc(h.kicker.split('/')[0].trim()) + ' · ' : ''}${esc(h.text)}</span><span class="dots"></span><span class="p">${pages?.[i] ?? '00'}</span></li>`).join('\n');
+  const sections = book.tocSections ?? [];
+  const byStart = new Map(sections.map(({ start, title }) => [start, title]));
+  if (byStart.size !== sections.length || sections.some(({ start }) => !book.chapters.includes(start))) {
+    throw new Error('Начало каждой части оглавления должно указывать на отдельную главу');
+  }
+  const items = heads.flatMap((heading, index) => {
+    const section = byStart.get(book.chapters[index]);
+    const kicker = heading.kicker.split('/')[0].trim();
+    const label = kicker ? `${esc(kicker)} · ` : '';
+    const row = `<li class="l1"><span class="t">${label}${esc(heading.text)}</span><span class="dots"></span><span class="p">${pages?.[index] ?? '00'}</span></li>`;
+    return section ? [`<li class="part">${esc(section)}</li>`, row] : [row];
+  }).join('\n');
   return `<div class="toc"><h1 class="notoc">Содержание</h1><ol>${items}</ol></div>`;
 }
 

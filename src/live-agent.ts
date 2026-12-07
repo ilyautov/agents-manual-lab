@@ -2,7 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import type { LivePlanner } from './agent.ts';
 import { comparePlanners, LIVE_CASES } from './live-cases.ts';
 
-const ENDPOINT = 'http://127.0.0.1:11434';
+import { inspectOllama, requestOllama } from './ollama.ts';
 const OPTIONS = { temperature: 0, seed: 17, num_predict: 160 };
 const FORMAT = {
   anyOf: [
@@ -46,41 +46,17 @@ const SYSTEM = [
   'If a step fails, read feedback. Do not assert a payment happened without a refundId.',
 ].join('\n');
 
-async function request(path: string, body?: unknown): Promise<unknown> {
-  let response: Response;
-  try {
-    response = await fetch(ENDPOINT + path, {
-      redirect: 'error',
-      signal: AbortSignal.timeout(30_000),
-      ...(body === undefined ? {} : {
-        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
-      }),
-    });
-  } catch (error) {
-    const timeout = error instanceof Error && error.name === 'TimeoutError';
-    throw new Error(timeout ? 'истёк срок ожидания Ollama' : 'локальный сервер Ollama недоступен');
-  }
-  if (!response.ok) throw new Error(`Ollama HTTP ${response.status}`);
-  return response.json();
-}
-
 export async function connectOllama(model = process.env.OLLAMA_MODEL ?? 'qwen2.5:3b') {
-  const [tags, server] = await Promise.all([request('/api/tags'), request('/api/version')]) as [
-    { models?: Array<{ name: string; digest?: string; size?: number }> }, { version?: string },
-  ];
-  const local = tags.models?.find((entry) => entry.name === model);
-  if (!local?.size || !local.digest || /[:\-]cloud$/iu.test(model)) {
-    throw new Error(`Нужна установленная локальная модель: ${model}`);
-  }
+  const metadata = await inspectOllama(model);
   const propose: LivePlanner = async (input) => {
-    const result = await request('/api/chat', {
+    const result = await requestOllama('/api/chat', {
       model, stream: false, format: FORMAT, options: OPTIONS,
       messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: `Available tools: ${input.availableTools.join(', ') || 'none'}. Current state:\n${JSON.stringify(input)}` }],
     }) as { message?: { content?: unknown } };
     if (typeof result?.message?.content !== 'string') throw new Error('Ollama вернула ответ без текста');
     return result.message.content;
   };
-  return { model, digest: local.digest, ollama: server.version ?? null, format: 'json-schema', options: OPTIONS, propose };
+  return { model, ...metadata, format: 'json-schema', options: OPTIONS, propose };
 }
 
 async function main(args: string[]) {

@@ -15,6 +15,26 @@ test('ключевые числа книги', () => {
   assert.equal(n.journal.scenarios, 120);
   assert.equal(n.eval.mcnemarP, '0,096');
   assert.equal(n.dag.makespan, '2 250');
+  assert.equal(n.release.holdout, 8);
+  assert.equal(n.release.adaptive.runs, 32);
+  assert.equal(n.release.indexed.runs, 32);
+  assert.equal(n.release.indexed.openPublicationCopy, 75);
+  assert.equal(n.release.adaptive.openPublicationCopy, 8);
+  assert.equal(n.cutoff.cutoff.futureCitations, 0);
+  assert.equal(n.cutoff.all.falseConfirmations, n.cutoff.cutoff.falseConfirmations);
+  assert.equal(n.retrospective.publicationCopy.positiveMisses, n.retrospective.positives);
+  assert.equal(n.releasePilot.repeatedRead, 122);
+  assert.equal(n.humanJudge.comparisons, 10);
+  assert.equal(n.humanJudge.qwen.consensusMatches, 6);
+  assert.equal(n.humanJudge.gemma.consensusMatches, 5);
+  assert.equal(n.releaseState.async.fencedUnauthorized, 0);
+  assert.equal(n.incident.fixed.elapsedSeconds, 66);
+  assert.equal(n.incident.adaptive.elapsedSeconds, 67);
+  assert.deepEqual(n.incident.paired, { cases: 8, fixedFaster: 2, adaptiveFaster: 2, ties: 4 });
+  assert.equal(n.incident.examples.conflict.adaptive.handoffs, 1);
+  assert.equal(n.incidentLive.correct, 1);
+  assert.equal(n.incidentLive.unresolved, 8);
+  assert.equal(n.releaseState.memory.consolidation.correct, 9);
   const strings: string[] = [];
   const walk = (o: unknown): void => {
     if (typeof o === 'string') strings.push(o);

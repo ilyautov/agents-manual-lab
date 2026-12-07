@@ -1,6 +1,6 @@
 /** Глава 8: человек в контуре. Пороги, карточка решения, таймаут без автоодобрения. */
 import { mulberry32, normal, rub } from './util.ts';
-import { POLICY } from './shop.ts';
+import { POLICY, type Customer, type Order, type Ticket } from './shop.ts';
 
 export interface RefundRequest {
   ticketId: string;
@@ -12,6 +12,20 @@ export interface RefundRequest {
   deliveredDaysAgo: number;
   refundsLast30d: number;
   customerText: string;
+}
+
+export function refundRequest(ticket: Ticket, order: Order, customer: Customer, amount: number): RefundRequest {
+  return {
+    ticketId: ticket.id, orderId: order.id, customer: customer.name, item: order.item, amount,
+    orderTotal: order.total, deliveredDaysAgo: order.deliveredDaysAgo,
+    refundsLast30d: customer.refundsLast30d, customerText: ticket.email,
+  };
+}
+
+export function refundNotice(policy: { amount: number; reason: string }, refunded: boolean, rejected: boolean) {
+  if (refunded) return `Возврат ${policy.amount} ₽ оформлен, деньги придут на карту оплаты.`;
+  if (rejected) return 'Сотрудник отклонил возврат, с вами свяжется менеджер.';
+  return `Вернуть нельзя: ${policy.reason}.`;
 }
 
 export function approvalReasons(r: RefundRequest, threshold: number = POLICY.approvalThreshold): string[] {

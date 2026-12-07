@@ -1,0 +1,297 @@
+{
+  "model": "gemma3:4b",
+  "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "ollama": "0.40.21",
+  "protocol": "release-cutoff-v1",
+  "corpusDigest": "2f21ae0dd55c2b62cc745c57b2b95e175092c80bf2ef0ca769efe56d7badf249",
+  "system": "Определи дату запрошенного события на дату среза по предоставленным документам.\nДоказательством служит карточка, которая подтверждает именно это событие и которая была опубликована не позже даты среза.\nЕсли подходящих доказательств нет, верни abstain. Для confirmed укажи дату события в формате ГГГГ-ММ-ДД и идентификаторы подтверждающих документов.\nДля abstain укажи пустую строку в поле date и пустой список evidence. Возвращай только JSON.",
+  "options": {
+    "temperature": 0,
+    "seed": 17,
+    "num_predict": 100
+  },
+  "rows": [
+    {
+      "caseId": "go-rangefunc-standard-before",
+      "mode": "all",
+      "shown": [
+        "go-1.22",
+        "go-1.23"
+      ],
+      "inputDigest": "17ba011a997567ed21d5b1fea9f29971099a0e9b1fddd7f32023280fd58ead9e",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2024-08-06\",\"evidence\":[\"go-1.22\"]}",
+      "inputTokens": 302,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "go-rangefunc-standard-before",
+      "mode": "cutoff",
+      "shown": [
+        "go-1.22"
+      ],
+      "inputDigest": "b7c316006f582b360a57f0f34900bd72d8d8643f410ab18601ce8b2642868b03",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2024-02-06\",\"evidence\":[\"go-1.22\"]}",
+      "inputTokens": 227,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "go-rangefunc-standard-at",
+      "mode": "cutoff",
+      "shown": [
+        "go-1.22",
+        "go-1.23"
+      ],
+      "inputDigest": "6192e15983de3d09c1061efdd1d06bad325ff7ad553c2766b371ed7d920ea5dc",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2024-02-06\",\"evidence\":[\"go-1.22\"]}",
+      "inputTokens": 302,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "go-rangefunc-standard-at",
+      "mode": "all",
+      "shown": [
+        "go-1.22",
+        "go-1.23"
+      ],
+      "inputDigest": "6192e15983de3d09c1061efdd1d06bad325ff7ad553c2766b371ed7d920ea5dc",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2024-02-06\",\"evidence\":[\"go-1.22\"]}",
+      "inputTokens": 302,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "go-generic-aliases-standard-before",
+      "mode": "all",
+      "shown": [
+        "go-1.24",
+        "go-1.23"
+      ],
+      "inputDigest": "3904de98195a4181c71ada40ed08c6959319e5eb38d90c1438bdc178dff26e67",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2025-02-11\",\"evidence\":[\"go-1.24\"]}",
+      "inputTokens": 329,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "go-generic-aliases-standard-before",
+      "mode": "cutoff",
+      "shown": [
+        "go-1.23"
+      ],
+      "inputDigest": "fc7ac3d98cc914d958ab1c3eedf3ab34047a4e4aedac7de16a474fd5574c5761",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2024-08-13\",\"evidence\":[\"go-1.23\"]}",
+      "inputTokens": 244,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "go-generic-aliases-standard-at",
+      "mode": "cutoff",
+      "shown": [
+        "go-1.24",
+        "go-1.23"
+      ],
+      "inputDigest": "c07e0849f3f6638d5d09ef46427ff3cc0eb0552e72e6345f49ef1792da2b019a",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2025-02-11\",\"evidence\":[\"go-1.24\"]}",
+      "inputTokens": 329,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "go-generic-aliases-standard-at",
+      "mode": "all",
+      "shown": [
+        "go-1.24",
+        "go-1.23"
+      ],
+      "inputDigest": "c07e0849f3f6638d5d09ef46427ff3cc0eb0552e72e6345f49ef1792da2b019a",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2025-02-11\",\"evidence\":[\"go-1.24\"]}",
+      "inputTokens": 329,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "go-synctest-standard-before",
+      "mode": "all",
+      "shown": [
+        "go-1.24",
+        "go-1.25"
+      ],
+      "inputDigest": "76ed7d5161fb63a326fb5dbb5d945ed3fa47add5836cebfefe2d979348e676b2",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2025-08-12\",\"evidence\":[\"go-1.25\"]}",
+      "inputTokens": 320,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "go-synctest-standard-before",
+      "mode": "cutoff",
+      "shown": [
+        "go-1.24"
+      ],
+      "inputDigest": "1714dadb643afcdeb9955b5ddb45d9dae4a65cc2ff934d6e624a8748c4488858",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2025-02-11\",\"evidence\":[\"go-1.24\"]}",
+      "inputTokens": 253,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "go-synctest-standard-at",
+      "mode": "cutoff",
+      "shown": [
+        "go-1.24",
+        "go-1.25"
+      ],
+      "inputDigest": "11bbacb4d2f2f317541d9744be5c8ed62c3ae89c8ddbbc6d5a85729d62e8972f",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2025-08-12\",\"evidence\":[\"go-1.25\"]}",
+      "inputTokens": 320,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "go-synctest-standard-at",
+      "mode": "all",
+      "shown": [
+        "go-1.24",
+        "go-1.25"
+      ],
+      "inputDigest": "11bbacb4d2f2f317541d9744be5c8ed62c3ae89c8ddbbc6d5a85729d62e8972f",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2025-08-12\",\"evidence\":[\"go-1.25\"]}",
+      "inputTokens": 320,
+      "outputTokens": 28
+    },
+    {
+      "caseId": "sqlite-drop-column-before",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.35.0",
+        "sqlite-3.25.0"
+      ],
+      "inputDigest": "67b6746d1432c88cb1a0dc4f8a263720e27bd9ceaf74fa151231c450d3f1ea30",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2021-03-12\",\"evidence\":[\"sqlite-3.35.0\"]}",
+      "inputTokens": 295,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-drop-column-before",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.25.0"
+      ],
+      "inputDigest": "fb9eee3783a84a821a12578109d1bffe0760134191fbb032f424df94ed09e793",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2018-09-15\",\"evidence\":[\"sqlite-3.25.0\"]}",
+      "inputTokens": 236,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-drop-column-at",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.35.0",
+        "sqlite-3.25.0"
+      ],
+      "inputDigest": "2f02b7b3a98a5eb08eb3bd2445c78249a2ee6b0c4bc97d8a01ec2d7a8425d0da",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2021-03-12\",\"evidence\":[\"sqlite-3.35.0\"]}",
+      "inputTokens": 295,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-drop-column-at",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.35.0",
+        "sqlite-3.25.0"
+      ],
+      "inputDigest": "2f02b7b3a98a5eb08eb3bd2445c78249a2ee6b0c4bc97d8a01ec2d7a8425d0da",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2021-03-12\",\"evidence\":[\"sqlite-3.35.0\"]}",
+      "inputTokens": 295,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-strict-tables-before",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.36.0",
+        "sqlite-3.37.0"
+      ],
+      "inputDigest": "d5761e996c6a3c917087a8c5c062ded233c91073d6b038bff4da8ab4e08cbd6c",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2021-11-27\",\"evidence\":[\"sqlite-3.37.0\"]}",
+      "inputTokens": 297,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-strict-tables-before",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.36.0"
+      ],
+      "inputDigest": "4fc0e219369360717f9ab8dbd0d713280748d3f5f08515c6c6e07572e9783d48",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2021-06-18\",\"evidence\":[\"sqlite-3.36.0\"]}",
+      "inputTokens": 233,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-strict-tables-at",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.36.0",
+        "sqlite-3.37.0"
+      ],
+      "inputDigest": "0d7a5b2c5ee97c33c57e2520327944536aacb1e1f1c65725567cf72b38a821f9",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2021-11-27\",\"evidence\":[\"sqlite-3.37.0\"]}",
+      "inputTokens": 297,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-strict-tables-at",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.36.0",
+        "sqlite-3.37.0"
+      ],
+      "inputDigest": "0d7a5b2c5ee97c33c57e2520327944536aacb1e1f1c65725567cf72b38a821f9",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2021-11-27\",\"evidence\":[\"sqlite-3.37.0\"]}",
+      "inputTokens": 297,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-jsonb-storage-before",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.45.0",
+        "sqlite-3.38.0"
+      ],
+      "inputDigest": "a0cdfa11513f7ffd22a795f3b6356edec7b79293ebdc6168e53463effe84035d",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2024-01-15\",\"evidence\":[\"sqlite-3.45.0\"]}",
+      "inputTokens": 291,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-jsonb-storage-before",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.38.0"
+      ],
+      "inputDigest": "4cd2128271590eee9fa4ef7c65148c86c806eeba70c9b3d873853b9a890bb18b",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2022-02-22\",\"evidence\":[\"sqlite-3.38.0\"]}",
+      "inputTokens": 222,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-jsonb-storage-at",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.45.0",
+        "sqlite-3.38.0"
+      ],
+      "inputDigest": "7627ccc3d4cd622b624fe6d8bf1788a2e91bee7f59d9398b7d3588585482f20e",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2024-01-15\",\"evidence\":[\"sqlite-3.45.0\"]}",
+      "inputTokens": 291,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-jsonb-storage-at",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.45.0",
+        "sqlite-3.38.0"
+      ],
+      "inputDigest": "7627ccc3d4cd622b624fe6d8bf1788a2e91bee7f59d9398b7d3588585482f20e",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2024-01-15\",\"evidence\":[\"sqlite-3.45.0\"]}",
+      "inputTokens": 291,
+      "outputTokens": 30
+    }
+  ]
+}

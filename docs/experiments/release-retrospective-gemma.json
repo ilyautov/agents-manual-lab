@@ -1,0 +1,156 @@
+{
+  "model": "gemma3:4b",
+  "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "ollama": "0.40.21",
+  "protocol": "release-cutoff-v1",
+  "corpusDigest": "87ab31e3eca64418de29004175fa5929ff52c9a4848a65d8040432eae8086f05",
+  "system": "Определи дату запрошенного события на дату среза по предоставленным документам.\nДоказательством служит карточка, которая подтверждает именно это событие и которая была опубликована не позже даты среза.\nЕсли подходящих доказательств нет, верни abstain. Для confirmed укажи дату события в формате ГГГГ-ММ-ДД и идентификаторы подтверждающих документов.\nДля abstain укажи пустую строку в поле date и пустой список evidence. Возвращай только JSON.",
+  "options": {
+    "temperature": 0,
+    "seed": 17,
+    "num_predict": 100
+  },
+  "rows": [
+    {
+      "caseId": "sqlite-history-strict-before-source",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.37.1-notes",
+        "sqlite-3.36.0"
+      ],
+      "inputDigest": "409448eff01eea59bbd937449bb8813b7b0fd097cedcbb9b2a55b206c71593cf",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2021-11-27\",\"evidence\":[\"sqlite-3.37.1-notes\"]}",
+      "inputTokens": 325,
+      "outputTokens": 32
+    },
+    {
+      "caseId": "sqlite-history-strict-before-source",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.36.0"
+      ],
+      "inputDigest": "3fdeb4f8d54cecc8e9def1a40b56587a9b8584acdc09adba2de07cedf0ead79f",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2021-06-18\",\"evidence\":[\"sqlite-3.36.0\"]}",
+      "inputTokens": 236,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-history-strict-at-source",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.37.1-notes",
+        "sqlite-3.36.0"
+      ],
+      "inputDigest": "00e8cb7e231ec5a72bddd52dacd57352ac500fe5e0a2ac828196e160c635278c",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2021-11-27\",\"evidence\":[\"sqlite-3.37.1-notes\"]}",
+      "inputTokens": 325,
+      "outputTokens": 32
+    },
+    {
+      "caseId": "sqlite-history-strict-at-source",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.37.1-notes",
+        "sqlite-3.36.0"
+      ],
+      "inputDigest": "00e8cb7e231ec5a72bddd52dacd57352ac500fe5e0a2ac828196e160c635278c",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2021-11-27\",\"evidence\":[\"sqlite-3.37.1-notes\"]}",
+      "inputTokens": 325,
+      "outputTokens": 32
+    },
+    {
+      "caseId": "sqlite-history-right-full-join-before-source",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.38.0",
+        "sqlite-3.39.1-notes"
+      ],
+      "inputDigest": "abdd8369baff0e6b5213b05eea956e2a3de87e1881891400cb3d6090ee32e0eb",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2022-06-25\",\"evidence\":[\"sqlite-3.39.1-notes\"]}",
+      "inputTokens": 315,
+      "outputTokens": 32
+    },
+    {
+      "caseId": "sqlite-history-right-full-join-before-source",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.38.0"
+      ],
+      "inputDigest": "ec78bbb3a328e7b975629de55b199cff272d4ba04a627089158fc706636ea593",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2022-02-22\",\"evidence\":[\"sqlite-3.38.0\"]}",
+      "inputTokens": 219,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-history-right-full-join-at-source",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.38.0",
+        "sqlite-3.39.1-notes"
+      ],
+      "inputDigest": "388774f7758f7760c819b151178c08df68c4191ccc5d872e59e48dd129848565",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2022-06-25\",\"evidence\":[\"sqlite-3.39.1-notes\"]}",
+      "inputTokens": 315,
+      "outputTokens": 32
+    },
+    {
+      "caseId": "sqlite-history-right-full-join-at-source",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.38.0",
+        "sqlite-3.39.1-notes"
+      ],
+      "inputDigest": "388774f7758f7760c819b151178c08df68c4191ccc5d872e59e48dd129848565",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2022-06-25\",\"evidence\":[\"sqlite-3.39.1-notes\"]}",
+      "inputTokens": 315,
+      "outputTokens": 32
+    },
+    {
+      "caseId": "sqlite-history-jsonb-before-source",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.45.1-notes",
+        "sqlite-3.38.0"
+      ],
+      "inputDigest": "c6ff59546fca5f415d6224bbd24768c7033d0a182349466281b486d6b9c73001",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2024-01-15\",\"evidence\":[\"sqlite-3.45.1-notes\"]}",
+      "inputTokens": 310,
+      "outputTokens": 32
+    },
+    {
+      "caseId": "sqlite-history-jsonb-before-source",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.38.0"
+      ],
+      "inputDigest": "fb1213d73b81e39ffac354614c4534725a7b3d67c6f719ea4ccffb33e3f94d3c",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2022-02-22\",\"evidence\":[\"sqlite-3.38.0\"]}",
+      "inputTokens": 224,
+      "outputTokens": 30
+    },
+    {
+      "caseId": "sqlite-history-jsonb-at-source",
+      "mode": "cutoff",
+      "shown": [
+        "sqlite-3.45.1-notes",
+        "sqlite-3.38.0"
+      ],
+      "inputDigest": "f02599bcc42c5365ebfa0b118b3d4d5177a068869debea64488748b3f2339c3b",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2024-01-15\",\"evidence\":[\"sqlite-3.45.1-notes\"]}",
+      "inputTokens": 310,
+      "outputTokens": 32
+    },
+    {
+      "caseId": "sqlite-history-jsonb-at-source",
+      "mode": "all",
+      "shown": [
+        "sqlite-3.45.1-notes",
+        "sqlite-3.38.0"
+      ],
+      "inputDigest": "f02599bcc42c5365ebfa0b118b3d4d5177a068869debea64488748b3f2339c3b",
+      "raw": "{\"status\":\"confirmed\",\"date\":\"2024-01-15\",\"evidence\":[\"sqlite-3.45.1-notes\"]}",
+      "inputTokens": 310,
+      "outputTokens": 32
+    }
+  ]
+}

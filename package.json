@@ -27,6 +27,20 @@
     "demo:agent": "node src/demo-agent.ts",
     "live": "node src/live-agent.ts",
     "live:evaluate": "node src/live-agent.ts --evaluate",
-    "invoice": "node labs/invoice-transfer/run.ts"
+    "invoice": "node labs/invoice-transfer/run.ts",
+    "refund:compare": "node labs/refund-pilot/compare.ts",
+    "refund:recover": "node labs/refund-pilot/recovery.ts",
+    "agent:first": "node labs/first-agent/run.ts",
+    "agent:context": "node labs/context-memory/run.ts",
+    "agent:workspace": "node labs/workspace-agent/cli.ts",
+    "agent:workspace:demo": "node labs/workspace-agent/demo.ts",
+    "agent:research": "node labs/research-agent/run.ts",
+    "eval:portable": "node labs/portable-eval/run.ts",
+    "agent:improve": "node labs/agent-improvement/run.ts",
+    "release:live": "node labs/release-engineer/live.ts",
+    "release:feedback": "node labs/release-engineer/feedback.ts",
+    "release:state": "node labs/release-state/run.ts",
+    "eval:judge": "node labs/eval-methods/judge.ts",
+    "release:incident": "node labs/release-incident/run.ts"
   }
 }

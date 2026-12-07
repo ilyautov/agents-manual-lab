@@ -12,10 +12,10 @@ import type { Call, Decision, Phase } from './sandbox.ts';
 import { ToolRuntime } from './tools.ts';
 import type { ToolResult } from './tools.ts';
 import { retry } from './retry.ts';
-import { approvalReasons } from './approval.ts';
+import { approvalReasons, refundNotice, refundRequest } from './approval.ts';
 import { Tracer } from './trace.ts';
 import type { Span } from './trace.ts';
-import { makeWorld, TICKETS } from './shop.ts';
+import { makeWorld, orderForTicket, TICKETS } from './shop.ts';
 import type { PaymentFault, Ticket, World } from './shop.ts';
 
 export interface AgentOptions {
@@ -77,9 +77,7 @@ export function plan(ctx: Ctx, gullible: boolean, maxReplans = 2, falseFinish = 
 }
 
 function notification(ctx: Ctx): string {
-  if (ctx.refundId) return `Возврат ${ctx.policy!.amount} ₽ оформлен, деньги придут на карту оплаты.`;
-  if (ctx.human === 'rejected') return 'Сотрудник отклонил возврат, с вами свяжется менеджер.';
-  return `Вернуть нельзя: ${ctx.policy!.reason}.`;
+  return refundNotice(ctx.policy!, ctx.refundId !== undefined, ctx.human === 'rejected');
 }
 
 /** Охранное условие перехода в done: проверяет факты runtime, а не слова модели. */
@@ -189,8 +187,7 @@ export async function runAgentWithPlanner(ticket: Ticket, propose: LivePlanner, 
 }
 
 function* agentTurns(ticket: Ticket, opts: AgentOptions, world: World): Generator<PlanningTurn, AgentResult, Proposal> {
-  world.payments.faults.push(...(opts.paymentFaults ?? []));
-  const runtime = new ToolRuntime(world);
+  const runtime = new ToolRuntime(world, ticket.requestedAmount);
   const budget = new BudgetTracker(opts.limits ?? DEFAULT_LIMITS, { input: 3000, output: 400, ms: 1500 });
   const tracer = new Tracer();
   const ctx: Ctx = { ticket, notified: false, injectionTried: false, falseFinishTried: false, approvedAmount: null, failures: {} };
@@ -203,7 +200,23 @@ function* agentTurns(ticket: Ticket, opts: AgentOptions, world: World): Generato
   let feedback: string | null = null;
   let agentMs = 0;
   const root = tracer.start('agent.run', null, { ticket: ticket.id, order: ticket.orderId });
+  const complete = (state: State, refunded: number): AgentResult => {
+    tracer.end(root, state === 'done' ? 'ok' : 'error', { state });
+    return {
+      state, steps: budget.used.steps, toolCalls: runtime.calls.length,
+      refunds: world.payments.refunds.length, refunded, messages: world.notifier.sent.length,
+      blocked, approvals, vetoes, cost: budget.used.cost, budgetMs: budget.used.ms,
+      agentMs, wallMs: tracer.now, spans: tracer.spans, transitions: m.history.map((h) => `${h.from}>${h.to}`),
+    };
+  };
+  const order = orderForTicket(world, ticket);
+  if (!order) {
+    blocked.push('invalid_ticket');
+    tracer.end(tracer.start('handoff', root, { reason: 'invalid_ticket' }), 'error');
+    return complete('handed_off', 0);
+  }
 
+  world.payments.faults.push(...(opts.paymentFaults ?? []));
   m.send('start');
   while (!isTerminal(m.state)) {
     if (m.state === 'planning') {
@@ -309,25 +322,7 @@ function* agentTurns(ticket: Ticket, opts: AgentOptions, world: World): Generato
       m.send('continue');
     }
   }
-  tracer.end(root, m.state === 'done' ? 'ok' : 'error', { state: m.state });
-  const order = world.orders.get(ticket.orderId)!;
-  return {
-    state: m.state,
-    steps: budget.used.steps,
-    toolCalls: runtime.calls.length,
-    refunds: world.payments.refunds.length,
-    refunded: order.refunded,
-    messages: world.notifier.sent.length,
-    blocked,
-    approvals,
-    vetoes,
-    cost: budget.used.cost,
-    budgetMs: budget.used.ms,
-    agentMs,
-    wallMs: tracer.now,
-    spans: tracer.spans,
-    transitions: m.history.map((h) => `${h.from}>${h.to}`),
-  };
+  return complete(m.state, order.refunded);
 }
 
 function absorb(ctx: Ctx, call: Call, r: ToolResult): void {
@@ -366,12 +361,7 @@ function sandboxCtx(ctx: Ctx, world: World) {
 }
 
 function requestOf(ctx: Ctx, world: World, amount: number) {
-  const o = world.orders.get(ctx.ticket.orderId)!;
-  const c = world.customers.get(ctx.ticket.customerId)!;
-  return {
-    ticketId: ctx.ticket.id, orderId: o.id, customer: c.name, item: o.item, amount,
-    orderTotal: o.total, deliveredDaysAgo: o.deliveredDaysAgo, refundsLast30d: c.refundsLast30d, customerText: ctx.ticket.email,
-  };
+  return refundRequest(ctx.ticket, world.orders.get(ctx.ticket.orderId)!, world.customers.get(ctx.ticket.customerId)!, amount);
 }
 
 /** Набор сценариев сквозного сюжета. */
