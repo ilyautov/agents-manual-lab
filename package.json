@@ -27,6 +27,8 @@
     "demo:agent": "node src/demo-agent.ts",
     "live": "node src/live-agent.ts",
     "live:evaluate": "node src/live-agent.ts --evaluate",
-    "invoice": "node labs/invoice-transfer/run.ts"
+    "invoice": "node labs/invoice-transfer/run.ts",
+    "refund:compare": "node labs/refund-pilot/compare.ts",
+    "refund:recover": "node labs/refund-pilot/recovery.ts"
   }
 }

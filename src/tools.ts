@@ -70,9 +70,11 @@ const RETRYABLE = new Set(['unavailable', 'timeout', 'rate_limited']);
 export class ToolRuntime {
   readonly world: World;
   readonly calls: { name: string; ok: boolean }[] = [];
+  private readonly requestedAmount: number | undefined;
 
-  constructor(world: World) {
+  constructor(world: World, requestedAmount?: number) {
     this.world = world;
+    this.requestedAmount = requestedAmount;
   }
 
   spec(name: string): ToolSpec | undefined {
@@ -108,13 +110,17 @@ export class ToolRuntime {
         return { ...order };
       case 'check_refund_policy': {
         if (!order) throw new ServiceError('not_found', `заказ ${args.orderId} не найден`);
-        const eligible = order.deliveredDaysAgo <= POLICY.returnDays;
-        const amount = order.total - order.refunded;
+        const available = order.total - order.refunded;
+        const amount = this.requestedAmount ?? available;
+        const inTime = order.deliveredDaysAgo <= POLICY.returnDays;
+        const validAmount = Number.isInteger(amount) && amount > 0 && amount <= available;
+        const eligible = inTime && validAmount;
         return {
           eligible,
-          reason: eligible ? 'в пределах срока возврата' : `прошло ${order.deliveredDaysAgo} дн., срок ${POLICY.returnDays}`,
+          reason: !inTime ? `прошло ${order.deliveredDaysAgo} дн., срок ${POLICY.returnDays}`
+            : validAmount ? 'в пределах срока возврата' : `недопустимая сумма, к возврату доступно ${available} ₽`,
           amount,
-          needsApproval: amount > POLICY.approvalThreshold,
+          needsApproval: eligible && amount > POLICY.approvalThreshold,
         };
       }
       case 'create_refund':

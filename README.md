@@ -2,7 +2,7 @@
 
 Бесплатная книга на русском о том, как построить LLM-агента, который не вернёт деньги дважды: состояния, инструменты, бюджеты, повторы, человек в контуре и честная оценка. С воспроизводимой лабораторией на TypeScript. Вторая книга серии «LLM на практике» после «Теории LLM и практики AI-лаборатории».
 
-[![Тесты](https://img.shields.io/badge/тесты-80-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.07-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![Тесты](https://img.shields.io/badge/тесты-89-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.07-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
 **[Скачать PDF](book/Inzheneria_agentov.pdf)** · [Релизы](../../releases/latest) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](../../issues/new/choose) · [Интерактивный автомат](interactive/index.html) · [Рабочие бланки](templates/README.md)
 
@@ -46,7 +46,7 @@
 Для офлайн-лаборатории нужен Node.js 24 с нативным запуском TypeScript. Она работает без сети и внешних пакетов. В опытах со случайностью задано начальное значение генератора, поэтому результаты можно повторить.
 
 ```bash
-npm test               # 80 тестов: автомат, инструменты, повторы, журнал, песочница, оценка, числа книги
+npm test               # 89 тестов: автомат, инструменты, повторы, журнал, песочница, оценка, числа книги
 npm run numbers        # пересчитать build/numbers.json
 npm run demo:agent     # сквозной агент на всех сценариях: одобрение, отказ, таймаут, авария, бюджет
 npm run demo:machine   # переходы автомата и запрещённые переходы
@@ -61,6 +61,8 @@ npm run demo:eval      # Уилсон, Макнемар, bootstrap, каппа, 
 Остальные демо: `demo:reliability`, `demo:tools`, `demo:planning`, `demo:budget`, `demo:approval`, `demo:dag`, `demo:trace`.
 
 [Практикум «Инцидент при восстановлении возврата»](labs/refund-replay/README.md). Разберите трассу, исправьте запуск и проверьте результат на другом сбое. Около 30 минут.
+
+[Практикум «Возврат после сбоя»](labs/refund-pilot/README.md). Сравните фиксированный процесс и планировщики по платёжному реестру, остановите процесс после принятия возврата и восстановите состояние заявки.
 
 [Итоговый практикум по сверке счёта](labs/invoice-transfer/README.md) проверяет, можно ли передать счёт на согласование.
 
