@@ -312,4 +312,6 @@
 
 [146] Geifman Y., El-Yaniv R. [SelectiveNet: A Deep Neural Network with an Integrated Reject Option](https://proceedings.mlr.press/v97/geifman19a.html).
 
+[147] Tedrake R. [Planning Under Uncertainty](https://underactuated.mit.edu/belief.html). Конспект курса MIT Underactuated Robotics, раздел о частично наблюдаемых задачах принятия решений.
+
 :::

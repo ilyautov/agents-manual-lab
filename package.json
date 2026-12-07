@@ -40,6 +40,7 @@
     "release:live": "node labs/release-engineer/live.ts",
     "release:feedback": "node labs/release-engineer/feedback.ts",
     "release:state": "node labs/release-state/run.ts",
-    "eval:judge": "node labs/eval-methods/judge.ts"
+    "eval:judge": "node labs/eval-methods/judge.ts",
+    "release:incident": "node labs/release-incident/run.ts"
   }
 }

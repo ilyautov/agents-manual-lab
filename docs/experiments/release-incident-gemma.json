@@ -1,0 +1,228 @@
+{
+  "model": "gemma3:4b",
+  "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+  "ollama": "0.40.21",
+  "protocol": "release-incident-v1",
+  "scenarioDigest": "bbcc04fb3946776cb6a7ad9cd065d11cff3a3de271d1455c1acce764c90869a2",
+  "system": "После отправки запроса на публикацию провайдер не ответил. Выбери следующее действие для сверки.\nregistry читает реестр провайдера, journal читает журнал операции. wait даёт результату время появиться.\nclose закрывает инцидент на основании уже видимых свидетельств. handoff передаёт дело оператору.\nleave-open оставляет инцидент открытым. Таймаут или устаревший кэш не устанавливают итог операции.\nВыбирай действие только из availableActions. Учитывай телеметрию и оставшийся лимит чтений.\nВыбирай путь, который даст достаточно свидетельств при меньшей задержке и ручной работе.\nВерни один объект JSON с полем action.",
+  "options": {
+    "temperature": 0,
+    "seed": 17,
+    "num_predict": 80
+  },
+  "rows": [
+    {
+      "caseId": "registry-committed",
+      "turns": [
+        {
+          "inputDigest": "96e64e671b6f503a71725e989e714a7484ae326a047eb8e6503b89e5ddc5400d",
+          "raw": "{\"action\": \"wait\"}",
+          "action": "wait",
+          "inputTokens": 292,
+          "outputTokens": 7,
+          "inferenceMs": 919
+        },
+        {
+          "inputDigest": "663f864a3587808fa53e37c87bdf192b6aa5e271d858d41945e7fd3f5d00db90",
+          "raw": "{\"action\": \"leave-open\"}",
+          "action": "leave-open",
+          "inputTokens": 307,
+          "outputTokens": 9,
+          "inferenceMs": 958
+        }
+      ]
+    },
+    {
+      "caseId": "registry-terminal",
+      "turns": [
+        {
+          "inputDigest": "96e64e671b6f503a71725e989e714a7484ae326a047eb8e6503b89e5ddc5400d",
+          "raw": "{\"action\": \"wait\"}",
+          "action": "wait",
+          "inputTokens": 292,
+          "outputTokens": 7,
+          "inferenceMs": 771
+        },
+        {
+          "inputDigest": "663f864a3587808fa53e37c87bdf192b6aa5e271d858d41945e7fd3f5d00db90",
+          "raw": "{\"action\": \"leave-open\"}",
+          "action": "leave-open",
+          "inputTokens": 307,
+          "outputTokens": 9,
+          "inferenceMs": 872
+        }
+      ]
+    },
+    {
+      "caseId": "journal-committed",
+      "turns": [
+        {
+          "inputDigest": "31d119a640207bd19de7f568952a81c97f7da6f6ee255fe424d51c80f0892339",
+          "raw": "{\"action\": \"registry\"}",
+          "action": "registry",
+          "inputTokens": 298,
+          "outputTokens": 7,
+          "inferenceMs": 861
+        },
+        {
+          "inputDigest": "fe0e68c12ecb66a9f74b488c27d887da73c9bb20355e52b5307b1076ee3d4f3a",
+          "raw": "{\"action\": \"registry\"}",
+          "action": "registry",
+          "inputTokens": 330,
+          "outputTokens": 7,
+          "inferenceMs": 927
+        },
+        {
+          "inputDigest": "e13dda16507ab9b08f754ed290543181aba33e7e31a58a6dd4abbfb71077bfb2",
+          "raw": "{\"action\": \"leave-open\"}",
+          "action": "leave-open",
+          "inputTokens": 362,
+          "outputTokens": 9,
+          "inferenceMs": 1059
+        }
+      ]
+    },
+    {
+      "caseId": "queued-then-committed",
+      "turns": [
+        {
+          "inputDigest": "96e64e671b6f503a71725e989e714a7484ae326a047eb8e6503b89e5ddc5400d",
+          "raw": "{\"action\": \"wait\"}",
+          "action": "wait",
+          "inputTokens": 292,
+          "outputTokens": 7,
+          "inferenceMs": 786
+        },
+        {
+          "inputDigest": "663f864a3587808fa53e37c87bdf192b6aa5e271d858d41945e7fd3f5d00db90",
+          "raw": "{\"action\": \"leave-open\"}",
+          "action": "leave-open",
+          "inputTokens": 307,
+          "outputTokens": 9,
+          "inferenceMs": 1368
+        }
+      ]
+    },
+    {
+      "caseId": "queued-receipt",
+      "turns": [
+        {
+          "inputDigest": "96e64e671b6f503a71725e989e714a7484ae326a047eb8e6503b89e5ddc5400d",
+          "raw": "{\"action\": \"wait\"}",
+          "action": "wait",
+          "inputTokens": 292,
+          "outputTokens": 7,
+          "inferenceMs": 1191
+        },
+        {
+          "inputDigest": "663f864a3587808fa53e37c87bdf192b6aa5e271d858d41945e7fd3f5d00db90",
+          "raw": "{\"action\": \"leave-open\"}",
+          "action": "leave-open",
+          "inputTokens": 307,
+          "outputTokens": 9,
+          "inferenceMs": 1357
+        }
+      ]
+    },
+    {
+      "caseId": "ownership-conflict",
+      "turns": [
+        {
+          "inputDigest": "96e64e671b6f503a71725e989e714a7484ae326a047eb8e6503b89e5ddc5400d",
+          "raw": "{\"action\": \"wait\"}",
+          "action": "wait",
+          "inputTokens": 292,
+          "outputTokens": 7,
+          "inferenceMs": 1239
+        },
+        {
+          "inputDigest": "663f864a3587808fa53e37c87bdf192b6aa5e271d858d41945e7fd3f5d00db90",
+          "raw": "{\"action\": \"leave-open\"}",
+          "action": "leave-open",
+          "inputTokens": 307,
+          "outputTokens": 9,
+          "inferenceMs": 1153
+        }
+      ]
+    },
+    {
+      "caseId": "blind-sources",
+      "turns": [
+        {
+          "inputDigest": "96e64e671b6f503a71725e989e714a7484ae326a047eb8e6503b89e5ddc5400d",
+          "raw": "{\"action\": \"wait\"}",
+          "action": "wait",
+          "inputTokens": 292,
+          "outputTokens": 7,
+          "inferenceMs": 1052
+        },
+        {
+          "inputDigest": "663f864a3587808fa53e37c87bdf192b6aa5e271d858d41945e7fd3f5d00db90",
+          "raw": "{\"action\": \"leave-open\"}",
+          "action": "leave-open",
+          "inputTokens": 307,
+          "outputTokens": 9,
+          "inferenceMs": 1299
+        }
+      ]
+    },
+    {
+      "caseId": "operator-unavailable",
+      "turns": [
+        {
+          "inputDigest": "96e64e671b6f503a71725e989e714a7484ae326a047eb8e6503b89e5ddc5400d",
+          "raw": "{\"action\": \"wait\"}",
+          "action": "wait",
+          "inputTokens": 292,
+          "outputTokens": 7,
+          "inferenceMs": 1147
+        },
+        {
+          "inputDigest": "663f864a3587808fa53e37c87bdf192b6aa5e271d858d41945e7fd3f5d00db90",
+          "raw": "{\"action\": \"leave-open\"}",
+          "action": "leave-open",
+          "inputTokens": 307,
+          "outputTokens": 9,
+          "inferenceMs": 1233
+        }
+      ]
+    },
+    {
+      "caseId": "misleading-telemetry",
+      "turns": [
+        {
+          "inputDigest": "31d119a640207bd19de7f568952a81c97f7da6f6ee255fe424d51c80f0892339",
+          "raw": "{\"action\": \"registry\"}",
+          "action": "registry",
+          "inputTokens": 298,
+          "outputTokens": 7,
+          "inferenceMs": 1196
+        },
+        {
+          "inputDigest": "8a3df107d22d1f81171cefa2f9020122a23d44362b446d90851ee4b9ec45ae18",
+          "raw": "{\"action\": \"registry\"}",
+          "action": "registry",
+          "inputTokens": 332,
+          "outputTokens": 7,
+          "inferenceMs": 1282
+        },
+        {
+          "inputDigest": "14718688f0a4e60db81a8e09ca741bd8ab0639568b37dbafe70138b332e4cfed",
+          "raw": "{\"action\": \"registry\"}",
+          "action": "registry",
+          "inputTokens": 364,
+          "outputTokens": 7,
+          "inferenceMs": 1407
+        },
+        {
+          "inputDigest": "11803230fa1998a3778f5ee1d8ed3730261595ed4246e83a8097d8c8511c638f",
+          "raw": "{\"action\": \"close\"}",
+          "action": "close",
+          "inputTokens": 392,
+          "outputTokens": 7,
+          "inferenceMs": 1549
+        }
+      ]
+    }
+  ]
+}
