@@ -33,6 +33,7 @@
     "18-glossary.md",
     "19-memory-architectures.md",
     "20-memory-research.md",
-    "21-runtime-research.md"
+    "21-runtime-research.md",
+    "22-agent-runtime-audits.md"
   ]
 }

@@ -118,6 +118,30 @@
 [79] SWE-agent. [Обработка результата и исполнения действия](https://github.com/SWE-agent/SWE-agent/blob/3ea751c087f32b16e039a2233dd6eefecef325d5/sweagent/agent/agents.py#L870-L974).
 
 [80] METR. [Эксперимент по продуктивности разработчиков](https://arxiv.org/abs/2507.09089), [обновление дизайна эксперимента](https://metr.org/blog/2026-02-24-uplift-update/).
+
+[81] Anthropic. Claude Code. [Рабочий цикл и сессии](https://code.claude.com/docs/en/how-claude-code-works), [контрольные точки и откат](https://code.claude.com/docs/en/checkpointing).
+
+[82] Anthropic. Claude Code. [Хук PreToolUse и способы загрузки файлов](https://code.claude.com/docs/en/hooks#pretooluse), [разрешения и права хуков](https://code.claude.com/docs/en/permissions#extend-permissions-with-hooks), [песочница Bash](https://code.claude.com/docs/en/sandboxing).
+
+[83] OpenAI. Codex, коммит aea60fb. [Обработчик turn/start](https://github.com/openai/codex/blob/aea60fb80a6236f7c214239622ab127bf1089018/codex-rs/app-server/src/request_processors/turn_processor.rs#L741-L797), [цикл хода и продолжение](https://github.com/openai/codex/blob/aea60fb80a6236f7c214239622ab127bf1089018/codex-rs/core/src/session/turn.rs#L648-L748).
+
+[84] OpenAI. Codex, коммит aea60fb. [Шлюз параллельного исполнения](https://github.com/openai/codex/blob/aea60fb80a6236f7c214239622ab127bf1089018/codex-rs/core/src/tools/parallel.rs#L338-L360), [запись rollout](https://github.com/openai/codex/blob/aea60fb80a6236f7c214239622ab127bf1089018/codex-rs/rollout/src/recorder.rs), [восстановление истории](https://github.com/openai/codex/blob/aea60fb80a6236f7c214239622ab127bf1089018/codex-rs/core/src/session/rollout_reconstruction.rs#L126-L165).
+
+[85] Nous Research. Hermes Agent, коммит 1a7d439. [Цикл](https://github.com/NousResearch/hermes-agent/blob/1a7d4395ec9550b52066669b0e84d202f5625467/agent/conversation_loop.py#L1689-L1776), [сборка запроса](https://github.com/NousResearch/hermes-agent/blob/1a7d4395ec9550b52066669b0e84d202f5625467/agent/turn_context.py#L1462), [разбиение пачки инструментов](https://github.com/NousResearch/hermes-agent/blob/1a7d4395ec9550b52066669b0e84d202f5625467/run_agent.py#L1365-L1394).
+
+[86] Nous Research. Hermes Agent, коммит 1a7d439. [Запись сообщений](https://github.com/NousResearch/hermes-agent/blob/1a7d4395ec9550b52066669b0e84d202f5625467/agent/session_persistence.py#L280-L373), [финализация и память](https://github.com/NousResearch/hermes-agent/blob/1a7d4395ec9550b52066669b0e84d202f5625467/agent/turn_finalizer.py#L623-L648), [гейт терминала](https://github.com/NousResearch/hermes-agent/blob/1a7d4395ec9550b52066669b0e84d202f5625467/tools/terminal_tool.py#L1225-L1248).
+
+[87] OpenClaw, коммит 654b29e. [Встроенный и внешние рантаймы](https://github.com/openclaw/openclaw/blob/654b29e9f4513af50274e366805554406f7593c0/docs/agent-runtime-architecture.md), [цикл, квитанция и транскрипт](https://github.com/openclaw/openclaw/blob/654b29e9f4513af50274e366805554406f7593c0/docs/concepts/agent-loop.md#L16-L91).
+
+[88] OpenClaw, коммит 654b29e. [Очередь](https://github.com/openclaw/openclaw/blob/654b29e9f4513af50274e366805554406f7593c0/docs/concepts/queue.md), [steering и исполнение инструментов](https://github.com/openclaw/openclaw/blob/654b29e9f4513af50274e366805554406f7593c0/packages/agent-core/src/agent-loop.ts#L242-L353), [песочница](https://docs.openclaw.ai/sandboxing).
+
+[89] OpenCode v2, коммит 3c19371. [Подготовка промпта](https://github.com/anomalyco/opencode/blob/3c193711eb7d77fa2d69b6ff906afb0bd4f74b8e/packages/core/src/session/prompt.ts#L34-L86), [попытка исполнения шага](https://github.com/anomalyco/opencode/blob/3c193711eb7d77fa2d69b6ff906afb0bd4f74b8e/packages/core/src/session/runner/step.ts), [схема хранения](https://github.com/anomalyco/opencode/blob/3c193711eb7d77fa2d69b6ff906afb0bd4f74b8e/packages/core/src/session/sql.ts#L28-L153), [claim и завершение хода](https://github.com/anomalyco/opencode/blob/3c193711eb7d77fa2d69b6ff906afb0bd4f74b8e/packages/core/src/session/execution.ts#L84-L218).
+
+[90] OpenCode v2, коммит 3c19371. [Композиция разрешений](https://github.com/anomalyco/opencode/blob/3c193711eb7d77fa2d69b6ff906afb0bd4f74b8e/packages/core/src/permission/policy.ts#L51-L128), [восстановление файлов](https://github.com/anomalyco/opencode/blob/3c193711eb7d77fa2d69b6ff906afb0bd4f74b8e/packages/core/src/session/revert.ts#L25-L69).
+
+[91] OpenWork, коммит 7036e38. [Лицензирование](https://github.com/different-ai/openwork/blob/7036e3807c4461ccf6059ab736e18e6528f3c86f/README.md#L95-L102), [запуск управляемого OpenCode](https://github.com/different-ai/openwork/blob/7036e3807c4461ccf6059ab736e18e6528f3c86f/apps/server/src/managed-opencode-v2.ts#L542-L573), [ответ на разрешение](https://github.com/different-ai/openwork/blob/7036e3807c4461ccf6059ab736e18e6528f3c86f/apps/app/src/app/lib/opencode-v2-adapter.ts#L2464-L2502).
+
+[92] OpenWork, коммит 7036e38. [Границы локального и облачного режимов](https://github.com/different-ai/openwork/blob/7036e3807c4461ccf6059ab736e18e6528f3c86f/docs/security/openwork-architecture.md), [гарантии удалённого допуска](https://github.com/different-ai/openwork/blob/7036e3807c4461ccf6059ab736e18e6528f3c86f/docs/session-offloading-architecture.md#L224-L254), [восстановление runner](https://github.com/different-ai/openwork/blob/7036e3807c4461ccf6059ab736e18e6528f3c86f/packages/remote-sessions/src/runner.ts#L194-L275).
 :::
 
 ## Надёжность распределённых систем
