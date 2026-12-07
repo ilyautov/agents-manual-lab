@@ -70,6 +70,8 @@ npm run demo:eval      # Уилсон, Макнемар, bootstrap, каппа, 
 
 [Как устроена память агентов](chapters/19-memory-architectures.md). Сравнение Codex, Claude Code, OpenClaw, Hermes, Letta, Zep и LangGraph по хранению, загрузке, консолидации, устареванию и защите от загрязнения.
 
+[Исследования памяти и открытые реализации](chapters/20-memory-research.md). От Generative Agents и MemGPT до Hindsight и MemOS. Отдельные оценки для извлечения, обновления и забывания, действий между сессиями и загрязнения памяти.
+
 [Итоговый практикум по сверке счёта](labs/invoice-transfer/README.md) проверяет, можно ли передать счёт на согласование.
 
 ### Что здесь моделируется честно, а что нет

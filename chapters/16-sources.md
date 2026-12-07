@@ -54,6 +54,48 @@
 [47] Lin K. et al. Sleep-time Compute: Beyond Inference Scaling at Test-time. 2025. arXiv:2504.13171.
 
 [48] OWASP. Top 10 for Agentic Applications, ASI06 Memory & Context Poisoning. https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/
+
+[49] Nous Research. Hermes Agent v0.23.6. [Релиз](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6), [память](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/website/docs/user-guide/features/memory.md), [инициализация](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/agent_init.py#L1125-L1201), [проверка при загрузке](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/tools/memory_tool_store.py#L223-L258), [обновление промпта](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/system_prompt.py#L850-L868), [вызов при компактизации](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/conversation_compression.py#L2996-L3034).
+
+[50] Nous Research. [Сессии](https://hermes-agent.nousresearch.com/docs/user-guide/sessions), [хранение](https://hermes-agent.nousresearch.com/docs/developer-guide/session-storage), [компактизация](https://hermes-agent.nousresearch.com/docs/developer-guide/context-compression-and-caching), [контекст проекта](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files), [профили](https://hermes-agent.nousresearch.com/docs/user-guide/profiles).
+
+[51] Nous Research и Hindsight. [Провайдеры](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers), [Honcho](https://hermes-agent.nousresearch.com/docs/user-guide/features/honcho), [интеграция Hindsight](https://hindsight.ai/oss/sdks/integrations/hermes), [интерфейс движка контекста](https://hermes-agent.nousresearch.com/docs/developer-guide/context-engine-plugin).
+
+[52] Hermes Agent. [Навыки](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills), [Memory Wiki](https://github.com/NousResearch/hermes-official-plugins/tree/main/memory-wiki), [LLM Wiki](https://github.com/NousResearch/hermes-agent/tree/v0.23.6/optional-skills/research/llm-wiki), [LCM-X](https://hermes-agent.nousresearch.com/docs/plugins/hermes-lcm-x), [траектории](https://hermes-agent.nousresearch.com/docs/developer-guide/trajectory-format).
+
+[53] Сторонние плагины Hermes. [Mnemosyne](https://github.com/mnemosyne-oss/mnemosyne/blob/main/integrations/hermes/README.md), [Mnemos](https://hermes-agent.nousresearch.com/marketplace/mnemos), [Holographic](https://hermes-agent.nousresearch.com/marketplace/holographic).
+
+[54] Memory in the Age of AI Agents. [Обзор](https://arxiv.org/abs/2512.13564).
+
+[55] Generative Agents. [Статья](https://arxiv.org/abs/2304.03442), [код рефлексии](https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/reverie/backend_server/persona/cognitive_modules/reflect.py#L99-L154), [код извлечения](https://github.com/joonspk-research/generative_agents/blob/fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4/reverie/backend_server/persona/cognitive_modules/retrieve.py#L199-L269).
+
+[56] MemGPT и Letta. [Статья](https://arxiv.org/abs/2310.08560), [Letta Code](https://github.com/letta-ai/letta-code), [промпт MemFS](https://github.com/letta-ai/letta-code/blob/56f1f0d643a364b7c9bb3be2cb1383ea59cccc58/src/agent/prompts/letta_root_memfs.md), [документация MemFS](https://docs.letta.com/concepts/memfs).
+
+[57] A-MEM. [Статья](https://arxiv.org/html/2502.12110v11), [код связывания и обновления записей](https://github.com/agiresearch/A-mem/blob/ceffb860f0712bbae97b184d440df62bc910ca8d/agentic_memory/memory_system.py#L590-L718), [код и эксперименты](https://github.com/WujiangXu/AgenticMemory).
+
+[58] Mem0. [Алгоритм обновления в статье](https://arxiv.org/html/2504.19413v1#A2), [добавление в OSS](https://github.com/mem0ai/mem0/blob/cae3d8cda89437863e047a311688d7f44cceef60/mem0/memory/main.py#L918-L1109), [удаление и история в OSS](https://github.com/mem0ai/mem0/blob/cae3d8cda89437863e047a311688d7f44cceef60/mem0/memory/main.py#L2116-L2142).
+
+[59] Hindsight. [Демонстрационная статья ACL](https://aclanthology.org/2026.acl-demo.27/), [API](https://hindsight.ai/oss/developer/api/memories), [тесты инвалидации](https://github.com/hindsightai/hindsight/blob/75a7b99b197596afaad617a876341f6ea1114f5c/hindsight-api-slim/tests/test_observation_invalidation.py).
+
+[60] Zep и Graphiti. [Статья](https://arxiv.org/abs/2501.13956), [снимок Graphiti](https://github.com/getzep/graphiti/tree/736cc2a1bf96a375242c94d2642b5ecb1b1fe1e2).
+
+[61] LongMemEval и LoCoMo. [Статья LongMemEval](https://arxiv.org/abs/2410.10813), [набор LongMemEval](https://github.com/xiaowu0162/LongMemEval), [статья LoCoMo](https://aclanthology.org/2024.acl-long.747/), [набор LoCoMo](https://github.com/snap-research/locomo).
+
+[62] MemoryAgentBench. [Статья](https://arxiv.org/abs/2507.05257), [код и данные](https://github.com/HUST-AI-HYZ/MemoryAgentBench).
+
+[63] Memora. [Статья](https://aclanthology.org/2026.findings-acl.1337/), [код и данные](https://github.com/geniesinc/Memora).
+
+[64] MemoryArena. [Статья](https://arxiv.org/abs/2602.16313), [код и задачи](https://github.com/ZexueHe/MemoryArena).
+
+[65] MemoryDojo. [Препринт](https://arxiv.org/abs/2611.09721).
+
+[66] MINJA. [Статья NeurIPS](https://papers.neurips.cc/paper_files/paper/2025/file/42a97bbd9844d2bf68596730af80bcdf-Paper-Conference.pdf).
+
+[67] MemOS. [Статья](https://arxiv.org/html/2507.03724v3), [запись, метаданные и состояния](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/src/memos/memories/textual/item.py#L21-L151), [операции над текстовым графом](https://github.com/MemTensor/MemOS/blob/3a16e5fe3048a209f722806f4123fa2e533588fd/src/memos/memories/textual/tree.py#L789-L818).
+
+[68] EverMemOS и EverOS. [Статья ACL](https://aclanthology.org/2026.acl-long.2125/), [каскадное удаление](https://github.com/EverMind-AI/EverOS/blob/bc271a37b61c3ebaa05feccce08479c35daac97c/src/everos/service/memory/_delete.py#L1-L25), [проверка источника при консолидации](https://github.com/EverMind-AI/EverOS/blob/bc271a37b61c3ebaa05feccce08479c35daac97c/src/everos/memory/strategies/trigger_profile_clustering.py#L74-L179).
+
+[69] MemOps. [Препринт](https://arxiv.org/abs/2607.12893), [код и данные](https://github.com/MemTensor/MemOps).
 :::
 
 ## Надёжность распределённых систем
