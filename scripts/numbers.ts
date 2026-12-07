@@ -31,6 +31,7 @@ import { releaseStateNumbers } from '../labs/release-state/run.ts';
 import { securityNumbers } from '../labs/release-security/run.ts';
 import { agentDataNumbers } from '../labs/agent-data/run.ts';
 import { atlasOpsNumbers } from '../labs/atlas-ops/run.ts';
+import { atlasRoutingNumbers } from '../labs/atlas-routing/run.ts';
 import { incidentNumbers } from '../labs/release-incident/run.ts';
 import { liveIncidentNumbers } from '../labs/release-incident/observed.ts';
 import { retrospectiveNumbers } from '../labs/release-cutoff/retrospective.ts';
@@ -372,6 +373,7 @@ export function buildNumbers() {
     method: methodNumbers(), releaseState: releaseStateNumbers(), releaseSecurity: securityNumbers(), incident: incidentNumbers(), incidentLive: liveIncidentNumbers(),
     agentData: agentDataNumbers(),
     atlasOps: atlasOpsNumbers(),
+    atlasRouting: atlasRoutingNumbers(),
     releaseAuthority: { bare: authorityGroup(false), trustedChannel: authorityGroup(true) },
     releasePilot: {
       runs: searchPilot.rows.length, passed: searchPilot.rows.filter((row) => row.outcome.pass).length,

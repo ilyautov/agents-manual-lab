@@ -337,3 +337,13 @@
 
 [154] Thurgood S. et al. [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/). Окна измерения, расход бюджета ошибок и особенности оповещений при низком трафике.
 :::
+
+## Роутинг и каскады моделей
+
+::: refs
+[155] Chen L., Zaharia M., Zou J. [FrugalGPT](https://arxiv.org/abs/2305.05176). Последовательные вызовы моделей с проверкой результата и сравнением качества при заданных расходах.
+
+[156] Ong I. et al. [RouteLLM: Learning to Route LLMs from Preference Data](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html). Выбор модели до генерации по оценке запроса, обученной на сравнениях ответов.
+
+[157] Dekoninck J. et al. [A Unified Approach to Routing and Cascading for LLMs](https://arxiv.org/abs/2410.10347). Правила выбора следующей модели и зависимость результата от точности оценки качества.
+:::

@@ -44,6 +44,7 @@
     "eval:judge": "node labs/eval-methods/judge.ts",
     "release:incident": "node labs/release-incident/run.ts",
     "release:security": "node labs/release-security/run.ts",
-    "release:ops": "node labs/atlas-ops/run.ts"
+    "release:ops": "node labs/atlas-ops/run.ts",
+    "release:routing": "node labs/atlas-routing/run.ts"
   }
 }

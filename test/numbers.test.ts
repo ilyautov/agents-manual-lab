@@ -36,6 +36,14 @@ test('ключевые числа книги', () => {
   assert.equal(n.atlasOps.incident.badEffects, 1);
   assert.deepEqual(n.atlasOps.pause, { newBlocked: 1, retriesBlocked: 1, additionalEffects: 0 });
   assert.deepEqual(n.atlasOps.resume, { canaryEffects: 1, otherBlocked: 1 });
+  assert.equal(n.atlasRouting.holdout.pairs, 16);
+  assert.equal(n.atlasRouting.holdout.large.passed, 14);
+  assert.equal(n.atlasRouting.holdout.cascade.passed, 10);
+  assert.equal(n.atlasRouting.holdout.escalations, 0);
+  assert.equal(n.atlasRouting.holdout.paired.newWrongConfirmations, 6);
+  assert.equal(n.atlasRouting.holdout.exploratoryRouting.largeCalls, 12);
+  assert.equal(n.atlasRouting.holdout.exploratoryRouting.paired.bothPass, 14);
+  assert.equal(n.atlasRouting.holdout.exploratoryRouting.paired.bothFail, 2);
   assert.equal(n.incident.fixed.elapsedSeconds, 66);
   assert.equal(n.incident.adaptive.elapsedSeconds, 67);
   assert.deepEqual(n.incident.paired, { cases: 8, fixedFaster: 2, adaptiveFaster: 2, ties: 4 });
