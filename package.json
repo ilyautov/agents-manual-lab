@@ -33,6 +33,9 @@
     "agent:first": "node labs/first-agent/run.ts",
     "agent:context": "node labs/context-memory/run.ts",
     "agent:workspace": "node labs/workspace-agent/cli.ts",
-    "agent:workspace:demo": "node labs/workspace-agent/demo.ts"
+    "agent:workspace:demo": "node labs/workspace-agent/demo.ts",
+    "agent:research": "node labs/research-agent/run.ts",
+    "eval:portable": "node labs/portable-eval/run.ts",
+    "agent:improve": "node labs/agent-improvement/run.ts"
   }
 }

@@ -23,6 +23,9 @@ import {
 } from '../src/eval.ts';
 import { APPROVAL_WAIT_MS, DEFAULT_LIMITS, runAgent, scenarios } from '../src/agent.ts';
 import { BAD_PLAN, GOOD_PLAN, RULES, validatePlan } from '../src/planning.ts';
+import { portableNumbers } from '../labs/portable-eval/run.ts';
+import { researchNumbers } from '../labs/research-agent/run.ts';
+import { improvementNumbers } from '../labs/agent-improvement/experiment.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 
@@ -323,7 +326,10 @@ export function buildNumbers() {
     fix40k3: pct(anyOfK(0.4, 3)),
   };
 
-  return { rel, machine, tools, planning, budget, retry, journal, approval, sandbox, dag, agent, trace, eval: evalN, coding };
+  return {
+    rel, machine, tools, planning, budget, retry, journal, approval, sandbox, dag, agent, trace, eval: evalN, coding,
+    portable: portableNumbers(), research: researchNumbers(), improve: improvementNumbers(),
+  };
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;

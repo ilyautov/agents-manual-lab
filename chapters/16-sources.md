@@ -227,3 +227,34 @@
 
 [30] OpenAI. Introducing SWE-bench Verified. 2024. https://openai.com/index/introducing-swe-bench-verified/
 :::
+
+## Открытые курсы, задания и среды
+
+::: refs
+[101] Stanford CS329Z, Engineering AI Agents. [Assignment 2: Building an Evaluation Task](https://github.com/cs329z/assignment2-evals).
+
+[102] Carnegie Mellon University 11-768, AI Agents. [Assignment 2, собственные задачи, перенос в Harbor и проверка оценщика](https://github.com/cmu-agents/assignment-2/blob/main/ASSIGNMENT.md#package-your-tasks-as-harbor-environments).
+
+[103] Hugging Face Agents Course. [Unit 3, Agentic Retrieval Augmented Generation](https://huggingface.co/learn/agents-course/unit3/agentic-rag/agentic-rag).
+
+[104] Hugging Face Agents Course. [Итоговый проект на подмножестве GAIA](https://huggingface.co/learn/agents-course/en/unit4/introduction).
+
+[105] ServiceNow Research. [BrowserGym, окружение и браузерные наборы](https://github.com/ServiceNow/BrowserGym).
+
+[106] A2A Project. [Спецификация v1.0.1](https://github.com/a2aproject/A2A/blob/v1.0.1/docs/specification.md), [схема Protobuf](https://github.com/a2aproject/A2A/blob/v1.0.1/specification/a2a.proto).
+
+[107] Google и Kaggle, 5-Day AI Agents Intensive. [Программа курса](https://www.kaggle.com/learn-guide/5-day-agents?linkId=17674402&linkId=25686144), [Day 5a: Agent2Agent Communication](https://www.kaggle.com/code/kaggle5daysofai/day-5a-agent2agent-communication).
+
+[108] Stanford CS329A, Self-Improving AI Agents. [Программа и ссылки на исследования](https://cs329a.stanford.edu/).
+
+[109] UC Berkeley CS294/194-196, Large Language Model Agents. [Compound AI Systems and the DSPy Framework](https://rdi.berkeley.edu/llm-agents/f24#syllabus), [слайды Омара Хаттаба](https://rdi.berkeley.edu/llm-agents-mooc/slides/dspy_lec.pdf).
+
+[110] Carnegie Mellon University 11-768, AI Agents. [Assignment 3, обучение агента по траекториям и оценка](https://github.com/cmu-agents/assignment-3/blob/main/ASSIGNMENT.md).
+
+[111] LangChain Academy. [Introduction to Agent Observability & Evaluations](https://academy.langchain.com/courses/intro-to-langsmith).
+
+[112] Шваков К. [Проектирование автономных AI-агентов, Evals в CI/CD](https://kshvakov.github.io/ai-agent-course/ru/).
+
+[114] Opsahl-Ong K., Ryan M. J., Purtell J., Broman D., Potts C., Zaharia M., Khattab O. [Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs](https://aclanthology.org/2024.emnlp-main.525/). EMNLP, 2024.
+
+:::
