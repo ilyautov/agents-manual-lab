@@ -156,6 +156,8 @@
 [98] Goose, коммит fa09753. [Рецепты](https://goose-docs.ai/docs/guides/recipes/), [подготовка промпта и расширений](https://github.com/aaif-goose/goose/blob/fa09753f35bfbfc42686c79b2f7e59268ceb9e56/crates/goose/src/agents/state_machine/ops_recipe.rs#L55-L126), [область расширений Summon](https://github.com/aaif-goose/goose/blob/fa09753f35bfbfc42686c79b2f7e59268ceb9e56/crates/goose/src/agents/platform_extensions/summon.rs#L1240-L1287).
 
 [99] Browser Use, коммит 30dffbb. [Интерфейс Python REPL](https://github.com/browser-use/browser-use/blob/30dffbb9285e7bd8d2c81698d8a4712d5953ada5/browser_use/agent/loop.py#L176-L209), [получение результата из REPL](https://github.com/browser-use/browser-use/blob/30dffbb9285e7bd8d2c81698d8a4712d5953ada5/browser_use/agent/loop.py#L317-L389), [ограничение инструментов в финальном проходе](https://github.com/browser-use/browser-use/blob/30dffbb9285e7bd8d2c81698d8a4712d5953ada5/browser_use/agent/loop.py#L428-L458), [модельный судья](https://github.com/browser-use/browser-use/blob/30dffbb9285e7bd8d2c81698d8a4712d5953ada5/browser_use/agent/judge.py#L100-L154).
+
+[100] Telegram. [Bot API, метод sendMessage](https://core.telegram.org/bots/api#sendmessage).
 :::
 
 ## Надёжность распределённых систем
