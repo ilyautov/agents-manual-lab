@@ -36,8 +36,8 @@ for (const step of STEPS) {
     </tbody>
   </table>
   <div class="case-cards case-pair">
-    <div class="case-card case-fault"><strong>Без ключа</strong><b>{{journal.worstRefunded}}</b><span>Появляется R-2. Анна получает второй возврат.</span></div>
-    <div class="case-card case-proof"><strong>С тем же ключом</strong><b>{{journal.amount}}</b><span>Сервис возвращает R-1. Журнал записывает результат.</span></div>
+    <div class="case-card case-fault"><strong>Без ключа</strong><b>Двойной возврат</b><span>Появляется R-2. За одну подушку Анна получает в сумме {{journal.worstRefunded}}.</span></div>
+    <div class="case-card case-proof"><strong>С тем же ключом</strong><b>Один возврат</b><span>В реестре остаётся R-1 на {{journal.amount}}. Журнал записывает результат.</span></div>
   </div>
   <figcaption>Сбой между эффектом и записью <code>create_refund</code>. Снимки можно сверить с трассой практикума.</figcaption>
 </figure>

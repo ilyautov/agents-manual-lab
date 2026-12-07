@@ -67,10 +67,10 @@ export function rootCause(spans: Span[]): Span | null {
   <div class="case-heading"><strong>Почему возврат не выполнен</strong><span>Живой прогон без ответа человека</span></div>
   <div class="case-cards case-three">
     <div class="case-card case-neutral"><strong>Модель предложила</strong><span><code>llm.plan</code></span><span>Вернуть деньги за кофемашину.</span></div>
-    <div class="case-card case-fault"><strong>Среда выполнения остановила вызов</strong><span><code>approval.wait</code></span><span>Срок истёк. Платёжный инструмент не вызван.</span></div>
+    <div class="case-card case-neutral"><strong>Время на одобрение вышло</strong><span><code>approval.wait</code></span><span>Платёжный инструмент не вызван.</span></div>
     <div class="case-card case-proof"><strong>Итог по заявке</strong><span><code>agent.run</code></span><span><code>handed_off</code>. В платёжном реестре нет возврата.</span></div>
   </div>
-  <figcaption>В отчёте живого прогона откройте <code>large-silent</code>. Сравните предложение, решение и результат.</figcaption>
+  <figcaption>В отчёте живого прогона откройте <code>large-silent</code>. Сопоставьте предложение модели, остановку по сроку и итог в реестре.</figcaption>
 </figure>
 ```
 

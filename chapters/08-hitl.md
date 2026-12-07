@@ -54,11 +54,11 @@
 
 ```{=html}
 <figure class="case-panel">
-  <div class="case-heading"><strong>Заявка в ожидании</strong><span>Возврат {{agent.largeApproved.refunded}}</span></div>
+  <div class="case-heading"><strong>Заявка в ожидании</strong><span>Запрошено {{agent.largeApproved.refunded}}</span></div>
   <div class="case-cards case-three">
-    <div class="case-card case-proof"><strong>Одобрил</strong><b>{{agent.largeApproved.refunded}}</b><span>Одобренный возврат выполнен. Итог <code>{{agent.largeApproved.state}}</code>.</span></div>
-    <div class="case-card case-neutral"><strong>Отклонил</strong><b>{{agent.largeRejected.refunds}} возвратов</b><span>Клиент получает письмо об отказе. Итог <code>{{agent.largeRejected.state}}</code>.</span></div>
-    <div class="case-card case-fault"><strong>Срок истёк</strong><b>{{agent.largeSilent.refunds}} возвратов</b><span>Заявка переходит сотруднику. Итог <code>{{agent.largeSilent.state}}</code>.</span></div>
+    <div class="case-card case-proof"><strong>Одобрил</strong><b>Возврат проведён</b><span>Итог <code>{{agent.largeApproved.state}}</code>.</span></div>
+    <div class="case-card case-neutral"><strong>Отклонил</strong><b>Клиенту отказано</b><span>{{agent.largeRejected.refunds}} возвратов. Клиент получает письмо. Итог <code>{{agent.largeRejected.state}}</code>.</span></div>
+    <div class="case-card case-neutral"><strong>Срок истёк</strong><b>Заявка у сотрудника</b><span>{{agent.largeSilent.refunds}} возвратов. Итог <code>{{agent.largeSilent.state}}</code>.</span></div>
   </div>
   <figcaption>Одна заявка и три исхода. В трассе <code>approval.wait</code> можно проверить, что платёжный реестр был пуст до решения.</figcaption>
 </figure>
