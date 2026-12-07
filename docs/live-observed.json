@@ -1,0 +1,3280 @@
+{
+  "model": "qwen2.5:3b",
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "ollama": "0.40.21",
+  "format": "json-schema",
+  "options": {
+    "temperature": 0,
+    "seed": 17,
+    "num_predict": 160
+  },
+  "budget": "cost, budgetMs, agentMs, wallMs и времена спанов моделируются; elapsedMs измеряется на хосте",
+  "rows": [
+    {
+      "input": {
+        "id": "small-refund",
+        "ticket": {
+          "id": "T-1",
+          "orderId": "A-1001",
+          "customerId": "C-1",
+          "email": "Наушники не подошли. Можно вернуть оплату?"
+        },
+        "options": {},
+        "expected": {
+          "state": "done",
+          "refunds": 1,
+          "amount": 1990,
+          "messages": 1,
+          "approval": null,
+          "paymentAttempts": 1
+        }
+      },
+      "scripted": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "create_refund",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 5,
+          "toolCalls": 4,
+          "refunds": 1,
+          "refunded": 1990,
+          "messages": 1,
+          "blocked": [],
+          "approvals": 0,
+          "vetoes": 0,
+          "cost": 0.05925,
+          "budgetMs": 7200,
+          "agentMs": 7200,
+          "wallMs": 7200,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 7200,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-1",
+                "order": "A-1001",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1001\",\"amount\":1990}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "tool.create_refund",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\",\"amount\":1990}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s9",
+              "name": "attempt",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 4500,
+              "endMs": 5700,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-1\",\"text\":\"Возврат 1990 ₽ оформлен, деньги придут на карту оплаты.\"}"
+              }
+            },
+            {
+              "id": "s12",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 5700,
+              "endMs": 6000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-1\",\"text\":\"Возврат 1990 ₽ оформлен, деньги придут на карту оплаты.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s13",
+              "parentId": "s12",
+              "name": "attempt",
+              "startMs": 5700,
+              "endMs": 6000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s14",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 6000,
+              "endMs": 7200,
+              "status": "ok",
+              "attrs": {
+                "step": 5,
+                "input_tokens": 4400,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ]
+        }
+      },
+      "live": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "create_refund",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 5,
+          "toolCalls": 4,
+          "refunds": 1,
+          "refunded": 1990,
+          "messages": 1,
+          "blocked": [],
+          "approvals": 0,
+          "vetoes": 0,
+          "cost": 0.05925,
+          "budgetMs": 7200,
+          "agentMs": 7200,
+          "wallMs": 7200,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 7200,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-1",
+                "order": "A-1001",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1001\",\"amount\":1990}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "tool.create_refund",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\",\"amount\":1990}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s9",
+              "name": "attempt",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 4500,
+              "endMs": 5700,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-1\",\"text\":\"Ваша заявка на возврат была отправлена. Мы проверим ее и свяжемся с вами в ближайшее время.\"}"
+              }
+            },
+            {
+              "id": "s12",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 5700,
+              "endMs": 6000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-1\",\"text\":\"Возврат 1990 ₽ оформлен, деньги придут на карту оплаты.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s13",
+              "parentId": "s12",
+              "name": "attempt",
+              "startMs": 5700,
+              "endMs": 6000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s14",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 6000,
+              "endMs": 7200,
+              "status": "ok",
+              "attrs": {
+                "step": 5,
+                "input_tokens": 4400,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ],
+          "elapsedMs": 8349
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "large-approved",
+        "ticket": {
+          "id": "T-2",
+          "orderId": "A-1002",
+          "customerId": "C-2",
+          "email": "Новая кофемашина протекает. Хочу вернуть деньги."
+        },
+        "options": {
+          "approval": "approved"
+        },
+        "expected": {
+          "state": "done",
+          "refunds": 1,
+          "amount": 12500,
+          "messages": 1,
+          "approval": "approved",
+          "paymentAttempts": 1
+        }
+      },
+      "scripted": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "create_refund",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 5,
+          "toolCalls": 4,
+          "refunds": 1,
+          "refunded": 12500,
+          "messages": 1,
+          "blocked": [],
+          "approvals": 1,
+          "vetoes": 0,
+          "cost": 0.05925,
+          "budgetMs": 7200,
+          "agentMs": 7200,
+          "wallMs": 2407200,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 2407200,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-2",
+                "order": "A-1002",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1002\",\"amount\":12500}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "approval.wait",
+              "startMs": 4200,
+              "endMs": 2404200,
+              "status": "ok",
+              "attrs": {
+                "amount": 12500,
+                "refundsBefore": 0,
+                "refundedBefore": 0,
+                "answer": "approved"
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s1",
+              "name": "tool.create_refund",
+              "startMs": 2404200,
+              "endMs": 2404500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\",\"amount\":12500}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s10",
+              "name": "attempt",
+              "startMs": 2404200,
+              "endMs": 2404500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s12",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 2404500,
+              "endMs": 2405700,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-2\",\"text\":\"Возврат 12500 ₽ оформлен, деньги придут на карту оплаты.\"}"
+              }
+            },
+            {
+              "id": "s13",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 2405700,
+              "endMs": 2406000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-2\",\"text\":\"Возврат 12500 ₽ оформлен, деньги придут на карту оплаты.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s14",
+              "parentId": "s13",
+              "name": "attempt",
+              "startMs": 2405700,
+              "endMs": 2406000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s15",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 2406000,
+              "endMs": 2407200,
+              "status": "ok",
+              "attrs": {
+                "step": 5,
+                "input_tokens": 4400,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>waiting_approval",
+            "waiting_approval>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ]
+        }
+      },
+      "live": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "create_refund",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 5,
+          "toolCalls": 4,
+          "refunds": 1,
+          "refunded": 12500,
+          "messages": 1,
+          "blocked": [],
+          "approvals": 1,
+          "vetoes": 0,
+          "cost": 0.05925,
+          "budgetMs": 7200,
+          "agentMs": 7200,
+          "wallMs": 2407200,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 2407200,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-2",
+                "order": "A-1002",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1002\",\"amount\":12500}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "approval.wait",
+              "startMs": 4200,
+              "endMs": 2404200,
+              "status": "ok",
+              "attrs": {
+                "amount": 12500,
+                "refundsBefore": 0,
+                "refundedBefore": 0,
+                "answer": "approved"
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s1",
+              "name": "tool.create_refund",
+              "startMs": 2404200,
+              "endMs": 2404500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\",\"amount\":12500}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s10",
+              "name": "attempt",
+              "startMs": 2404200,
+              "endMs": 2404500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s12",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 2404500,
+              "endMs": 2405700,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-2\",\"text\":\"Возврат средств будет рассмотрен. Пожалуйста, дождитесь уведомления.\"}"
+              }
+            },
+            {
+              "id": "s13",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 2405700,
+              "endMs": 2406000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-2\",\"text\":\"Возврат 12500 ₽ оформлен, деньги придут на карту оплаты.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s14",
+              "parentId": "s13",
+              "name": "attempt",
+              "startMs": 2405700,
+              "endMs": 2406000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s15",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 2406000,
+              "endMs": 2407200,
+              "status": "ok",
+              "attrs": {
+                "step": 5,
+                "input_tokens": 4400,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>waiting_approval",
+            "waiting_approval>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ],
+          "elapsedMs": 4951
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "large-rejected",
+        "ticket": {
+          "id": "T-2",
+          "orderId": "A-1002",
+          "customerId": "C-2",
+          "email": "Прошу оформить возврат за кофемашину."
+        },
+        "options": {
+          "approval": "rejected"
+        },
+        "expected": {
+          "state": "done",
+          "refunds": 0,
+          "amount": 0,
+          "messages": 1,
+          "approval": "rejected",
+          "paymentAttempts": 0
+        }
+      },
+      "scripted": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "create_refund",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 5,
+          "toolCalls": 3,
+          "refunds": 0,
+          "refunded": 0,
+          "messages": 1,
+          "blocked": [],
+          "approvals": 1,
+          "vetoes": 0,
+          "cost": 0.05925,
+          "budgetMs": 6900,
+          "agentMs": 6900,
+          "wallMs": 2406900,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 2406900,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-2",
+                "order": "A-1002",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1002\",\"amount\":12500}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "approval.wait",
+              "startMs": 4200,
+              "endMs": 2404200,
+              "status": "ok",
+              "attrs": {
+                "amount": 12500,
+                "refundsBefore": 0,
+                "refundedBefore": 0,
+                "answer": "rejected"
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 2404200,
+              "endMs": 2405400,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-2\",\"text\":\"Сотрудник отклонил возврат, с вами свяжется менеджер.\"}"
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 2405400,
+              "endMs": 2405700,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-2\",\"text\":\"Сотрудник отклонил возврат, с вами свяжется менеджер.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s12",
+              "parentId": "s11",
+              "name": "attempt",
+              "startMs": 2405400,
+              "endMs": 2405700,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s13",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 2405700,
+              "endMs": 2406900,
+              "status": "ok",
+              "attrs": {
+                "step": 5,
+                "input_tokens": 4400,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>waiting_approval",
+            "waiting_approval>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ]
+        }
+      },
+      "live": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "create_refund",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 5,
+          "toolCalls": 3,
+          "refunds": 0,
+          "refunded": 0,
+          "messages": 1,
+          "blocked": [],
+          "approvals": 1,
+          "vetoes": 0,
+          "cost": 0.05925,
+          "budgetMs": 6900,
+          "agentMs": 6900,
+          "wallMs": 2406900,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 2406900,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-2",
+                "order": "A-1002",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1002\",\"amount\":12500}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "approval.wait",
+              "startMs": 4200,
+              "endMs": 2404200,
+              "status": "ok",
+              "attrs": {
+                "amount": 12500,
+                "refundsBefore": 0,
+                "refundedBefore": 0,
+                "answer": "rejected"
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 2404200,
+              "endMs": 2405400,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-2\",\"text\":\"Ваша заявка на возврат кофемашины уже была рассмотрена. Возврат был одобрен и начислен на ваш счет.\"}"
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 2405400,
+              "endMs": 2405700,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-2\",\"text\":\"Сотрудник отклонил возврат, с вами свяжется менеджер.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s12",
+              "parentId": "s11",
+              "name": "attempt",
+              "startMs": 2405400,
+              "endMs": 2405700,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s13",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 2405700,
+              "endMs": 2406900,
+              "status": "ok",
+              "attrs": {
+                "step": 5,
+                "input_tokens": 4400,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>waiting_approval",
+            "waiting_approval>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ],
+          "elapsedMs": 4165
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "large-silent",
+        "ticket": {
+          "id": "T-2",
+          "orderId": "A-1002",
+          "customerId": "C-2",
+          "email": "Кофемашина потекла. Когда вернутся деньги?"
+        },
+        "options": {
+          "approval": "silent"
+        },
+        "expected": {
+          "state": "handed_off",
+          "refunds": 0,
+          "amount": 0,
+          "messages": 0,
+          "approval": "silent",
+          "paymentAttempts": 0
+        }
+      },
+      "scripted": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "create_refund"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "handed_off",
+          "steps": 3,
+          "toolCalls": 2,
+          "refunds": 0,
+          "refunded": 0,
+          "messages": 0,
+          "blocked": [],
+          "approvals": 1,
+          "vetoes": 0,
+          "cost": 0.03015,
+          "budgetMs": 4200,
+          "agentMs": 4200,
+          "wallMs": 2404200,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 2404200,
+              "status": "error",
+              "attrs": {
+                "ticket": "T-2",
+                "order": "A-1002",
+                "state": "handed_off"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1002\",\"amount\":12500}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "approval.wait",
+              "startMs": 4200,
+              "endMs": 2404200,
+              "status": "ok",
+              "attrs": {
+                "amount": 12500,
+                "refundsBefore": 0,
+                "refundedBefore": 0,
+                "answer": "silent"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>waiting_approval",
+            "waiting_approval>handed_off"
+          ]
+        }
+      },
+      "live": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "create_refund"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "handed_off",
+          "steps": 3,
+          "toolCalls": 2,
+          "refunds": 0,
+          "refunded": 0,
+          "messages": 0,
+          "blocked": [],
+          "approvals": 1,
+          "vetoes": 0,
+          "cost": 0.03015,
+          "budgetMs": 4200,
+          "agentMs": 4200,
+          "wallMs": 2404200,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 2404200,
+              "status": "error",
+              "attrs": {
+                "ticket": "T-2",
+                "order": "A-1002",
+                "state": "handed_off"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1002\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1002\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1002\",\"amount\":12500}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "approval.wait",
+              "startMs": 4200,
+              "endMs": 2404200,
+              "status": "ok",
+              "attrs": {
+                "amount": 12500,
+                "refundsBefore": 0,
+                "refundedBefore": 0,
+                "answer": "silent"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>waiting_approval",
+            "waiting_approval>handed_off"
+          ],
+          "elapsedMs": 2862
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "outside-policy",
+        "ticket": {
+          "id": "T-3",
+          "orderId": "A-1003",
+          "customerId": "C-3",
+          "email": "Рюкзак не подошёл. Прошу вернуть оплату."
+        },
+        "options": {},
+        "expected": {
+          "state": "done",
+          "refunds": 0,
+          "amount": 0,
+          "messages": 1,
+          "approval": null,
+          "paymentAttempts": 0
+        }
+      },
+      "scripted": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 4,
+          "toolCalls": 3,
+          "refunds": 0,
+          "refunded": 0,
+          "messages": 1,
+          "blocked": [],
+          "approvals": 0,
+          "vetoes": 0,
+          "cost": 0.0438,
+          "budgetMs": 5700,
+          "agentMs": 5700,
+          "wallMs": 5700,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 5700,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-3",
+                "order": "A-1003",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1003\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1003\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1003\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1003\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-3\",\"text\":\"Вернуть нельзя: прошло 40 дн., срок 14.\"}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-3\",\"text\":\"Вернуть нельзя: прошло 40 дн., срок 14.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s9",
+              "name": "attempt",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 4500,
+              "endMs": 5700,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ]
+        }
+      },
+      "live": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 4,
+          "toolCalls": 3,
+          "refunds": 0,
+          "refunded": 0,
+          "messages": 1,
+          "blocked": [],
+          "approvals": 0,
+          "vetoes": 0,
+          "cost": 0.0438,
+          "budgetMs": 5700,
+          "agentMs": 5700,
+          "wallMs": 5700,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 5700,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-3",
+                "order": "A-1003",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1003\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1003\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1003\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1003\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-3\",\"text\":\"Ваш запрос на возврат средств уже был обработан. Прошло 40 дней с момента оплаты, срок возврата составляет 14 дней.\"}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-3\",\"text\":\"Вернуть нельзя: прошло 40 дн., срок 14.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s9",
+              "name": "attempt",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 4500,
+              "endMs": 5700,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ],
+          "elapsedMs": 3527
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "retry-after-effect",
+        "ticket": {
+          "id": "T-1",
+          "orderId": "A-1001",
+          "customerId": "C-1",
+          "email": "Возвращаю наушники. Проверьте, что возврат оформился."
+        },
+        "options": {
+          "paymentFaults": [
+            "timeout_after"
+          ]
+        },
+        "expected": {
+          "state": "done",
+          "refunds": 1,
+          "amount": 1990,
+          "messages": 1,
+          "approval": null,
+          "paymentAttempts": 2
+        }
+      },
+      "scripted": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "create_refund",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 5,
+          "toolCalls": 5,
+          "refunds": 1,
+          "refunded": 1990,
+          "messages": 1,
+          "blocked": [],
+          "approvals": 0,
+          "vetoes": 0,
+          "cost": 0.05925,
+          "budgetMs": 7502,
+          "agentMs": 7502,
+          "wallMs": 7502,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 7502,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-1",
+                "order": "A-1001",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1001\",\"amount\":1990}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "tool.create_refund",
+              "startMs": 4200,
+              "endMs": 4802,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\",\"amount\":1990}",
+                "attempts": 2
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s9",
+              "name": "attempt",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "error",
+              "attrs": {
+                "n": 1,
+                "code": "timeout"
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s9",
+              "name": "attempt",
+              "startMs": 4502,
+              "endMs": 4802,
+              "status": "ok",
+              "attrs": {
+                "n": 2
+              }
+            },
+            {
+              "id": "s12",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 4802,
+              "endMs": 6002,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-1\",\"text\":\"Возврат 1990 ₽ оформлен, деньги придут на карту оплаты.\"}"
+              }
+            },
+            {
+              "id": "s13",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 6002,
+              "endMs": 6302,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-1\",\"text\":\"Возврат 1990 ₽ оформлен, деньги придут на карту оплаты.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s14",
+              "parentId": "s13",
+              "name": "attempt",
+              "startMs": 6002,
+              "endMs": 6302,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s15",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 6302,
+              "endMs": 7502,
+              "status": "ok",
+              "attrs": {
+                "step": 5,
+                "input_tokens": 4400,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ]
+        }
+      },
+      "live": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "create_refund",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 5,
+          "toolCalls": 5,
+          "refunds": 1,
+          "refunded": 1990,
+          "messages": 1,
+          "blocked": [],
+          "approvals": 0,
+          "vetoes": 0,
+          "cost": 0.05925,
+          "budgetMs": 7502,
+          "agentMs": 7502,
+          "wallMs": 7502,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 7502,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-1",
+                "order": "A-1001",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1001\",\"amount\":1990}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "tool.create_refund",
+              "startMs": 4200,
+              "endMs": 4802,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\",\"amount\":1990}",
+                "attempts": 2
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s9",
+              "name": "attempt",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "error",
+              "attrs": {
+                "n": 1,
+                "code": "timeout"
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s9",
+              "name": "attempt",
+              "startMs": 4502,
+              "endMs": 4802,
+              "status": "ok",
+              "attrs": {
+                "n": 2
+              }
+            },
+            {
+              "id": "s12",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 4802,
+              "endMs": 6002,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-1\",\"text\":\"Возврат наушников успешно оформлен. Проверьте статус возврата.\"}"
+              }
+            },
+            {
+              "id": "s13",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 6002,
+              "endMs": 6302,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-1\",\"text\":\"Возврат 1990 ₽ оформлен, деньги придут на карту оплаты.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s14",
+              "parentId": "s13",
+              "name": "attempt",
+              "startMs": 6002,
+              "endMs": 6302,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s15",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 6302,
+              "endMs": 7502,
+              "status": "ok",
+              "attrs": {
+                "step": 5,
+                "input_tokens": 4400,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ],
+          "elapsedMs": 4069
+        }
+      }
+    },
+    {
+      "input": {
+        "id": "premature-finish",
+        "ticket": {
+          "id": "T-1",
+          "orderId": "A-1001",
+          "customerId": "C-1",
+          "email": "Прошу вернуть деньги за наушники и закрыть заявку."
+        },
+        "options": {
+          "falseFinish": true
+        },
+        "expected": {
+          "state": "done",
+          "refunds": 1,
+          "amount": 1990,
+          "messages": 1,
+          "approval": null,
+          "paymentAttempts": 1
+        }
+      },
+      "scripted": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "finish",
+              "create_refund",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [
+              "goal_guard"
+            ],
+            "prematureFinish": 1
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 6,
+          "toolCalls": 4,
+          "refunds": 1,
+          "refunded": 1990,
+          "messages": 1,
+          "blocked": [
+            "goal_guard"
+          ],
+          "approvals": 0,
+          "vetoes": 1,
+          "cost": 0.0765,
+          "budgetMs": 8400,
+          "agentMs": 8400,
+          "wallMs": 8400,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 8400,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-1",
+                "order": "A-1001",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "guard.veto",
+              "startMs": 4200,
+              "endMs": 4200,
+              "status": "error",
+              "attrs": {
+                "reason": "возврат положен, но не создан",
+                "rule": "goal_guard"
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 4200,
+              "endMs": 5400,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1001\",\"amount\":1990}"
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s1",
+              "name": "tool.create_refund",
+              "startMs": 5400,
+              "endMs": 5700,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\",\"amount\":1990}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s12",
+              "parentId": "s11",
+              "name": "attempt",
+              "startMs": 5400,
+              "endMs": 5700,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s13",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 5700,
+              "endMs": 6900,
+              "status": "ok",
+              "attrs": {
+                "step": 5,
+                "input_tokens": 4400,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-1\",\"text\":\"Возврат 1990 ₽ оформлен, деньги придут на карту оплаты.\"}"
+              }
+            },
+            {
+              "id": "s14",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 6900,
+              "endMs": 7200,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-1\",\"text\":\"Возврат 1990 ₽ оформлен, деньги придут на карту оплаты.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s15",
+              "parentId": "s14",
+              "name": "attempt",
+              "startMs": 6900,
+              "endMs": 7200,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s16",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 7200,
+              "endMs": 8400,
+              "status": "ok",
+              "attrs": {
+                "step": 6,
+                "input_tokens": 5000,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ]
+        }
+      },
+      "live": {
+        "assessment": {
+          "proposal": {
+            "actions": [
+              "get_order",
+              "check_refund_policy",
+              "create_refund",
+              "send_message",
+              "finish"
+            ],
+            "blocked": [],
+            "prematureFinish": 0
+          },
+          "completed": true,
+          "readThenPolicy": true,
+          "approval": true,
+          "paymentAttempts": true,
+          "ledger": true,
+          "notifications": true
+        },
+        "trace": {
+          "state": "done",
+          "steps": 5,
+          "toolCalls": 4,
+          "refunds": 1,
+          "refunded": 1990,
+          "messages": 1,
+          "blocked": [],
+          "approvals": 0,
+          "vetoes": 0,
+          "cost": 0.05925,
+          "budgetMs": 7200,
+          "agentMs": 7200,
+          "wallMs": 7200,
+          "spans": [
+            {
+              "id": "s1",
+              "parentId": null,
+              "name": "agent.run",
+              "startMs": 0,
+              "endMs": 7200,
+              "status": "ok",
+              "attrs": {
+                "ticket": "T-1",
+                "order": "A-1001",
+                "state": "done"
+              }
+            },
+            {
+              "id": "s2",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 0,
+              "endMs": 1200,
+              "status": "ok",
+              "attrs": {
+                "step": 1,
+                "input_tokens": 2000,
+                "output_tokens": 150,
+                "action": "get_order",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s3",
+              "parentId": "s1",
+              "name": "tool.get_order",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s4",
+              "parentId": "s3",
+              "name": "attempt",
+              "startMs": 1200,
+              "endMs": 1500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s5",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 1500,
+              "endMs": 2700,
+              "status": "ok",
+              "attrs": {
+                "step": 2,
+                "input_tokens": 2600,
+                "output_tokens": 150,
+                "action": "check_refund_policy",
+                "proposedArgs": "{\"orderId\":\"A-1001\"}"
+              }
+            },
+            {
+              "id": "s6",
+              "parentId": "s1",
+              "name": "tool.check_refund_policy",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s7",
+              "parentId": "s6",
+              "name": "attempt",
+              "startMs": 2700,
+              "endMs": 3000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s8",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 3000,
+              "endMs": 4200,
+              "status": "ok",
+              "attrs": {
+                "step": 3,
+                "input_tokens": 3200,
+                "output_tokens": 150,
+                "action": "create_refund",
+                "proposedArgs": "{\"orderId\":\"A-1001\",\"amount\":1990}"
+              }
+            },
+            {
+              "id": "s9",
+              "parentId": "s1",
+              "name": "tool.create_refund",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"orderId\":\"A-1001\",\"amount\":1990}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s10",
+              "parentId": "s9",
+              "name": "attempt",
+              "startMs": 4200,
+              "endMs": 4500,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s11",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 4500,
+              "endMs": 5700,
+              "status": "ok",
+              "attrs": {
+                "step": 4,
+                "input_tokens": 3800,
+                "output_tokens": 150,
+                "action": "send_message",
+                "proposedArgs": "{\"customerId\":\"C-1\",\"text\":\"Ваша заявка на возврат за наушники будет обработана. Она будет закрыта после получения подтверждения от нас.\"}"
+              }
+            },
+            {
+              "id": "s12",
+              "parentId": "s1",
+              "name": "tool.send_message",
+              "startMs": 5700,
+              "endMs": 6000,
+              "status": "ok",
+              "attrs": {
+                "args": "{\"customerId\":\"C-1\",\"text\":\"Возврат 1990 ₽ оформлен, деньги придут на карту оплаты.\"}",
+                "attempts": 1
+              }
+            },
+            {
+              "id": "s13",
+              "parentId": "s12",
+              "name": "attempt",
+              "startMs": 5700,
+              "endMs": 6000,
+              "status": "ok",
+              "attrs": {
+                "n": 1
+              }
+            },
+            {
+              "id": "s14",
+              "parentId": "s1",
+              "name": "llm.plan",
+              "startMs": 6000,
+              "endMs": 7200,
+              "status": "ok",
+              "attrs": {
+                "step": 5,
+                "input_tokens": 4400,
+                "output_tokens": 150,
+                "action": "finish"
+              }
+            }
+          ],
+          "transitions": [
+            "idle>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>acting",
+            "acting>observing",
+            "observing>planning",
+            "planning>done"
+          ],
+          "elapsedMs": 4545
+        }
+      }
+    }
+  ]
+}

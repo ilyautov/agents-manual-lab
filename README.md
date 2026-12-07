@@ -2,9 +2,9 @@
 
 Бесплатная книга на русском о том, как построить LLM-агента, который не вернёт деньги дважды: состояния, инструменты, бюджеты, повторы, человек в контуре и честная оценка. С воспроизводимой лабораторией на TypeScript. Вторая книга серии «LLM на практике» после «Теории LLM и практики AI-лаборатории».
 
-[![Тесты](https://img.shields.io/badge/тесты-74-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.07-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![Тесты](https://img.shields.io/badge/тесты-80-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.07-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
-**[Скачать PDF](../../releases/latest)** · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](../../issues/new/choose) · [Интерактивный автомат](interactive/index.html) · [Рабочие бланки](templates/README.md)
+**[Скачать PDF](book/Inzheneria_agentov.pdf)** · [Релизы](../../releases/latest) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](../../issues/new/choose) · [Интерактивный автомат](interactive/index.html) · [Рабочие бланки](templates/README.md)
 
 Автор: Утов Илья · [Telegram-канал](https://t.me/gorilla_under_hood) · Редакция 2026.12.07
 
@@ -39,10 +39,12 @@
 
 ## Лаборатория
 
+Начните с [практикума по восстановлению возврата](labs/refund-replay/README.md). Для сценарной трассы достаточно Node.js 24. Затем сравните её с [живым прогоном через локальную Ollama](docs/live-agent.md). Для чтения результатов без установки есть [маршрут аналитика](docs/live-analyst.md).
+
 Нужен Node.js 24 (нативный запуск TypeScript). Внешних пакетов и сети не нужно, случайность детерминирована сидом (начальным значением генератора).
 
 ```bash
-npm test               # 74 теста: автомат, инструменты, повторы, журнал, песочница, оценка, числа книги
+npm test               # 80 тестов: автомат, инструменты, повторы, журнал, песочница, оценка, числа книги
 npm run numbers        # пересчитать build/numbers.json
 npm run demo:agent     # сквозной агент на всех сценариях: одобрение, отказ, таймаут, авария, бюджет
 npm run demo:machine   # переходы автомата и запрещённые переходы
@@ -51,6 +53,8 @@ npm run demo:journal   # 120 сценариев падения: эффект р�
 npm run demo:sandbox   # атаки и легальные вызовы против allowlist
 npm run demo:eval      # Уилсон, Макнемар, bootstrap, каппа, ECE
 ```
+
+`npm run live` запускает один случай с локальной Ollama, `npm run live:evaluate` сравнивает оба планировщика по каждому сценарию. В офлайн-командах модель не вызывается.
 
 Остальные демо: `demo:reliability`, `demo:tools`, `demo:planning`, `demo:budget`, `demo:approval`, `demo:dag`, `demo:trace`.
 
@@ -64,12 +68,13 @@ npm run demo:eval      # Уилсон, Макнемар, bootstrap, каппа, 
 |---|---|---|
 | `machine.ts`, `tools.ts`, `sandbox.ts` | таблица переходов, схемы, allowlist и проверки аргументов | это код runtime, модель в нём не участвует |
 | `retry.ts`, `journal.ts` | классы ошибок, паузы, выключатель, replay после падения | платёжный сервис симулирован в памяти; в `simulateOutage` запрос приходит раз в секунду, и паузы повторов внутри одной секунды не двигают время выключателя |
-| `agent.ts` | сквозной цикл агента со всеми механизмами | «модель» сценарная: она детерминированно предлагает шаги и один раз поддаётся инъекции |
+| `agent.ts` | сквозной цикл агента со всеми механизмами | офлайн-планировщик сценарный, отдельный живой прогон меняет только источник предложений |
+| `live-agent.ts` | локальная LLM предлагает действия, общий runtime проверяет и исполняет их | сервисы учебные, примеры не измеряют частоту ошибок модели |
 | `eval.ts` | статистические методы на синтетических данных | частоты ошибок настоящих моделей не измерены |
 
 ## Сборка PDF
 
-Нужны pandoc, poppler-utils (команды `pdftotext` и `pdffonts`) и Google Chrome; на Linux и Windows путь к Chrome задаётся переменной `CHROME_PATH`. Команда `npm run build` пересчитывает числа, подставляет их в главы из `chapters/`, печатает PDF в `out/` и проверяет результат: заголовки на своих страницах, шрифты встроены, неподставленных значений нет. Настройки книги лежат в `book.json`, вёрстка в `build/style.css`. Та же сборка выполняется в CI на каждый коммит.
+Нужны pandoc, poppler-utils (команды `pdftotext` и `pdffonts`) и Google Chrome; на Linux и Windows путь к Chrome задаётся переменной `CHROME_PATH`. Команда `npm run build` пересчитывает числа, подставляет их в главы из `chapters/`, печатает PDF в `out/` и проверяет результат: заголовки на своих страницах, шрифты встроены, неподставленных значений нет. Настройки книги лежат в `book.json`, вёрстка в `build/style.css`. Для обновления скачиваемого PDF скопируйте `out/Инженерия_агентов.pdf` в `book/Inzheneria_agentov.pdf`. Команда `npm run build -- --check` проверяет отпечаток исходников в скачиваемой копии. Эту же проверку выполняет CI.
 
 ## Нашли ошибку?
 

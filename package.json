@@ -25,6 +25,8 @@
     "demo:trace": "node src/demo-trace.ts",
     "demo:eval": "node src/demo-eval.ts",
     "demo:agent": "node src/demo-agent.ts",
+    "live": "node src/live-agent.ts",
+    "live:evaluate": "node src/live-agent.ts --evaluate",
     "invoice": "node labs/invoice-transfer/run.ts"
   }
 }

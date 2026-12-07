@@ -41,7 +41,7 @@ export const SPECS: ToolSpec[] = [
 export function validateArgs(spec: ToolSpec, args: Record<string, unknown>): string[] {
   const errors: string[] = [];
   for (const key of Object.keys(args)) {
-    if (!(key in spec.args)) errors.push(`${key}: лишнее поле, допустимы ${Object.keys(spec.args).join(', ')}`);
+    if (!Object.hasOwn(spec.args, key)) errors.push(`${key}: лишнее поле, допустимы ${Object.keys(spec.args).join(', ')}`);
   }
   for (const [key, f] of Object.entries(spec.args)) {
     const v = args[key];
