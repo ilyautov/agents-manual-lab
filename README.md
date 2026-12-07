@@ -2,7 +2,7 @@
 
 Бесплатная книга на русском о том, как построить LLM-агента, который не вернёт деньги дважды: состояния, инструменты, бюджеты, повторы, человек в контуре и честная оценка. С воспроизводимой лабораторией на TypeScript. Вторая книга серии «LLM на практике» после «Теории LLM и практики AI-лаборатории».
 
-[![Тесты](https://img.shields.io/badge/тесты-89-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.07-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![Тесты](https://img.shields.io/badge/тесты-96-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.07-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
 **[Скачать PDF](book/Inzheneria_agentov.pdf)** · [Релизы](../../releases/latest) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](../../issues/new/choose) · [Интерактивный автомат](interactive/index.html) · [Рабочие бланки](templates/README.md)
 
@@ -41,12 +41,13 @@
 
 ## Лаборатория
 
-Начните с [практикума по восстановлению возврата](labs/refund-replay/README.md). Для сценарной трассы достаточно Node.js 24. Затем сравните её с [живым прогоном через локальную Ollama](docs/live-agent.md). Для чтения результатов без установки есть [маршрут аналитика](docs/live-analyst.md).
+Начните с [первого агента с инструментом чтения](labs/first-agent/README.md). Он получает сведения о заказе, потом повторяет чтение через локальный MCP. Продолжите [практикумом по восстановлению возврата](labs/refund-replay/README.md) и [живым прогоном через локальную Ollama](docs/live-agent.md). Для чтения результатов без установки есть [маршрут аналитика](docs/live-analyst.md).
 
 Для офлайн-лаборатории нужен Node.js 24 с нативным запуском TypeScript. Она работает без сети и внешних пакетов. В опытах со случайностью задано начальное значение генератора, поэтому результаты можно повторить.
 
 ```bash
-npm test               # 89 тестов: автомат, инструменты, повторы, журнал, песочница, оценка, числа книги
+npm test               # 96 тестов: автомат, инструменты, повторы, журнал, песочница, оценка, числа книги
+npm run agent:first    # первый агент с инструментом чтения заказа
 npm run numbers        # пересчитать build/numbers.json
 npm run demo:agent     # сквозной агент на всех сценариях: одобрение, отказ, таймаут, авария, бюджет
 npm run demo:machine   # переходы автомата и запрещённые переходы
