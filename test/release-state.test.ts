@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { simulatePublication, publicationSchedules } from '../labs/release-state/publication.ts';
+import { simulateApprovalWindow, simulatePublication, publicationSchedules } from '../labs/release-state/publication.ts';
 import { MemoryLedger, memoryCases, runMemoryCases } from '../labs/release-state/memory.ts';
 import { releaseStateNumbers } from '../labs/release-state/run.ts';
 
@@ -123,4 +123,68 @@ test('queued submission has no effect until a recorded commit', () => {
   assert.equal(result.completed, false);
   assert.deepEqual(result.effects, []);
   assert.equal(result.trace.at(-1)?.event, 'redeliver');
+});
+
+test('the deadline is exclusive and the provider clock decides at commit', () => {
+  const before = simulateApprovalWindow(['submit', { advanceBy: 4 }, 'commit'], 'fenced');
+  assert.equal(before.completed, true);
+  assert.equal(before.trace.at(-1)?.providerTime, 4);
+  const atDeadline = ['submit', { advanceBy: 5 }, 'commit'] as const;
+  const old = simulateApprovalWindow(atDeadline, 'approval-epoch');
+  const guarded = simulateApprovalWindow(atDeadline, 'fenced');
+  assert.equal(old.completed, true);
+  assert.equal(old.expiredApproval, true);
+  assert.deepEqual(guarded.observed, { status: 'rejected', reason: 'approval-expired' });
+  assert.equal(guarded.trace.at(-1)?.providerTime, 5);
+  assert.deepEqual(guarded.effects, []);
+});
+
+test('reapproval of the same revision leaves an older request fenced after restart', () => {
+  const schedule = ['submit', 'revoke', 'restart', 'reapprove', 'redeliver', 'commit'] as const;
+  const old = simulateApprovalWindow(schedule, 'approval-deadline');
+  const guarded = simulateApprovalWindow(schedule, 'fenced');
+  assert.equal(old.completed, true);
+  assert.equal(old.staleApproval, true);
+  assert.equal(guarded.recoveryStatus, 'queued');
+  assert.deepEqual(guarded.trace.map(({ revision }) => revision), [1, 1, 1, 1, 1, 1]);
+  assert.equal(guarded.trace.at(-1)?.approval, 2);
+  assert.deepEqual(guarded.observed, { status: 'rejected', reason: 'approval-changed' });
+  assert.deepEqual(guarded.effects, []);
+});
+
+test('redelivery preserves rejection and cannot retroactively undo a publication', () => {
+  const rejected = simulateApprovalWindow(
+    ['submit', 'revoke', 'commit', 'restart', 'reapprove', 'redeliver', 'commit'], 'fenced',
+  );
+  assert.equal(rejected.recoveryStatus, 'rejected');
+  assert.deepEqual(rejected.effects, []);
+  assert.deepEqual(rejected.observed, { status: 'rejected', reason: 'approval-changed' });
+
+  const published = simulateApprovalWindow(
+    ['submit', 'commit', { advanceBy: 5 }, 'revoke', 'restart', 'redeliver', 'commit'], 'fenced',
+  );
+  assert.equal(published.recoveryStatus, 'published');
+  assert.deepEqual(published.effects, [1]);
+  assert.equal(published.expiredApproval, false);
+  assert.equal(published.staleApproval, false);
+});
+
+test('recovering a send that never reached the queue uses its original deadline', () => {
+  const result = simulateApprovalWindow(
+    ['submit', { advanceBy: 6 }, 'restart', 'commit'], 'fenced', 'before-queue',
+  );
+  assert.equal(result.recoveryStatus, 'not-found');
+  assert.deepEqual(result.observed, { status: 'rejected', reason: 'approval-expired' });
+  assert.deepEqual(result.effects, []);
+});
+
+test('the approval window experiment isolates what each commit policy misses', () => {
+  assert.deepEqual(releaseStateNumbers().approvalWindow, {
+    ticks: 5,
+    cases: 7,
+    flag: { published: 5, expired: 2, stale: 1, duplicates: 0 },
+    epoch: { published: 4, expired: 2, stale: 0, duplicates: 0 },
+    deadline: { published: 3, expired: 0, stale: 1, duplicates: 0 },
+    fenced: { published: 2, expired: 0, stale: 0, duplicates: 0 },
+  });
 });

@@ -18,6 +18,11 @@ test('ключевые числа книги', () => {
   assert.equal(n.release.holdout, 8);
   assert.equal(n.release.adaptive.runs, 32);
   assert.equal(n.release.indexed.runs, 32);
+  assert.equal(n.release.indexed.openPublicationCopy, 75);
+  assert.equal(n.release.adaptive.openPublicationCopy, 8);
+  assert.equal(n.cutoff.cutoff.futureCitations, 0);
+  assert.equal(n.cutoff.all.falseConfirmations, n.cutoff.cutoff.falseConfirmations);
+  assert.equal(n.retrospective.publicationCopy.positiveMisses, n.retrospective.positives);
   assert.equal(n.releasePilot.repeatedRead, 122);
   assert.equal(n.humanJudge.comparisons, 10);
   assert.equal(n.humanJudge.qwen.consensusMatches, 6);

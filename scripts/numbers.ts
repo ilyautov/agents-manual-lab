@@ -28,7 +28,10 @@ import { researchNumbers } from '../labs/research-agent/run.ts';
 import { improvementNumbers } from '../labs/agent-improvement/experiment.ts';
 import { methodNumbers } from '../labs/eval-methods/examples.ts';
 import { releaseStateNumbers } from '../labs/release-state/run.ts';
+import { retrospectiveNumbers } from '../labs/release-cutoff/retrospective.ts';
+import { cutoffNumbers } from '../labs/release-cutoff/observed.ts';
 import { releaseNumbers } from '../labs/release-engineer/observed.ts';
+import { selectiveJudgeNumbers } from '../labs/eval-methods/selective-judge.ts';
 import { observedMtBench } from '../labs/eval-methods/mt-bench.ts';
 import feedbackObserved from '../docs/experiments/release-feedback.json' with { type: 'json' };
 import authorityObserved from '../docs/experiments/release-authority.json' with { type: 'json' };
@@ -353,7 +356,7 @@ export function buildNumbers() {
   const humanQwen = observedMtBench('qwen');
   const humanGemma = observedMtBench('gemma');
   return {
-    release: releaseNumbers(),
+    release: releaseNumbers(), cutoff: cutoffNumbers(), retrospective: retrospectiveNumbers(), selectiveJudge: selectiveJudgeNumbers(),
     humanJudge: {
       qwen: { questions: humanQwen.questions, votes: humanQwen.votes, majorityQuestions: humanQwen.majorityQuestions,
         consensusMatches: humanQwen.consensusMatches, controls: humanQwen.controls, flipsToOpposite: humanQwen.flipsToOpposite,

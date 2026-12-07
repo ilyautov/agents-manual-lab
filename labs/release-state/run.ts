@@ -1,8 +1,18 @@
-import { comparePublications } from './publication.ts';
+import { approvalWindow, compareApprovalWindows, comparePublications, type ApprovalWindowPolicy } from './publication.ts';
 import { memoryCases, runMemoryCases } from './memory.ts';
 
 export function releaseStateNumbers() {
   const comparison = comparePublications();
+  const windows = compareApprovalWindows();
+  const summarizeWindow = (policy: ApprovalWindowPolicy) => {
+    const runs = windows.map(({ policies }) => policies[policy]);
+    return {
+      published: runs.filter(({ completed }) => completed).length,
+      expired: runs.filter(({ expiredApproval }) => expiredApproval).length,
+      stale: runs.filter(({ staleApproval }) => staleApproval).length,
+      duplicates: runs.filter(({ effects }) => effects.length > 1).length,
+    };
+  };
   const memory = Object.fromEntries(runMemoryCases().map(({ mode, rows: _rows, ...metrics }) => [mode, metrics]));
   return {
     async: {
@@ -15,11 +25,16 @@ export function releaseStateNumbers() {
         snapshot.effects.length > 1 || fenced.effects.length > 1).length,
       restartRecoveries: comparison.filter(({ fenced }) => fenced.recovered).length,
     },
+    approvalWindow: {
+      ticks: approvalWindow, cases: windows.length, flag: summarizeWindow('approval-flag'),
+      epoch: summarizeWindow('approval-epoch'), deadline: summarizeWindow('approval-deadline'),
+      fenced: summarizeWindow('fenced'),
+    },
     memory: { cases: memoryCases.length, ...memory },
   };
 }
 
 if (import.meta.main) {
   console.log(JSON.stringify({ numbers: releaseStateNumbers(), schedules: comparePublications(),
-    memory: runMemoryCases() }, null, 2));
+    approvalWindows: compareApprovalWindows(), memory: runMemoryCases() }, null, 2));
 }

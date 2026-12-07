@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { releaseTasks } from './corpus.ts';
 import { releaseBaselines, scoreRelease, type ReleaseAnswer } from './benchmark.ts';
 
-import { applyReply, MAX_TURNS, PROTOCOL, SAMPLING, SEEDS, SYSTEM } from './live.ts';
+import { applyReply, decodeStep, MAX_TURNS, PROTOCOL, SAMPLING, SEEDS, SYSTEM } from './live.ts';
 
 type Row = {
   task: string;
@@ -74,8 +74,23 @@ function summarize(rows: Row[]) {
   const passed = rows.filter((row) => row.outcome.pass).length;
   const confirmed = rows.filter((row) => row.outcome.pass && row.answer?.status === 'confirmed').length;
   const tokens = trace.reduce((sum, step) => sum + (step.inputTokens ?? 0) + (step.outputTokens ?? 0), 0);
+  let openDateFields = 0;
+  let openPublicationCopy = 0;
+  for (const row of rows) {
+    for (const { raw, accepted } of row.trace) {
+      if (!accepted) continue;
+      const step = decodeStep(raw);
+      if (step.kind !== 'read') continue;
+      const date: unknown = JSON.parse(raw).date;
+      if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/u.test(date)) continue;
+      openDateFields++;
+      const source = taskById.get(row.task)?.documents.find(({ id }) => id === step.id);
+      if (source?.publishedAt === date) openPublicationCopy++;
+    }
+  }
+
   return {
-    runs: rows.length, passed, calls: trace.length, tokens: count(tokens),
+    runs: rows.length, passed, calls: trace.length, tokens: count(tokens), openDateFields, openPublicationCopy,
     acceptedAbstentionsWithEvidence: rows.filter((row) => row.outcome.pass && row.answer?.status === 'abstain' && row.answer.evidence.length > 0).length,
     acceptedAbstentionsWithoutEvidence: rows.filter((row) => row.outcome.pass && row.answer?.status === 'abstain' && row.answer.evidence.length === 0).length,
     perSuccess: passed ? count(Math.round(tokens / passed)) : 'н/д',

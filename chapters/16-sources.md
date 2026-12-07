@@ -305,4 +305,11 @@
 [142] Princeton COS 597C. [AI Agents: программа и материалы семинара](https://princeton-nlp.github.io/ai-agents/).
 
 [143] LMSYS. [MT-Bench Human Judgments, оригинальная разметка, снимок f7d2896](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments/tree/f7d2896d2cc5d80f8b55c2bbc722613555233c25). Лицензия CC BY 4.0.
+
+[144] Yang et al. [CRAG: Comprehensive RAG Benchmark](https://arxiv.org/abs/2406.04744).
+
+[145] Krishna et al. [Fact, Fetch, and Reason: A Unified Evaluation of Retrieval-Augmented Generation](https://aclanthology.org/2025.naacl-long.243/).
+
+[146] Geifman Y., El-Yaniv R. [SelectiveNet: A Deep Neural Network with an Integrated Reject Option](https://proceedings.mlr.press/v97/geifman19a.html).
+
 :::
