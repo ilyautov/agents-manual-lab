@@ -327,3 +327,13 @@
 
 [151] European Data Protection Board. [Anonymisation / pseudonymisation](https://www.edpb.europa.eu/topics/ai-and-technology/anonymisation-pseudonymisation_en). Различие между анонимизацией и псевдонимизацией.
 :::
+
+## Дежурство и восстановление сервисов
+
+::: refs
+[152] Ewaschuk R. [Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/). Наблюдение за пользовательским эффектом, внутренним состоянием и сигналы для дежурного.
+
+[153] Stribblehill A. [Managing Incidents](https://sre.google/sre-book/managing-incidents/). Роли на инциденте, журнал решений и передача управления.
+
+[154] Thurgood S. et al. [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/). Окна измерения, расход бюджета ошибок и особенности оповещений при низком трафике.
+:::

@@ -33,6 +33,9 @@ test('ключевые числа книги', () => {
   assert.deepEqual(n.agentData.before, { memory: 1, index: 1, trace: 1 });
   assert.deepEqual(n.agentData.afterRestore, { memory: 0, index: 0, trace: 0 });
   assert.deepEqual(n.agentData.controls, { sameTenant: 1, otherTenantSameSubject: 1 });
+  assert.equal(n.atlasOps.incident.badEffects, 1);
+  assert.deepEqual(n.atlasOps.pause, { newBlocked: 1, retriesBlocked: 1, additionalEffects: 0 });
+  assert.deepEqual(n.atlasOps.resume, { canaryEffects: 1, otherBlocked: 1 });
   assert.equal(n.incident.fixed.elapsedSeconds, 66);
   assert.equal(n.incident.adaptive.elapsedSeconds, 67);
   assert.deepEqual(n.incident.paired, { cases: 8, fixedFaster: 2, adaptiveFaster: 2, ties: 4 });
