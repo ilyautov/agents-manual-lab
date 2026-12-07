@@ -12,8 +12,6 @@ const ROOT = resolve(import.meta.dirname, '..');
 const OUT = join(ROOT, 'out');
 const DOWNLOAD = join(ROOT, 'book', 'Inzheneria_agentov.pdf');
 const book = JSON.parse(readFileSync(join(ROOT, 'book.json'), 'utf8'));
-// редакция в футере подставляется из edition, чтобы дата не отставала от обложки
-book.footer = `${book.footer} · редакция ${book.edition}`;
 const CHROME = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 /** Проверка инструментов до работы: без неё падение выглядит сырым ENOENT без пояснений. */
@@ -57,7 +55,7 @@ function renderChapter(file, numbers) {
   if (missing.size) throw new Error(`${file}: нет чисел ${[...missing].join(', ')}`);
   const html = execFileSync('pandoc', ['-f', 'markdown+fenced_divs+header_attributes+pipe_tables+raw_html-implicit_figures-tex_math_dollars',
     '-t', 'html5', '--wrap=none', `--id-prefix=${file.replace(/\W/g, '')}-`], { input: md, encoding: 'utf8' });
-  return `<section class="chapter">\n${html}\n</section>`;
+  return html;
 }
 
 function headingsOf(html) {
@@ -85,20 +83,43 @@ function cover() {
 </div>`;
 }
 
-function toc(heads, pages) {
+function chapterPlan() {
   const sections = book.tocSections ?? [];
-  const byStart = new Map(sections.map(({ start, title }) => [start, title]));
+  const byStart = new Map(sections.map(({ start, title }, index) => [start, { title, page: `part-${index + 1}` }]));
   if (byStart.size !== sections.length || sections.some(({ start }) => !book.chapters.includes(start))) {
     throw new Error('Начало каждой части оглавления должно указывать на отдельную главу');
   }
-  const items = heads.flatMap((heading, index) => {
-    const section = byStart.get(book.chapters[index]);
-    const kicker = heading.kicker.split('/')[0].trim();
-    const label = kicker ? `${esc(kicker)} · ` : '';
-    const row = `<li class="l1"><span class="t">${label}${esc(heading.text)}</span><span class="dots"></span><span class="p">${pages?.[index] ?? '00'}</span></li>`;
-    return section ? [`<li class="part">${esc(section)}</li>`, row] : [row];
+  const introduction = { title: 'Введение', page: 'intro' };
+  let part = introduction;
+  const chapters = book.chapters.map((file) => {
+    const startsPart = byStart.has(file);
+    part = byStart.get(file) ?? part;
+    const id = `chapter-${file.replace(/\.md$/u, '')}`;
+    if (!/^[a-z0-9-]+$/u.test(id)) throw new Error(`Недопустимое имя файла главы: ${file}`);
+    return { file, id, part, startsPart };
+  });
+  return { chapters, parts: [introduction, ...byStart.values()] };
+}
+
+function renderChapters(chapters, html, compact, marked) {
+  return chapters.map((chapter, index) => {
+    const mark = marked ? `<span class="mk">@@CH${index}@@</span>` : '';
+    const density = compact.has(index) ? ' chapter-compact' : '';
+    const page = html[index].includes('data-kicker="ЗАКЛЮЧЕНИЕ"') ? 'conclusion' : chapter.part.page;
+    return `<section class="chapter${density}" id="${chapter.id}" style="page:${page}">${mark}\n${html[index]}\n</section>`;
   }).join('\n');
-  return `<div class="toc"><h1 class="notoc">Содержание</h1><ol>${items}</ol></div>`;
+}
+
+function toc(chapters, heads, pages) {
+  const items = chapters.flatMap(({ id, part, startsPart }, index) => {
+    const heading = heads[index];
+    const kicker = heading.kicker.split('/')[0].trim();
+    const label = kicker.split(/\s+/u)[1] ?? '';
+    const row = `<li><a class="toc-entry" href="#${id}"><span class="toc-label">${esc(label)}</span>` +
+      `<span class="toc-title">${esc(heading.text)}</span><span class="toc-page">${pages?.[index] ?? '000'}</span></a></li>`;
+    return startsPart ? [`<li class="toc-part">${esc(part.title)}</li>`, row] : [row];
+  }).join('\n');
+  return `<nav class="toc" aria-labelledby="toc-heading"><h1 class="notoc" id="toc-heading">Содержание</h1><ol>${items}</ol></nav>`;
 }
 
 function buildFingerprint() {
@@ -118,20 +139,25 @@ function recordedFingerprint(texts) {
   return texts.join('').match(/Отпечаток сборки\s+([a-f0-9]{64})/u)?.[1];
 }
 
-function colophon(fingerprint) {
+function colophon(fingerprint, marked) {
   const rows = [['Автор', book.author], ['Редакция', book.edition], ['Контакт', book.contact], ['Условия', book.license]]
     .map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
-  return `<section class="colophon"><h1 class="notoc" data-kicker="ВЫХОДНЫЕ СВЕДЕНИЯ">Об издании</h1>
+  const mark = marked ? '<span class="mk">@@END@@</span>' : '';
+  return `<section class="colophon">${mark}<h1 class="notoc" data-kicker="ВЫХОДНЫЕ СВЕДЕНИЯ">Об издании</h1>
 <table><thead><tr><th>Сведение</th><th>Значение</th></tr></thead><tbody>${rows}</tbody></table>
 <p class="small">${esc(book.copyright)}</p>
 <p class="small">${esc(book.changes ?? '')}</p>
 <p class="small">Отпечаток сборки <code>${fingerprint}</code></p></section>`;
 }
 
-function page(heads, pages, body, fingerprint) {
+function page({ chapters, parts }, heads, pages, body, fingerprint, marked = false) {
+  const margins = parts.map(({ title, page }) => {
+    const content = JSON.stringify(title).replace(/</g, '\\3c ');
+    return `@page ${page} { @bottom-left { content: ${content}; } }`;
+  }).join('\n');
   return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${esc(book.title.replace('\n', ' '))}</title>
-<link rel="stylesheet" href="${pathToFileURL(join(ROOT, 'build/style.css'))}"></head>
-<body>${cover()}${toc(heads, pages)}${body}${colophon(fingerprint)}</body></html>`;
+<link rel="stylesheet" href="${pathToFileURL(join(ROOT, 'build/style.css'))}"><style>${margins}</style></head>
+<body>${cover()}${toc(chapters, heads, pages)}${body}${colophon(fingerprint, marked)}</body></html>`;
 }
 
 // ---------- minimal CDP client ----------
@@ -180,10 +206,9 @@ async function printPdf(htmlPath, pdfPath) {
     await send('Page.navigate', { url: pathToFileURL(htmlPath).href }, sessionId);
     await loaded;
     await send('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => true)', awaitPromise: true }, sessionId);
-    const footer = `<div style="width:100%;font-size:7pt;font-family:Helvetica,Arial,sans-serif;color:#6B706C;padding:0 20mm;display:flex;justify-content:space-between;"><span>${esc(book.footer)}</span><span class="pageNumber"></span></div>`;
     const { data } = await send('Page.printToPDF', {
-      printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
-      headerTemplate: '<div></div>', footerTemplate: footer,
+      printBackground: true, preferCSSPageSize: true,
+      generateTaggedPDF: true, generateDocumentOutline: true,
     }, sessionId);
     writeFileSync(pdfPath, Buffer.from(data, 'base64'));
     ws.close();
@@ -210,28 +235,44 @@ function markerPages(count, texts) {
   });
 }
 
+/** Один дополнительный оттиск для глав с коротким хвостом. Меняются только интервалы. */
+function compactChapters(pages, texts) {
+  const colophon = texts.findIndex((page) => page.includes('@@END@@')) + 1;
+  if (!colophon) throw new Error('Не найдена страница выходных сведений');
+  return new Set(pages.flatMap((start, index) => {
+    const end = (pages[index + 1] ?? colophon) - 1;
+    if (end <= start) return [];
+    const lines = texts[end - 1].split('\n').filter((line) => line.trim());
+    return lines.length <= 14 ? [index] : [];
+  }));
+}
+
 async function main() {
   preflight();
   mkdirSync(OUT, { recursive: true });
   const numbers = loadNumbers();
   const fingerprint = buildFingerprint();
-  const chapters = book.chapters.map((f) => renderChapter(f, numbers));
-  const body = chapters.join('\n');
-  const marked = chapters.map((c, i) => c.replace('<section class="chapter">',
-    `<section class="chapter"><span class="mk">@@CH${i}@@</span>`)).join('\n');
-  const heads = headingsOf(body);
-  if (heads.length !== chapters.length) throw new Error(`В каждой главе должен быть ровно один h1: ${heads.length} на ${chapters.length}`);
+  const plan = chapterPlan();
+  const html = plan.chapters.map(({ file }) => renderChapter(file, numbers));
+  const heads = html.map((fragment, index) => {
+    const headings = headingsOf(fragment);
+    if (headings.length !== 1) throw new Error(`В главе ${plan.chapters[index].file} должен быть ровно один h1`);
+    return headings[0];
+  });
   const htmlPath = join(ROOT, 'build', 'book.html');
   const pdfPath = join(OUT, book.pdfName);
 
-  writeFileSync(htmlPath, page(heads, null, marked, fingerprint));
-  await printPdf(htmlPath, pdfPath);
-  const pages = markerPages(chapters.length, pageTexts(pdfPath));
-
-  writeFileSync(htmlPath, page(heads, pages, body, fingerprint));
-  await printPdf(htmlPath, pdfPath);
-  const texts = pageTexts(pdfPath);
-  const norm = (s) => s.replace(/\s+/g, ' ');
+  const print = async (pages, compact, marked) => {
+    const body = renderChapters(plan.chapters, html, compact, marked);
+    writeFileSync(htmlPath, page(plan, heads, pages, body, fingerprint, marked));
+    await printPdf(htmlPath, pdfPath);
+    return pageTexts(pdfPath);
+  };
+  const marked = await print(null, new Set(), true);
+  const compact = compactChapters(markerPages(plan.chapters.length, marked), marked);
+  const pages = markerPages(plan.chapters.length, compact.size ? await print(null, compact, true) : marked);
+  const texts = await print(pages, compact, false);
+  const norm = (s) => s.replace(/[\u00ad\u2010]\s*\n\s*/g, '').replace(/\s+/g, ' ');
   heads.forEach((h, i) => {
     if (!norm(texts[pages[i] - 1]).includes(norm(h.text))) throw new Error(`Глава «${h.text}» уехала со страницы ${pages[i]}`);
   });

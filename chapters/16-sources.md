@@ -4,6 +4,14 @@
 Номера в квадратных скобках в тексте ведут сюда. Для статей указан идентификатор arXiv или DOI, для документации и блогов адрес страницы. Работы, которые первая книга серии уже разбирала подробно (prompt injection, интервал Уилсона, pass@k), здесь приведены как опорные.
 :::
 
+## Что называют агентом
+
+::: refs
+[158] Russell S., Norvig P. [Intelligent Agents](https://people.eecs.berkeley.edu/~russell/aima1e/chapter02.pdf). Глава 2 первого издания *Artificial Intelligence: A Modern Approach*, 1995. Среда, наблюдения, действия и внешняя мера результата.
+
+[159] OpenAI. [A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/). Выбор шагов и инструментов языковой моделью, условия остановки и передача человеку.
+:::
+
 ## Агенты и инструменты
 
 ::: refs
@@ -346,12 +354,4 @@
 [156] Ong I. et al. [RouteLLM: Learning to Route LLMs from Preference Data](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html). Выбор модели до генерации по оценке запроса, обученной на сравнениях ответов.
 
 [157] Dekoninck J. et al. [A Unified Approach to Routing and Cascading for LLMs](https://arxiv.org/abs/2410.10347). Правила выбора следующей модели и зависимость результата от точности оценки качества.
-:::
-
-## Что называют агентом
-
-::: refs
-[158] Russell S., Norvig P. [Intelligent Agents](https://people.eecs.berkeley.edu/~russell/aima1e/chapter02.pdf). Глава 2 первого издания *Artificial Intelligence: A Modern Approach*, 1995. Среда, наблюдения, действия и внешняя мера результата.
-
-[159] OpenAI. [A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/). Выбор шагов и инструментов языковой моделью, условия остановки и передача человеку.
 :::
