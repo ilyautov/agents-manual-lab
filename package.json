@@ -30,6 +30,7 @@
     "invoice": "node labs/invoice-transfer/run.ts",
     "refund:compare": "node labs/refund-pilot/compare.ts",
     "refund:recover": "node labs/refund-pilot/recovery.ts",
-    "agent:first": "node labs/first-agent/run.ts"
+    "agent:first": "node labs/first-agent/run.ts",
+    "agent:context": "node labs/context-memory/run.ts"
   }
 }

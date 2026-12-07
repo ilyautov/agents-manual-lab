@@ -22,6 +22,8 @@
 [7] Model Context Protocol. Specification, версия 2025-11-25. https://modelcontextprotocol.io/specification/2025-11-25
 
 [32] Cemri M., Pan M. Z., Yang S. et al. Why Do Multi-Agent LLM Systems Fail? NeurIPS, 2025. arXiv:2503.13657. DOI:10.52202/085713-4082.
+
+[33] Liu N. F. et al. Lost in the Middle: How Language Models Use Long Contexts. 2023. arXiv:2307.03172.
 :::
 
 ## Надёжность распределённых систем
