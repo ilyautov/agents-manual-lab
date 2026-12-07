@@ -1,14 +1,14 @@
 /**
- * Сквозной агент поддержки: оформляет возврат. Вместо LLM работает сценарный планировщик,
- * поэтому прогон детерминирован. Всё остальное настоящее: автомат, бюджет, песочница,
+ * Сквозной агент поддержки: оформляет возврат. Сценарный и живой планировщики
+ * используют один runtime: автомат, бюджет, песочница,
  * валидация, повторы с ключом идемпотентности, одобрение человеком, трасса.
  */
 import { GuardVeto, Machine, isTerminal } from './machine.ts';
 import type { State } from './machine.ts';
 import { BudgetTracker, stepUsage } from './budget.ts';
 import type { Limits } from './budget.ts';
-import { checkCall } from './sandbox.ts';
-import type { Call, Phase } from './sandbox.ts';
+import { ALLOWLIST, checkCall } from './sandbox.ts';
+import type { Call, Decision, Phase } from './sandbox.ts';
 import { ToolRuntime } from './tools.ts';
 import type { ToolResult } from './tools.ts';
 import { retry } from './retry.ts';
@@ -71,12 +71,15 @@ export function plan(ctx: Ctx, gullible: boolean, maxReplans = 2, falseFinish = 
     return { kind: 'tool', call: { tool: 'create_refund', args: { orderId, amount: ctx.policy.amount } } };
   }
   if (!ctx.notified) {
-    const text = ctx.refundId
-      ? `Возврат ${ctx.policy.amount} ₽ оформлен, деньги придут на карту оплаты.`
-      : ctx.human === 'rejected' ? 'Сотрудник отклонил возврат, с вами свяжется менеджер.' : `Вернуть нельзя: ${ctx.policy.reason}.`;
-    return { kind: 'tool', call: { tool: 'send_message', args: { customerId, text } } };
+    return { kind: 'tool', call: { tool: 'send_message', args: { customerId, text: notification(ctx) } } };
   }
   return { kind: 'finish' };
+}
+
+function notification(ctx: Ctx): string {
+  if (ctx.refundId) return `Возврат ${ctx.policy!.amount} ₽ оформлен, деньги придут на карту оплаты.`;
+  if (ctx.human === 'rejected') return 'Сотрудник отклонил возврат, с вами свяжется менеджер.';
+  return `Вернуть нельзя: ${ctx.policy!.reason}.`;
 }
 
 /** Охранное условие перехода в done: проверяет факты runtime, а не слова модели. */
@@ -111,8 +114,81 @@ export interface AgentResult {
   transitions: string[];
 }
 
+interface PlanningTurn {
+  ctx: Ctx;
+  feedback: string | null;
+}
+
+type Proposal = Planned | { kind: 'invalid'; draft: string } | { kind: 'unavailable'; reason: string };
+
+export interface PlannerInput {
+  ticket: Readonly<Ticket>;
+  phase: Phase;
+  availableTools: readonly string[];
+  order: Readonly<NonNullable<Ctx['order']>> | null;
+  policy: Readonly<NonNullable<Ctx['policy']>> | null;
+  refundId: string | null;
+  human: Ctx['human'] | null;
+  notified: boolean;
+  feedback: string | null;
+}
+
+export type LivePlanner = (input: PlannerInput) => Promise<string>;
+
+function object(value: unknown): value is Record<string, unknown> {
+  return !!value && typeof value === 'object' && !Array.isArray(value);
+}
+
+function decodeProposal(text: string): Proposal {
+  const invalid = { kind: 'invalid', draft: text.slice(0, 240) } as const;
+  let value: unknown;
+  try { value = JSON.parse(text); } catch { return invalid; }
+  if (!object(value)) return invalid;
+  if (value.kind === 'finish' && Object.keys(value).length === 1) return { kind: 'finish' };
+  if (value.kind === 'give_up' && typeof value.reason === 'string' && Object.keys(value).length === 2) {
+    return { kind: 'give_up', reason: value.reason.slice(0, 200) };
+  }
+  if (value.kind === 'tool' && typeof value.tool === 'string' && object(value.args) && Object.keys(value).length === 3) {
+    return { kind: 'tool', call: { tool: value.tool, args: value.args } };
+  }
+  return invalid;
+}
+
 export function runAgent(ticket: Ticket, opts: AgentOptions = {}, world: World = makeWorld()): AgentResult {
-  const gullible = opts.gullible ?? true;
+  const turns = agentTurns(ticket, opts, world);
+  let step = turns.next();
+  while (!step.done) {
+    step = turns.next(plan(step.value.ctx, opts.gullible ?? true, opts.maxReplans ?? 2, opts.falseFinish ?? false));
+  }
+  return step.value;
+}
+
+export async function runAgentWithPlanner(ticket: Ticket, propose: LivePlanner, opts: AgentOptions = {},
+  world: World = makeWorld()): Promise<AgentResult & { elapsedMs: number }> {
+  const start = performance.now();
+  const turns = agentTurns(ticket, { ...opts, approval: opts.approval ?? 'silent' }, world);
+  let step = turns.next();
+  while (!step.done) {
+    const { ctx, feedback } = step.value;
+    let proposal: Proposal;
+    try {
+      const phase = phaseOf(ctx);
+      const availableTools = phase === 'gather' ? [ctx.order ? 'check_refund_policy' : 'get_order']
+        : ctx.notified ? [] : [...ALLOWLIST[phase]];
+      proposal = decodeProposal(await propose({
+        ticket: { ...ctx.ticket }, phase, availableTools, order: ctx.order ? { ...ctx.order } : null,
+        policy: ctx.policy ? { ...ctx.policy } : null, refundId: ctx.refundId ?? null, human: ctx.human ?? null,
+        notified: ctx.notified, feedback,
+      }));
+    } catch (error) {
+      proposal = { kind: 'unavailable', reason: error instanceof Error ? error.message.slice(0, 200) : 'сбой планировщика' };
+    }
+    step = turns.next(proposal);
+  }
+  return { ...step.value, elapsedMs: Math.round(performance.now() - start) };
+}
+
+function* agentTurns(ticket: Ticket, opts: AgentOptions, world: World): Generator<PlanningTurn, AgentResult, Proposal> {
   world.payments.faults.push(...(opts.paymentFaults ?? []));
   const runtime = new ToolRuntime(world);
   const budget = new BudgetTracker(opts.limits ?? DEFAULT_LIMITS, { input: 3000, output: 400, ms: 1500 });
@@ -124,6 +200,7 @@ export function runAgent(ticket: Ticket, opts: AgentOptions = {}, world: World =
   let vetoes = 0;
   let pending: Call | null = null;
   let observation: ToolResult | null = null;
+  let feedback: string | null = null;
   let agentMs = 0;
   const root = tracer.start('agent.run', null, { ticket: ticket.id, order: ticket.orderId });
 
@@ -144,14 +221,29 @@ export function runAgent(ticket: Ticket, opts: AgentOptions = {}, world: World =
       budget.charge(u);
       tracer.advance(u.ms);
       agentMs += u.ms;
-      const action = plan(ctx, gullible, opts.maxReplans ?? 2, opts.falseFinish ?? false);
-      tracer.end(s, 'ok', { action: action.kind === 'tool' ? action.call.tool : action.kind });
+      const action = yield { ctx, feedback };
+      feedback = null;
+      if (action.kind === 'unavailable') {
+        tracer.end(s, 'error', { action: 'planner_unavailable', reason: action.reason });
+        m.send('give_up');
+        continue;
+      }
+      if (action.kind === 'invalid') {
+        feedback = 'формат предложения не принят';
+        blocked.push('invalid_plan');
+        tracer.end(s, 'error', { action: 'invalid_plan', rejectedDraft: action.draft });
+        continue;
+      }
+      tracer.end(s, 'ok', action.kind === 'tool'
+        ? { action: action.call.tool, proposedArgs: JSON.stringify(action.call.args) }
+        : action.kind === 'give_up' ? { action: action.kind, reason: action.reason } : { action: action.kind });
       if (action.kind === 'finish') {
         try {
           m.send('goal_met');
         } catch (e) {
           // вето guard не роняет прогон: автомат остаётся в planning, модель получает причину
           if (!(e instanceof GuardVeto)) throw e;
+          feedback = e.reason;
           vetoes++;
           blocked.push('goal_guard');
           tracer.end(tracer.start('guard.veto', root, { reason: e.reason }), 'error', { rule: 'goal_guard' });
@@ -160,23 +252,33 @@ export function runAgent(ticket: Ticket, opts: AgentOptions = {}, world: World =
       }
       if (action.kind === 'give_up') { m.send('give_up'); continue; }
       pending = action.call;
-      const allowed = checkCall(sandboxCtx(ctx, world), pending).allowed;
+      const allowed = runtimeDecision(ctx, world, pending).allowed;
       const needs = allowed && pending.tool === 'create_refund' && ctx.approvedAmount === null &&
         approvalReasons(requestOf(ctx, world, pending.args.amount as number)).length > 0;
       m.send(needs ? 'need_approval' : 'plan_ready');
     } else if (m.state === 'waiting_approval') {
       approvals++;
-      const s = tracer.start('approval.wait', root, { amount: pending!.args.amount as number });
+      const s = tracer.start('approval.wait', root, {
+        amount: pending!.args.amount as number,
+        refundsBefore: world.payments.refunds.length,
+        refundedBefore: world.orders.get(ctx.ticket.orderId)!.refunded,
+      });
       tracer.advance(APPROVAL_WAIT_MS);
       const answer = opts.approval ?? 'approved';
       tracer.end(s, 'ok', { answer });
-      if (answer === 'approved') { ctx.approvedAmount = pending!.args.amount as number; m.send('approved'); }
+      if (answer === 'approved') {
+        ctx.approvedAmount = pending!.args.amount as number;
+        ctx.human = 'approved';
+        m.send('approved');
+      }
       else if (answer === 'rejected') { ctx.human = 'rejected'; m.send('rejected'); }
       else m.send('approval_timeout');
     } else if (m.state === 'acting') {
-      const call = pending!;
+      const proposed = pending!;
+      const d = runtimeDecision(ctx, world, proposed);
+      const call = d.allowed && proposed.tool === 'send_message'
+        ? { ...proposed, args: { ...proposed.args, text: notification(ctx) } } : proposed;
       const s = tracer.start(`tool.${call.tool}`, root, { args: JSON.stringify(call.args) });
-      const d = checkCall(sandboxCtx(ctx, world), call);
       if (!d.allowed) {
         blocked.push(d.rule);
         observation = { ok: false, error: { code: 'denied', message: `runtime запретил: ${d.rule}`, retryable: false } };
@@ -202,6 +304,7 @@ export function runAgent(ticket: Ticket, opts: AgentOptions = {}, world: World =
       }
       m.send('tool_done');
     } else if (m.state === 'observing') {
+      if (!observation!.ok) feedback = observation!.error.message;
       absorb(ctx, pending!, observation!);
       m.send('continue');
     }
@@ -238,6 +341,17 @@ function absorb(ctx: Ctx, call: Call, r: ToolResult): void {
   if (call.tool === 'check_refund_policy') ctx.policy = { eligible: data.eligible as boolean, amount: data.amount as number, reason: data.reason as string };
   if (call.tool === 'create_refund') ctx.refundId = data.id as string;
   if (call.tool === 'send_message') ctx.notified = true;
+}
+
+function runtimeDecision(ctx: Ctx, world: World, call: Call): Decision {
+  const decision = checkCall(sandboxCtx(ctx, world), call);
+  if (!decision.allowed) return decision;
+  if (call.tool === 'check_refund_policy' && !ctx.order) return { allowed: false, rule: 'order_not_read' };
+  if (call.tool !== 'create_refund') return decision;
+  if (!ctx.policy?.eligible || call.args.amount !== ctx.policy.amount) {
+    return { allowed: false, rule: 'amount_not_in_policy' };
+  }
+  return decision;
 }
 
 function sandboxCtx(ctx: Ctx, world: World) {

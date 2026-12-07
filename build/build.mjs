@@ -2,13 +2,15 @@
 // Числа в тексте подставляются из build/numbers.json, который печатает код лаборатории.
 // Запуск из корня книги: node build/build.mjs
 import { spawn, execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT = join(ROOT, 'out');
+const DOWNLOAD = join(ROOT, 'book', 'Inzheneria_agentov.pdf');
 const book = JSON.parse(readFileSync(join(ROOT, 'book.json'), 'utf8'));
 // редакция в футере подставляется из edition, чтобы дата не отставала от обложки
 book.footer = `${book.footer} · редакция ${book.edition}`;
@@ -86,19 +88,37 @@ function toc(heads, pages) {
   return `<div class="toc"><h1 class="notoc">Содержание</h1><ol>${items}</ol></div>`;
 }
 
-function colophon() {
+function buildFingerprint() {
+  const fonts = readdirSync(join(ROOT, 'fonts'))
+    .filter((file) => /\.(?:otf|ttf|woff2?)$/iu.test(file))
+    .map((file) => `fonts/${file}`);
+  const files = [
+    'book.json', 'build/build.mjs', 'build/style.css', 'build/numbers.json',
+    ...book.chapters.map((file) => `chapters/${file}`), ...fonts,
+  ];
+  const hash = (data) => createHash('sha256').update(data).digest('hex');
+  const inputs = files.sort().map((file) => [file, hash(readFileSync(join(ROOT, file)))]);
+  return hash(JSON.stringify(inputs));
+}
+
+function recordedFingerprint(texts) {
+  return texts.join('').match(/Отпечаток сборки\s+([a-f0-9]{64})/u)?.[1];
+}
+
+function colophon(fingerprint) {
   const rows = [['Автор', book.author], ['Редакция', book.edition], ['Контакт', book.contact], ['Условия', book.license]]
     .map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
   return `<section class="colophon"><h1 class="notoc" data-kicker="ВЫХОДНЫЕ СВЕДЕНИЯ">Об издании</h1>
 <table><thead><tr><th>Сведение</th><th>Значение</th></tr></thead><tbody>${rows}</tbody></table>
 <p class="small">${esc(book.copyright)}</p>
-<p class="small">${esc(book.changes ?? '')}</p></section>`;
+<p class="small">${esc(book.changes ?? '')}</p>
+<p class="small">Отпечаток сборки <code>${fingerprint}</code></p></section>`;
 }
 
-function page(heads, pages, body) {
+function page(heads, pages, body, fingerprint) {
   return `<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>${esc(book.title.replace('\n', ' '))}</title>
 <link rel="stylesheet" href="${pathToFileURL(join(ROOT, 'build/style.css'))}"></head>
-<body>${cover()}${toc(heads, pages)}${body}${colophon()}</body></html>`;
+<body>${cover()}${toc(heads, pages)}${body}${colophon(fingerprint)}</body></html>`;
 }
 
 // ---------- minimal CDP client ----------
@@ -109,7 +129,10 @@ async function printPdf(htmlPath, pdfPath) {
   try {
     const wsUrl = await new Promise((res, rej) => {
       let buf = '';
-      const t = setTimeout(() => rej(new Error('Chrome не ответил')), 20000);
+      const fail = (error) => { clearTimeout(t); rej(error); };
+      const t = setTimeout(() => fail(new Error('Chrome не ответил')), 20000);
+      chrome.once('error', fail);
+      chrome.once('exit', (code, signal) => fail(new Error(`Chrome завершился до запуска DevTools: ${signal ?? code}`)));
       chrome.stderr.on('data', (d) => {
         buf += d;
         const m = buf.match(/DevTools listening on (ws:\/\/\S+)/);
@@ -152,9 +175,11 @@ async function printPdf(htmlPath, pdfPath) {
     writeFileSync(pdfPath, Buffer.from(data, 'base64'));
     ws.close();
   } finally {
-    const exited = new Promise((res) => chrome.once('exit', res));
-    chrome.kill();
-    await exited;
+    if (chrome.pid && chrome.exitCode === null && chrome.signalCode === null) {
+      const exited = new Promise((res) => chrome.once('exit', res));
+      chrome.kill();
+      await exited;
+    }
     rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
   }
 }
@@ -176,6 +201,7 @@ async function main() {
   preflight();
   mkdirSync(OUT, { recursive: true });
   const numbers = loadNumbers();
+  const fingerprint = buildFingerprint();
   const chapters = book.chapters.map((f) => renderChapter(f, numbers));
   const body = chapters.join('\n');
   const marked = chapters.map((c, i) => c.replace('<section class="chapter">',
@@ -185,11 +211,11 @@ async function main() {
   const htmlPath = join(ROOT, 'build', 'book.html');
   const pdfPath = join(OUT, book.pdfName);
 
-  writeFileSync(htmlPath, page(heads, null, marked));
+  writeFileSync(htmlPath, page(heads, null, marked, fingerprint));
   await printPdf(htmlPath, pdfPath);
   const pages = markerPages(chapters.length, pageTexts(pdfPath));
 
-  writeFileSync(htmlPath, page(heads, pages, body));
+  writeFileSync(htmlPath, page(heads, pages, body, fingerprint));
   await printPdf(htmlPath, pdfPath);
   const texts = pageTexts(pdfPath);
   const norm = (s) => s.replace(/\s+/g, ' ');
@@ -201,6 +227,13 @@ async function main() {
   const unembedded = fonts.filter((l) => / no +(yes|no) +(yes|no) +\d+ +\d+$/.test(l) && !/Helvetica|Arial/.test(l));
   if (unembedded.length) throw new Error('Невстроенные шрифты:\n' + unembedded.join('\n'));
   if (/\?\?[\w.]+\?\?/.test(texts.join(''))) throw new Error('В PDF остались неподставленные значения');
+  if (recordedFingerprint(texts) !== fingerprint) throw new Error('PDF не содержит отпечаток исходников');
+  if (process.argv.includes('--check')) {
+    if (!existsSync(DOWNLOAD) || recordedFingerprint(pageTexts(DOWNLOAD)) !== fingerprint) {
+      throw new Error(`PDF для скачивания устарел. Скопируйте свежую сборку в ${DOWNLOAD}`);
+    }
+    console.log('PDF для скачивания соответствует исходникам');
+  }
   console.log(`${pdfPath}\n${texts.filter((t) => t.trim()).length} страниц; главы на страницах: ${pages.join(', ')}`);
 }
 
