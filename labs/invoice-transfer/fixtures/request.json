@@ -1,0 +1,24 @@
+{
+  "id": "REQ-17",
+  "issuedOn": "2026-11-10",
+  "lines": [
+    {
+      "id": "r1",
+      "sku": "A",
+      "item": "Фильтр",
+      "quantity": 2
+    },
+    {
+      "id": "r2",
+      "sku": "B",
+      "item": "Муфта",
+      "quantity": 1
+    },
+    {
+      "id": "r3",
+      "sku": "C",
+      "item": "Уплотнитель",
+      "quantity": 1
+    }
+  ]
+}

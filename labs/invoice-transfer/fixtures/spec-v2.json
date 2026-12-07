@@ -1,0 +1,22 @@
+{
+  "id": "SPEC-v2",
+  "requestId": "REQ-17",
+  "effectiveFrom": "2026-11-15",
+  "lines": [
+    {
+      "id": "s1",
+      "sku": "A",
+      "unitPrice": 10000
+    },
+    {
+      "id": "s2",
+      "sku": "B",
+      "unitPrice": 20000
+    },
+    {
+      "id": "s3",
+      "sku": "C",
+      "unitPrice": null
+    }
+  ]
+}
