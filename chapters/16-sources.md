@@ -96,8 +96,6 @@
 [68] EverMemOS и EverOS. [Статья ACL](https://aclanthology.org/2026.acl-long.2125/), [каскадное удаление](https://github.com/EverMind-AI/EverOS/blob/bc271a37b61c3ebaa05feccce08479c35daac97c/src/everos/service/memory/_delete.py#L1-L25), [проверка источника при консолидации](https://github.com/EverMind-AI/EverOS/blob/bc271a37b61c3ebaa05feccce08479c35daac97c/src/everos/memory/strategies/trigger_profile_clustering.py#L74-L179).
 
 [69] MemOps. [Препринт](https://arxiv.org/abs/2607.12893), [код и данные](https://github.com/MemTensor/MemOps).
-
-[70] Iva, коммит 2844fff. [Контрольная точка и возобновление](https://github.com/smixs/iva-agent/blob/2844fff9c8915c559b7d9aa47af23e620d4adc1a/scripts/memory/night.ts#L915-L990), [условная запись карточки](https://github.com/smixs/iva-agent/blob/2844fff9c8915c559b7d9aa47af23e620d4adc1a/scripts/memory/night.ts#L747-L800), [тесты сбоя и ручной правки](https://github.com/smixs/iva-agent/blob/2844fff9c8915c559b7d9aa47af23e620d4adc1a/scripts/memory/night-process.test.ts#L819-L909).
 :::
 
 ## Надёжность распределённых систем
