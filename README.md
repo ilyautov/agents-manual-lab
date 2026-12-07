@@ -6,6 +6,8 @@
 
 **[Скачать PDF](book/Inzheneria_agentov.pdf)** · [Релизы](../../releases/latest) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](../../issues/new/choose) · [Интерактивный автомат](interactive/index.html) · [Рабочие бланки](templates/README.md)
 
+[Что такое ИИ-агент](chapters/00-intro.md). Введение на одной задаче Atlas показывает, кто выбирает следующий шаг в чате, RAG, фиксированном процессе и агентном цикле.
+
 <a href="book/Inzheneria_agentov.pdf"><img src="assets/illustrations/agents-cover-preview.jpg" width="230" alt="Обложка книги «Инженерия агентов»"></a>
 
 Автор: Утов Илья · [Telegram-канал](https://t.me/gorilla_under_hood) · Редакция 2026.12.07

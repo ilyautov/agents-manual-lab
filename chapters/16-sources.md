@@ -11,7 +11,7 @@
 
 [2] Schick T. et al. Toolformer: Language Models Can Teach Themselves to Use Tools. 2023. arXiv:2302.04761.
 
-[3] Schluntz E., Zhang B. Building effective agents. Anthropic, 2024. https://www.anthropic.com/engineering/building-effective-agents
+[3] Schluntz E., Zhang B. [Building effective agents](https://www.anthropic.com/research/building-effective-agents). Anthropic, 2024.
 
 [4] Chen M. et al. Evaluating Large Language Models Trained on Code. 2021. arXiv:2107.03374.
 
@@ -346,4 +346,12 @@
 [156] Ong I. et al. [RouteLLM: Learning to Route LLMs from Preference Data](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html). Выбор модели до генерации по оценке запроса, обученной на сравнениях ответов.
 
 [157] Dekoninck J. et al. [A Unified Approach to Routing and Cascading for LLMs](https://arxiv.org/abs/2410.10347). Правила выбора следующей модели и зависимость результата от точности оценки качества.
+:::
+
+## Что называют агентом
+
+::: refs
+[158] Russell S., Norvig P. [Intelligent Agents](https://people.eecs.berkeley.edu/~russell/aima1e/chapter02.pdf). Глава 2 первого издания *Artificial Intelligence: A Modern Approach*, 1995. Среда, наблюдения, действия и внешняя мера результата.
+
+[159] OpenAI. [A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/). Выбор шагов и инструментов языковой моделью, условия остановки и передача человеку.
 :::
