@@ -24,6 +24,7 @@
     "demo:dag": "node src/demo-dag.ts",
     "demo:trace": "node src/demo-trace.ts",
     "demo:eval": "node src/demo-eval.ts",
-    "demo:agent": "node src/demo-agent.ts"
+    "demo:agent": "node src/demo-agent.ts",
+    "invoice": "node labs/invoice-transfer/run.ts"
   }
 }

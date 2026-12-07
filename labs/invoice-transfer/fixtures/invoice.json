@@ -1,0 +1,22 @@
+{
+  "id": "INV-41",
+  "requestId": "REQ-17",
+  "issuedOn": "2026-11-20",
+  "total": 40000,
+  "lines": [
+    {
+      "id": "i1",
+      "sku": "A",
+      "quantity": 2,
+      "unitPrice": 11000,
+      "amount": 22000
+    },
+    {
+      "id": "i2",
+      "sku": "B",
+      "quantity": 1,
+      "unitPrice": 18000,
+      "amount": 18000
+    }
+  ]
+}
