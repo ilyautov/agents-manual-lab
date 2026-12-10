@@ -1,7 +1,15 @@
 # Первоисточники {data-kicker="ПРИЛОЖЕНИЕ Б"}
 
 ::: lead
-Номера в квадратных скобках в тексте ведут сюда. Для статей указан идентификатор arXiv или DOI, для документации и блогов адрес страницы. Работы, которые первая книга серии уже разбирала подробно (prompt injection, интервал Уилсона, pass@k), здесь приведены как опорные.
+Ссылки в квадратных скобках ведут сюда. Их номера сохраняются между редакциями, поэтому в списке есть пропуски. Для статей указан идентификатор arXiv или DOI, для документации и блогов адрес страницы. Работы, которые первая книга серии уже разбирала подробно (prompt injection, интервал Уилсона, pass@k), здесь приведены как опорные.
+:::
+
+## Что называют агентом
+
+::: refs
+[158] Russell S., Norvig P. [Intelligent Agents](https://people.eecs.berkeley.edu/~russell/aima1e/chapter02.pdf). Глава 2 первого издания *Artificial Intelligence: A Modern Approach*, 1995. Среда, наблюдения, действия и внешняя мера результата.
+
+[159] OpenAI. [A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/). Выбор шагов и инструментов языковой моделью, условия остановки и передача человеку.
 :::
 
 ## Агенты и инструменты
@@ -11,7 +19,7 @@
 
 [2] Schick T. et al. Toolformer: Language Models Can Teach Themselves to Use Tools. 2023. arXiv:2302.04761.
 
-[3] Schluntz E., Zhang B. Building effective agents. Anthropic, 2024. https://www.anthropic.com/engineering/building-effective-agents
+[3] Schluntz E., Zhang B. [Building effective agents](https://www.anthropic.com/research/building-effective-agents). Anthropic, 2024.
 
 [4] Chen M. et al. Evaluating Large Language Models Trained on Code. 2021. arXiv:2107.03374.
 
@@ -26,6 +34,12 @@
 [33] Liu N. F. et al. Lost in the Middle: How Language Models Use Long Contexts. 2023. arXiv:2307.03172.
 
 [34] Sumers T. R. et al. Cognitive Architectures for Language Agents. 2023. arXiv:2309.02427.
+
+:::
+
+## Память и рантаймы агентов
+
+::: refs
 
 [35] OpenAI. [Codex App Server](https://learn.chatgpt.com/docs/app-server) и [руководство по AGENTS.md](https://developers.openai.com/codex/guides/agents-md).
 
@@ -314,4 +328,36 @@
 
 [147] Tedrake R. [Planning Under Uncertainty](https://underactuated.mit.edu/belief.html). Конспект курса MIT Underactuated Robotics, раздел о частично наблюдаемых задачах принятия решений.
 
+:::
+
+## Сроки хранения, персональные данные и телеметрия
+
+::: refs
+[148] OWASP. [Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html). Какие данные исключать из журнала, как проверять запись и назначать сроки хранения.
+
+[149] OpenTelemetry. [Handling sensitive data](https://opentelemetry.io/docs/security/handling-sensitive-data/). Минимизация сбора, фильтрация и преобразование атрибутов в OpenTelemetry Collector.
+
+[150] Information Commissioner's Office. [Right to erasure](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/). Пример раздельных сроков для прекращения использования данных и ротации резервных копий в рекомендациях британского регулятора.
+
+[151] European Data Protection Board. [Anonymisation / pseudonymisation](https://www.edpb.europa.eu/topics/ai-and-technology/anonymisation-pseudonymisation_en). Различие между анонимизацией и псевдонимизацией.
+:::
+
+## Дежурство и восстановление сервисов
+
+::: refs
+[152] Ewaschuk R. [Monitoring Distributed Systems](https://sre.google/sre-book/monitoring-distributed-systems/). Наблюдение за пользовательским эффектом, внутренним состоянием и сигналы для дежурного.
+
+[153] Stribblehill A. [Managing Incidents](https://sre.google/sre-book/managing-incidents/). Роли на инциденте, журнал решений и передача управления.
+
+[154] Thurgood S. et al. [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/). Окна измерения, расход бюджета ошибок и особенности оповещений при низком трафике.
+:::
+
+## Роутинг и каскады моделей
+
+::: refs
+[155] Chen L., Zaharia M., Zou J. [FrugalGPT](https://arxiv.org/abs/2305.05176). Последовательные вызовы моделей с проверкой результата и сравнением качества при заданных расходах.
+
+[156] Ong I. et al. [RouteLLM: Learning to Route LLMs from Preference Data](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html). Выбор модели до генерации по оценке запроса, обученной на сравнениях ответов.
+
+[157] Dekoninck J. et al. [A Unified Approach to Routing and Cascading for LLMs](https://arxiv.org/abs/2410.10347). Правила выбора следующей модели и зависимость результата от точности оценки качества.
 :::

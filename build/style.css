@@ -17,16 +17,41 @@
   --amber: #F4C77D;
   --amber-soft: #F7EDDA;
   --row: #EDEFE9;
+  --measure: 142mm;
 }
 
-@page { size: A4; margin: 22mm 20mm 20mm 20mm; background: var(--paper); }
-@page cover { size: A4; margin: 0; background: var(--paper); }
+@page {
+  size: A4;
+  margin: 19mm 20mm 18mm;
+  background: var(--paper);
+  @bottom-left {
+    content: "Инженерия агентов";
+    font: 8pt "Book Sans", sans-serif;
+    color: var(--muted);
+    border-top: .5pt solid var(--rule);
+  }
+  @bottom-right {
+    content: counter(page);
+    font: 8pt "Book Sans", sans-serif;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    border-top: .5pt solid var(--rule);
+  }
+}
+@page cover {
+  margin: 0;
+  @bottom-left { content: none; }
+  @bottom-right { content: none; }
+}
+@page contents { @bottom-left { content: "Содержание"; } }
+@page conclusion { @bottom-left { content: "Заключение"; } }
+@page edition { @bottom-left { content: "Об издании"; } }
 
 html { background: var(--paper); }
 body {
   font-family: "Book Sans", sans-serif;
-  font-size: 10pt;
-  line-height: 1.55;
+  font-size: 10.5pt;
+  line-height: 1.49;
   color: var(--text);
   margin: 0;
   -webkit-print-color-adjust: exact;
@@ -84,21 +109,43 @@ body {
 }
 
 /* ---------- toc ---------- */
-.toc { break-after: page; }
-.toc h1 { margin-top: 0; }
+.toc { page: contents; break-after: page; }
+.toc h1 { margin: 0 0 12pt; font-size: 26pt; }
 .toc ol { list-style: none; padding: 0; margin: 0; }
-.toc li { display: flex; align-items: baseline; gap: 6px; padding: 1pt 0; font-size: 10pt; line-height: 1.25; }
-.toc li .t { flex: 0 1 auto; }
-.toc li .dots { flex: 1 1 auto; border-bottom: 1px dotted #A9ADA6; transform: translateY(-3pt); }
-.toc li .p { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
-.toc li.l1 { font-weight: 650; margin-top: 1pt; }
-.toc li.part { color: var(--muted); font-weight: 700; margin-top: 6pt; break-after: avoid; }
-.toc li.l2 { padding-left: 14pt; font-size: 9pt; color: var(--muted); }
+.toc li { margin: 0; break-inside: avoid; }
+.toc-entry {
+  display: grid;
+  grid-template-columns: 8mm minmax(0, 1fr) 9mm;
+  align-items: baseline;
+  gap: 3mm;
+  padding: 1.3pt 0;
+  font-size: 10pt;
+  line-height: 1.25;
+  border-bottom: 0;
+  hyphens: none;
+}
+.toc-label { color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc-page { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
+.toc .toc-part {
+  border-top: .6pt solid var(--rule);
+  color: var(--ink);
+  font-size: 10pt;
+  font-weight: 700;
+  padding: 4pt 0 1.5pt;
+  margin-top: 6pt;
+  break-after: avoid;
+}
 
 /* ---------- headings ---------- */
 section.chapter { break-before: page; }
-h1, h2, h3 { color: var(--ink); font-weight: 700; line-height: 1.2; break-after: avoid; }
-h1 { font-size: 22pt; margin: 0 0 10pt; }
+.chapter > :is(h1, h2, h3, p, ol, ul, blockquote, .lead, .note, .warn, .check),
+.chapter-close > :is(h2, ol, .check) {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.chapter-close { break-inside: avoid; }
+h1, h2, h3 { color: var(--ink); font-weight: 700; line-height: 1.2; break-after: avoid; hyphens: none; }
+h1 { font-size: 24pt; margin: 0 0 11pt; }
 h1[data-kicker]::before, h2[data-kicker]::before {
   content: attr(data-kicker);
   display: block;
@@ -110,7 +157,7 @@ h1[data-kicker]::before, h2[data-kicker]::before {
 h1::after { content: ""; display: block; width: 14mm; height: 1.6mm; background: var(--lime); margin-top: 8pt; }
 h2 { font-size: 14pt; margin: 18pt 0 6pt; }
 h3 { font-size: 11pt; margin: 14pt 0 4pt; }
-p { margin: 0 0 7pt; orphans: 3; widows: 3; }
+p { margin: 0 0 6pt; orphans: 3; widows: 3; }
 p.lead, .lead p { font-size: 11.5pt; line-height: 1.5; color: #3A403C; }
 a { color: inherit; text-decoration: none; border-bottom: 1px solid #B9C7A0; }
 strong { color: var(--ink); }
@@ -118,9 +165,17 @@ ul, ol { margin: 0 0 8pt; padding-left: 16pt; }
 li { margin-bottom: 2.5pt; }
 
 /* ---------- code ---------- */
-code { font-family: "Book Mono", monospace; font-size: 8.6pt; background: #E9EBE4; padding: 0 2pt; border-radius: 2pt; }
-pre { background: #ECEEE7; border-left: 3pt solid var(--lime); padding: 8pt 10pt; border-radius: 3pt; overflow: hidden; white-space: pre-wrap; break-inside: avoid; margin: 6pt 0 10pt; }
+code { font-family: "Book Mono", monospace; font-size: 8.6pt; background: #E9EBE4; padding: 0 2pt; border-radius: 2pt; hyphens: none; overflow-wrap: anywhere; }
+pre { background: #ECEEE7; border-left: 3pt solid var(--lime); padding: 8pt 10pt; border-radius: 3pt; overflow-wrap: anywhere; white-space: pre-wrap; break-inside: avoid; margin: 6pt 0 10pt; }
 pre code { background: none; padding: 0; font-size: 8.2pt; line-height: 1.45; }
+.chapter .code-caption {
+  max-width: none;
+  margin: 8pt 0 1pt;
+  font-size: 9.2pt;
+  font-weight: 700;
+  color: var(--ink);
+  break-after: avoid;
+}
 
 /* ---------- tables ---------- */
 table { width: 100%; border-collapse: collapse; margin: 6pt 0 11pt; font-size: 8.6pt; line-height: 1.4; break-inside: auto; }
@@ -145,6 +200,10 @@ div.note { background: var(--blue-soft); border-left: 4pt solid var(--blue); }
 div.warn { background: var(--amber-soft); border-left: 4pt solid var(--amber); }
 div.lab { background: var(--lime-soft); border-left: 4pt solid var(--lime); }
 div.check { background: var(--blue-soft); border-left: 4pt solid var(--blue); }
+div.lab:has(> p:nth-of-type(3)), div.lab:has(> :is(ol, ul, table)) {
+  break-inside: auto;
+  box-decoration-break: clone;
+}
 div.note::before, div.warn::before, div.lab::before, div.check::before {
   content: attr(data-title);
   display: block;
@@ -153,6 +212,9 @@ div.note::before, div.warn::before, div.lab::before, div.check::before {
   margin-bottom: 2pt;
 }
 div.note p:last-child, div.warn p:last-child, div.lab p:last-child, div.check p:last-child { margin-bottom: 0; }
+div.lab::before { break-after: avoid; }
+.chapter > p:has(+ div.check), .chapter > div.lab:has(+ div.check) { break-after: avoid; }
+.chapter > ol:has(+ div.lab + div.check) { break-inside: avoid; break-after: avoid; }
 
 /* dark panel with numbered steps: ::: {.flow title="..."} + ordered list */
 div.flow {
@@ -198,6 +260,23 @@ div.flow li::before {
 div.flow li strong { display: block; font-size: 8.6pt; margin-bottom: 2pt; }
 div.flow + p.caption, p.caption { font-size: 8pt; color: var(--muted); margin-top: 4pt; }
 div.flow > p { color: #C9CEC6; font-size: 8pt; margin: 9pt 0 0; }
+div.flow .flow-loop {
+  color: #E9ECE5;
+  font-size: 8.6pt;
+  border: solid var(--lime);
+  border-width: 0 1pt 1pt;
+  padding: 3pt 7pt 4pt;
+  position: relative;
+  text-align: center;
+}
+div.flow .flow-loop::before {
+  content: "↑";
+  position: absolute;
+  left: -3pt;
+  top: -8pt;
+  color: var(--lime);
+  background: var(--ink);
+}
 
 /* formula box */
 div.formula { break-inside: avoid; background: #fff; border: .8pt solid var(--rule); border-radius: 3pt; padding: 9pt 12pt; margin: 8pt 0 11pt; font-size: 9.2pt; }
@@ -209,11 +288,21 @@ figure svg { width: 100%; height: auto; display: block; }
 figcaption { font-size: 8pt; color: var(--muted); margin-top: 4pt; }
 
 /* references */
-.refs p { font-size: 8.4pt; line-height: 1.45; margin-bottom: 4pt; padding-left: 20pt; text-indent: -20pt; word-break: break-word; }
+.refs p {
+  font-size: 8.4pt;
+  line-height: 1.38;
+  margin-bottom: 3.5pt;
+  padding-left: 16pt;
+  text-indent: -16pt;
+  overflow-wrap: anywhere;
+  break-inside: avoid;
+}
+.chapter:has(> .refs) > h2 { max-width: none; margin: 13pt 0 5pt; }
+.refs p:first-child, .refs p:nth-last-child(2) { break-after: avoid; }
 .small { font-size: 8.4pt; color: var(--muted); }
 
 /* colophon */
-.colophon { break-before: page; }
+.colophon { page: edition; break-before: page; }
 
 .mk { position: absolute; font-size: 1pt; color: transparent; }
 div.formula div.f p { font-family: "Book Mono", monospace; font-size: 10pt; text-align: center; color: var(--ink); margin: 4pt 0 8pt; }
@@ -223,7 +312,63 @@ div.formula > p:last-child { margin-bottom: 0; }
 h2 + p, h3 + p { break-before: avoid; }
 /* короткая вводная фраза под заголовком не отрывается от кода, таблицы или схемы */
 h2 + p:has(+ pre), h2 + p:has(+ div.sourceCode), h3 + p:has(+ div.sourceCode), h2 + p:has(+ table), h2 + p:has(+ div.flow), h2 + p:has(+ figure),
-h3 + p:has(+ pre), h3 + p:has(+ table) { break-after: avoid; }
+h3 + p:has(+ :is(pre, table, .ops-timeline)) { break-after: avoid; }
+
+/* Если у главы остался короткий хвост, повторная вёрстка убирает лишние интервалы. */
+.chapter-compact { line-height: 1.45; }
+.chapter-compact > :is(p, ul, ol) { margin-bottom: 5pt; }
+.chapter-compact > h2 { margin-top: 15pt; }
+.chapter-compact > h3 { margin-top: 11pt; }
+.chapter-compact > :is(div.note, div.warn, div.lab, div.check) {
+  margin-block: 6pt;
+  padding-block: 7pt;
+}
+.chapter-compact .refs p { margin-bottom: 2.5pt; }
+
+.routing-results { break-inside: avoid; }
+.routing-results td:first-child { width: 25%; }
+.routing-results meter { width: 21mm; height: 6pt; margin-right: 3pt; vertical-align: baseline; }
+.routing-results meter::-webkit-meter-bar { background: var(--row); border: 0; border-radius: 0; }
+.routing-results meter::-webkit-meter-optimum-value { background: #486050; }
+
+.ops-timeline {
+  border-top: 1pt solid var(--ink);
+  margin: 6pt 0 10pt;
+  padding-top: 6pt;
+}
+.ops-timeline > ol {
+  list-style: none;
+  padding-left: 10pt;
+  margin-left: 7pt;
+  border-left: 1pt solid #a7b2a8;
+  counter-reset: phase;
+}
+.ops-timeline > ol > li {
+  position: relative;
+  padding: 2pt 0 4pt 6pt;
+  margin-bottom: 6pt;
+  border-bottom: .6pt solid var(--rule);
+  break-inside: avoid;
+  counter-increment: phase;
+}
+.ops-timeline > ol > li::before {
+  position: absolute;
+  left: -17pt;
+  top: 3pt;
+  content: counter(phase);
+  background: #486050;
+  color: #fff;
+  width: 12pt;
+  height: 12pt;
+  border-radius: 50%;
+  font-size: 7.2pt;
+  font-weight: 700;
+  line-height: 12pt;
+  text-align: center;
+}
+.ops-timeline > ol > li:has(.ops-pause)::before { background: #a26c30; }
+.ops-timeline li p { margin: 0 0 4pt; font-size: 9.3pt; }
+.ops-timeline li p:first-child { font-size: 10pt; }
 
 /* Снимки состояния и исходы, которые читатель сверяет с трассой. */
 .case-panel {

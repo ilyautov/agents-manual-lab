@@ -2,7 +2,7 @@
   "name": "agents-book-lab",
   "private": true,
   "type": "module",
-  "version": "2026.12.07",
+  "version": "2026.12.10",
   "description": "Лаборатория к книге «Инженерия агентов»: детерминированные опыты на TypeScript",
   "license": "MIT",
   "engines": {
@@ -32,6 +32,7 @@
     "refund:recover": "node labs/refund-pilot/recovery.ts",
     "agent:first": "node labs/first-agent/run.ts",
     "agent:context": "node labs/context-memory/run.ts",
+    "agent:data": "node labs/agent-data/run.ts",
     "agent:workspace": "node labs/workspace-agent/cli.ts",
     "agent:workspace:demo": "node labs/workspace-agent/demo.ts",
     "agent:research": "node labs/research-agent/run.ts",
@@ -41,6 +42,9 @@
     "release:feedback": "node labs/release-engineer/feedback.ts",
     "release:state": "node labs/release-state/run.ts",
     "eval:judge": "node labs/eval-methods/judge.ts",
-    "release:incident": "node labs/release-incident/run.ts"
+    "release:incident": "node labs/release-incident/run.ts",
+    "release:security": "node labs/release-security/run.ts",
+    "release:ops": "node labs/atlas-ops/run.ts",
+    "release:routing": "node labs/atlas-routing/run.ts"
   }
 }
