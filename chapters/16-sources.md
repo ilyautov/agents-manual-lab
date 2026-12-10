@@ -1,7 +1,7 @@
 # Первоисточники {data-kicker="ПРИЛОЖЕНИЕ Б"}
 
 ::: lead
-Номера в квадратных скобках в тексте ведут сюда. Для статей указан идентификатор arXiv или DOI, для документации и блогов адрес страницы. Работы, которые первая книга серии уже разбирала подробно (prompt injection, интервал Уилсона, pass@k), здесь приведены как опорные.
+Ссылки в квадратных скобках ведут сюда. Их номера сохраняются между редакциями, поэтому в списке есть пропуски. Для статей указан идентификатор arXiv или DOI, для документации и блогов адрес страницы. Работы, которые первая книга серии уже разбирала подробно (prompt injection, интервал Уилсона, pass@k), здесь приведены как опорные.
 :::
 
 ## Что называют агентом
@@ -34,6 +34,12 @@
 [33] Liu N. F. et al. Lost in the Middle: How Language Models Use Long Contexts. 2023. arXiv:2307.03172.
 
 [34] Sumers T. R. et al. Cognitive Architectures for Language Agents. 2023. arXiv:2309.02427.
+
+:::
+
+## Память и рантаймы агентов
+
+::: refs
 
 [35] OpenAI. [Codex App Server](https://learn.chatgpt.com/docs/app-server) и [руководство по AGENTS.md](https://developers.openai.com/codex/guides/agents-md).
 

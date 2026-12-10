@@ -284,7 +284,8 @@ export function buildNumbers() {
   const wb = wilson(b, n);
   const w20 = wilson(15, 20);
   const boot = bootstrapDiff(rows.map((r) => r.a), rows.map((r) => r.b), 10_000, 2026);
-  const kap = cohenKappa(48, 10, 6, 16);
+  const judgeExample = { bothAccept: 48, judgeOnly: 10, secondOnly: 6, bothReject: 16 };
+  const kap = cohenKappa(judgeExample.bothAccept, judgeExample.judgeOnly, judgeExample.secondOnly, judgeExample.bothReject);
   const oc = overconfidentAgent(500, 3);
   const cal = ece(oc.conf, oc.correct, 5, 0.5, 1);
   const costA = 0.12;
@@ -305,8 +306,10 @@ export function buildNumbers() {
     mcnemarP: fmt(mcnemarExact(pt.aOnly, pt.bOnly), 3),
     bootLow: pp(boot.low, 1), bootHigh: pp(boot.high, 1),
     resamples: int(10_000),
-    kappaN: 80, kappaPo: pct(kap.po), kappaPe: pct(kap.pe), kappa: fmt(kap.kappa, 2),
-    judgeLenient: 10, judgeStrict: 6,
+    kappaN: Object.values(judgeExample).reduce((sum, count) => sum + count, 0),
+    kappaPo: pct(kap.po), kappaPe: pct(kap.pe), kappa: fmt(kap.kappa, 2),
+    judgeBothAccept: judgeExample.bothAccept, judgeBothReject: judgeExample.bothReject,
+    judgeLenient: judgeExample.judgeOnly, judgeStrict: judgeExample.secondOnly,
     eceN: oc.conf.length, ece: fmt(cal.ece, 3),
     eceBins: Object.fromEntries(cal.bins.map((x, i) => [`b${i}`, {
       range: `${fmt(x.from, 1)}–${fmt(x.to, 1)}`, count: x.count, conf: fmt(x.confidence, 2), acc: fmt(x.accuracy, 2),
