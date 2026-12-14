@@ -4,7 +4,9 @@
 
 **[Book in Russian (PDF, 225 pages)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.6/Inzheneria_agentov.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.6/02-Agents.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
 
-The first lesson takes 15–20 minutes. Open the page after the cover or extract `02-Agents.zip` and open `START.html` in a browser.
+The first lesson takes 15–20 minutes. Open the page after the cover in the PDF. For the browser version, extract the [trilogy bundle](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip), open its `START.html` and choose «Первое занятие».
+
+For the chapter labs and assessment, extract `02-Agents.zip` and open the `START.html` inside that folder.
 
 A Russian-language book on building an LLM agent and checking its effects in a simulated store, covering state machines, tool contracts, budgets, retries, human in the loop, and honest evaluation. Comes with a reproducible TypeScript laboratory. Second book in the "LLM in practice" series after [LLM Theory and AI Lab Practice](https://github.com/ilyautov/llm-manual-lab).
 
