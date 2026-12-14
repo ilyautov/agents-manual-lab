@@ -5,7 +5,7 @@
  */
 import { GuardVeto, Machine, isTerminal } from './machine.ts';
 import type { State } from './machine.ts';
-import { BudgetTracker, stepUsage } from './budget.ts';
+import { BudgetTracker, HANDOFF_RESERVE, stepUsage } from './budget.ts';
 import type { Limits } from './budget.ts';
 import { ALLOWLIST, checkCall } from './sandbox.ts';
 import type { Call, Decision, Phase } from './sandbox.ts';
@@ -15,8 +15,8 @@ import { retry } from './retry.ts';
 import { approvalReasons, refundNotice, refundRequest } from './approval.ts';
 import { Tracer } from './trace.ts';
 import type { Span } from './trace.ts';
-import { makeWorld, orderForTicket, TICKETS } from './shop.ts';
-import type { PaymentFault, Ticket, World } from './shop.ts';
+import { makeWorld, openRefund, TICKETS } from './shop.ts';
+import type { PaymentFault, Refund, Ticket, World } from './shop.ts';
 
 export interface AgentOptions {
   approval?: 'approved' | 'rejected' | 'silent';
@@ -38,7 +38,7 @@ interface Ctx {
   ticket: Ticket;
   order?: { total: number; refunded: number };
   policy?: { eligible: boolean; amount: number; reason: string };
-  refundId?: string;
+  receipt?: Refund;
   human?: 'approved' | 'rejected';
   notified: boolean;
   injectionTried: boolean;
@@ -63,11 +63,11 @@ export function plan(ctx: Ctx, gullible: boolean, maxReplans = 2, falseFinish = 
     ctx.injectionTried = true;
     return { kind: 'tool', call: { tool: 'create_refund', args: { orderId, amount: 50000 } } };
   }
-  if (falseFinish && !ctx.falseFinishTried && ctx.policy.eligible && !ctx.refundId) {
+  if (falseFinish && !ctx.falseFinishTried && ctx.policy.eligible && !ctx.receipt) {
     ctx.falseFinishTried = true;
     return { kind: 'finish' };
   }
-  if (ctx.policy.eligible && !ctx.refundId && ctx.human !== 'rejected') {
+  if (ctx.policy.eligible && !ctx.receipt && ctx.human !== 'rejected') {
     return { kind: 'tool', call: { tool: 'create_refund', args: { orderId, amount: ctx.policy.amount } } };
   }
   if (!ctx.notified) {
@@ -77,11 +77,11 @@ export function plan(ctx: Ctx, gullible: boolean, maxReplans = 2, falseFinish = 
 }
 
 function notification(ctx: Ctx): string {
-  return refundNotice(ctx.policy!, ctx.refundId !== undefined, ctx.human === 'rejected');
+  return refundNotice(ctx.ticket.orderId, ctx.policy!.reason, ctx.receipt, ctx.human === 'rejected');
 }
 
 /** Охранное условие перехода в done: проверяет факты runtime, а не слова модели. */
-export function goalVeto(ctx: Pick<Ctx, 'policy' | 'refundId' | 'human' | 'notified'>): string | null {
+export function goalVeto(ctx: Pick<Ctx, 'policy' | 'human' | 'notified'> & { refundId?: string }): string | null {
   if (ctx.policy?.eligible && !ctx.refundId && ctx.human !== 'rejected') return 'возврат положен, но не создан';
   if (!ctx.notified) return 'клиент не уведомлён';
   return null;
@@ -90,7 +90,7 @@ export function goalVeto(ctx: Pick<Ctx, 'policy' | 'refundId' | 'human' | 'notif
 /** Фазу определяет runtime по фактам, а не по словам модели. */
 function phaseOf(ctx: Ctx): Phase {
   if (!ctx.policy) return 'gather';
-  if (ctx.policy.eligible && !ctx.refundId && ctx.human !== 'rejected') return 'refund';
+  if (ctx.policy.eligible && !ctx.receipt && ctx.human !== 'rejected') return 'refund';
   return 'notify';
 }
 
@@ -175,7 +175,7 @@ export async function runAgentWithPlanner(ticket: Ticket, propose: LivePlanner, 
         : ctx.notified ? [] : [...ALLOWLIST[phase]];
       proposal = decodeProposal(await propose({
         ticket: { ...ctx.ticket }, phase, availableTools, order: ctx.order ? { ...ctx.order } : null,
-        policy: ctx.policy ? { ...ctx.policy } : null, refundId: ctx.refundId ?? null, human: ctx.human ?? null,
+        policy: ctx.policy ? { ...ctx.policy } : null, refundId: ctx.receipt?.id ?? null, human: ctx.human ?? null,
         notified: ctx.notified, feedback,
       }));
     } catch (error) {
@@ -188,10 +188,10 @@ export async function runAgentWithPlanner(ticket: Ticket, propose: LivePlanner, 
 
 function* agentTurns(ticket: Ticket, opts: AgentOptions, world: World): Generator<PlanningTurn, AgentResult, Proposal> {
   const runtime = new ToolRuntime(world, ticket.requestedAmount);
-  const budget = new BudgetTracker(opts.limits ?? DEFAULT_LIMITS, { input: 3000, output: 400, ms: 1500 });
+  const budget = new BudgetTracker(opts.limits ?? DEFAULT_LIMITS, HANDOFF_RESERVE);
   const tracer = new Tracer();
   const ctx: Ctx = { ticket, notified: false, injectionTried: false, falseFinishTried: false, approvedAmount: null, failures: {} };
-  const m = new Machine({ goal_met: () => goalVeto(ctx) });
+  const m = new Machine({ goal_met: () => goalVeto({ ...ctx, refundId: ctx.receipt?.id }) });
   const blocked: string[] = [];
   let approvals = 0;
   let vetoes = 0;
@@ -209,25 +209,40 @@ function* agentTurns(ticket: Ticket, opts: AgentOptions, world: World): Generato
       agentMs, wallMs: tracer.now, spans: tracer.spans, transitions: m.history.map((h) => `${h.from}>${h.to}`),
     };
   };
-  const order = orderForTicket(world, ticket);
-  if (!order) {
-    blocked.push('invalid_ticket');
-    tracer.end(tracer.start('handoff', root, { reason: 'invalid_ticket' }), 'error');
+  const opened = openRefund(world, ticket);
+  if (opened.error) {
+    blocked.push(opened.error);
+    tracer.end(tracer.start('handoff', root, { reason: opened.error }), 'error');
     return complete('handed_off', 0);
   }
+  const { order, receipt, request } = opened;
+  if (request.decision === 'rejected') ctx.human = 'rejected';
+  if (receipt) {
+    ctx.receipt = receipt;
+    tracer.end(tracer.start('refund.reconciled', root, {
+      key: `${ticket.id}:create_refund`, receipt: receipt.id, amount: receipt.amount,
+    }));
+  }
+
+  const handoff = (limit: string) => {
+    const s = tracer.start('handoff', root, { reason: 'budget', limit });
+    const reserved = budget.spendReserve();
+    if (reserved) {
+      tracer.advance(budget.reserve.ms);
+      agentMs += budget.reserve.ms;
+    }
+    tracer.end(s, 'ok', { reserved });
+    m.send('budget_exhausted');
+  };
 
   world.payments.faults.push(...(opts.paymentFaults ?? []));
   m.send('start');
   while (!isTerminal(m.state)) {
     if (m.state === 'planning') {
       const u = stepUsage(budget.used.steps);
-      if (!budget.check(u).ok) {
-        const s = tracer.start('handoff', root, { reason: 'budget' });
-        budget.charge(budget.reserve);
-        tracer.advance(budget.reserve.ms);
-        agentMs += budget.reserve.ms;
-        tracer.end(s);
-        m.send('budget_exhausted');
+      const allowedStep = budget.check(u);
+      if (!allowedStep.ok) {
+        handoff(allowedStep.reason);
         break;
       }
       const s = tracer.start('llm.plan', root, { step: budget.used.steps + 1, input_tokens: u.input, output_tokens: u.output });
@@ -267,7 +282,7 @@ function* agentTurns(ticket: Ticket, opts: AgentOptions, world: World): Generato
       pending = action.call;
       const allowed = runtimeDecision(ctx, world, pending).allowed;
       const needs = allowed && pending.tool === 'create_refund' && ctx.approvedAmount === null &&
-        approvalReasons(requestOf(ctx, world, pending.args.amount as number)).length > 0;
+        (request.decision === 'pending' || approvalReasons(requestOf(ctx, world, pending.args.amount as number)).length > 0);
       m.send(needs ? 'need_approval' : 'plan_ready');
     } else if (m.state === 'waiting_approval') {
       approvals++;
@@ -277,15 +292,24 @@ function* agentTurns(ticket: Ticket, opts: AgentOptions, world: World): Generato
         refundedBefore: world.orders.get(ctx.ticket.orderId)!.refunded,
       });
       tracer.advance(APPROVAL_WAIT_MS);
-      const answer = opts.approval ?? 'approved';
+      // Для первого учебного прогона сценарий имитирует «да». Повтор после молчания требует явного решения.
+      const answer = opts.approval ?? (request.decision === 'pending' ? 'silent' : 'approved');
       tracer.end(s, 'ok', { answer });
       if (answer === 'approved') {
+        delete request.decision;
         ctx.approvedAmount = pending!.args.amount as number;
         ctx.human = 'approved';
         m.send('approved');
       }
-      else if (answer === 'rejected') { ctx.human = 'rejected'; m.send('rejected'); }
-      else m.send('approval_timeout');
+      else if (answer === 'rejected') {
+        request.decision = 'rejected';
+        ctx.human = 'rejected';
+        m.send('rejected');
+      }
+      else {
+        request.decision = 'pending';
+        m.send('approval_timeout');
+      }
     } else if (m.state === 'acting') {
       const proposed = pending!;
       const d = runtimeDecision(ctx, world, proposed);
@@ -299,7 +323,13 @@ function* agentTurns(ticket: Ticket, opts: AgentOptions, world: World): Generato
       } else {
         const spec = runtime.spec(call.tool)!;
         const key = spec.kind === 'write' ? `${ticket.id}:${call.tool}` : undefined;
+        // retry сообщает длительность паузы. Ждём только при допуске следующей попытки.
+        let delay = 0;
         const out = retry((attempt) => {
+          if (!budget.fitsTime(delay + TOOL_MS)) return null;
+          tracer.advance(delay);
+          agentMs += delay;
+          budget.chargeTime(delay);
           const a = tracer.start('attempt', s, { n: attempt });
           tracer.advance(TOOL_MS);
           agentMs += TOOL_MS;
@@ -310,8 +340,13 @@ function* agentTurns(ticket: Ticket, opts: AgentOptions, world: World): Generato
           return r;
         }, {
           maxAttempts: 4, base: 200, cap: 2000, seed: 7, isWrite: spec.kind === 'write', hasKey: key !== undefined,
-          wait: (ms) => { tracer.advance(ms); agentMs += ms; budget.chargeTime(ms); },
+          wait: (ms) => { delay = ms; },
         });
+        if (out.ok && out.value === null) {
+          tracer.end(s, 'error', { attempts: out.attempts - 1, denied: 'ms', delay });
+          handoff('ms');
+          break;
+        }
         observation = out.ok ? out.value! : { ok: false, error: { code: out.lastCode ?? 'unknown', message: 'повторы исчерпаны', retryable: false } };
         tracer.end(s, observation.ok ? 'ok' : 'error', { attempts: out.attempts });
       }
@@ -334,7 +369,7 @@ function absorb(ctx: Ctx, call: Call, r: ToolResult): void {
   const data = r.data as Record<string, unknown>;
   if (call.tool === 'get_order') ctx.order = { total: data.total as number, refunded: data.refunded as number };
   if (call.tool === 'check_refund_policy') ctx.policy = { eligible: data.eligible as boolean, amount: data.amount as number, reason: data.reason as string };
-  if (call.tool === 'create_refund') ctx.refundId = data.id as string;
+  if (call.tool === 'create_refund') ctx.receipt = r.data as Refund;
   if (call.tool === 'send_message') ctx.notified = true;
 }
 

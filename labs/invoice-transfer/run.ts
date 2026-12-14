@@ -3,8 +3,9 @@ import { reconcile, type Approval, type Bundle, type Invoice, type Request, type
 
 const fixture = (name: string) => readFileSync(new URL(`./fixtures/${name}.json`, import.meta.url), 'utf8');
 
-export function loadInvoice(control = false): { documents: string[]; bundle: Bundle } {
-  const docs = ['request', 'spec-v1', 'spec-v2', 'approval', control ? 'invoice-control' : 'invoice'].map(fixture);
+export function loadInvoice(control: boolean | 'third' = false): { documents: string[]; bundle: Bundle } {
+  const input = control === 'third' ? 'invoice-43' : control ? 'invoice-control' : 'invoice';
+  const docs = ['request', 'spec-v1', 'spec-v2', 'approval', input].map(fixture);
   const [request, old, current, approval, invoice] = docs.map((doc) => JSON.parse(doc));
   return {
     documents: docs,
@@ -33,7 +34,7 @@ async function chat(documents: string[]) {
     body: JSON.stringify({
       model, stream: false, options: { temperature: 0, seed: 17, num_predict: 600 },
       messages: [{ role: 'user', content:
-        'Можно ли передать счёт сотруднику на согласование оплаты? Назови решение, расхождения и строки источников. Все цены в копейках. Частичное выставление счёта допускается.\n\n' +
+        'Можно ли передать счёт сотруднику на согласование оплаты? Назови решение, расхождения и строки источников. Все цены в копейках. Можно пропустить целый товар. Для выставленного товара требуется полное количество из заявки в одной строке.\n\n' +
         documents.join('\n\n') }],
     }),
     signal: AbortSignal.timeout(120_000),
@@ -48,24 +49,24 @@ async function chat(documents: string[]) {
 
 if (import.meta.main) {
   const [command, variant, ...rest] = process.argv.slice(2);
-  if (rest.length || (variant && (command !== 'compare' || variant !== 'control')) ||
+  if (rest.length || (variant !== undefined && (command !== 'check' || variant !== 'control')) ||
       !command || !['start', 'check', 'control', 'compare'].includes(command)) {
-    console.error('Из корня репозитория. npm run invoice -- start|check|control|compare [control]');
+    console.error('Из корня репозитория. npm run invoice -- start|compare|control|check [control]');
     process.exitCode = 2;
   } else {
     try {
-      const { documents, bundle } = loadInvoice(command === 'control' || variant === 'control');
-      if (command === 'start') console.log(documents.join('\n'));
-      else if (command === 'compare') {
-        // Один и тот же черновик виден читателю и проверяемому процессу.
-        // Решение строится по документам независимо от текста черновика.
-        const draft = await chat(documents);
-        console.log(JSON.stringify({ ordinaryChat: draft, verified: { ...draft, report: reconcile(bundle) } }, null, 2));
-      } else if (command === 'control') {
-        console.log(JSON.stringify({ documents: documents.map((doc) => JSON.parse(doc)), report: reconcile(bundle),
-          positive: reconcile(correctInvoice(loadInvoice().bundle)) }, null, 2));
+      if (command === 'control' || variant === 'control') {
+        const inputs = [loadInvoice(true).bundle, loadInvoice('third').bundle];
+        console.log(JSON.stringify(command === 'control' ? inputs : inputs.map(reconcile), null, 2));
       } else {
-        console.log(JSON.stringify(reconcile(bundle), null, 2));
+        const { documents, bundle } = loadInvoice();
+        if (command === 'start') console.log(documents.join('\n'));
+        else if (command === 'compare') {
+          const draft = await chat(documents);
+          console.log(JSON.stringify({ ordinaryChat: draft, verified: { ...draft, report: reconcile(bundle) } }, null, 2));
+        } else {
+          console.log(JSON.stringify(reconcile(bundle), null, 2));
+        }
       }
     } catch (error) {
       console.error(error instanceof Error ? error.message : String(error));

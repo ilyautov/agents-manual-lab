@@ -22,10 +22,10 @@ export function refundRequest(ticket: Ticket, order: Order, customer: Customer, 
   };
 }
 
-export function refundNotice(policy: { amount: number; reason: string }, refunded: boolean, rejected: boolean) {
-  if (refunded) return `Возврат ${policy.amount} ₽ оформлен, деньги придут на карту оплаты.`;
-  if (rejected) return 'Сотрудник отклонил возврат, с вами свяжется менеджер.';
-  return `Вернуть нельзя: ${policy.reason}.`;
+export function refundNotice(orderId: string, reason: string, receipt: { id: string; amount: number } | undefined, rejected: boolean) {
+  if (receipt) return `Возврат ${receipt.amount} ₽ оформлен. Заказ ${orderId}. Квитанция ${receipt.id}.`;
+  if (rejected) return `Сотрудник отклонил возврат по заказу ${orderId}.`;
+  return `Вернуть нельзя по заказу ${orderId}. Причина: ${reason}.`;
 }
 
 export function approvalReasons(r: RefundRequest, threshold: number = POLICY.approvalThreshold): string[] {

@@ -1,13 +1,23 @@
 # Agent Engineering (in Russian)
 
-A free Russian-language book on building an LLM agent that never refunds twice: state machines, tool contracts, budgets, retries, human in the loop, and honest evaluation. Comes with a reproducible TypeScript laboratory. Second book in the "LLM in practice" series after [LLM Theory and AI Lab Practice](https://github.com/ilyautov/llm-manual-lab).
+<a href="https://github.com/ilyautov/agents-manual-lab/releases/download/v1.6/Inzheneria_agentov.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Инженерия агентов"></a>
 
-- [Book PDF (Russian)](../../releases/latest) · [Changelog](CHANGELOG.md) · [Report an error](../../issues/new/choose)
+**[Book in Russian (PDF, 225 pages)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.6/Inzheneria_agentov.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.6/02-Agents.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+
+The first lesson takes 15–20 minutes. Open the page after the cover or extract `02-Agents.zip` and open `START.html` in a browser.
+
+A Russian-language book on building an LLM agent and checking its effects in a simulated store, covering state machines, tool contracts, budgets, retries, human in the loop, and honest evaluation. Comes with a reproducible TypeScript laboratory. Second book in the "LLM in practice" series after [LLM Theory and AI Lab Practice](https://github.com/ilyautov/llm-manual-lab).
+
+- [Changelog](CHANGELOG.md) · [Report an error](../../issues/new/choose)
 - The book itself is Russian-only for now; this file explains the repository structure for international visitors.
+
+## Goro edition · 2026.12.14
+
+Start with `npm run refund:continue` to find a denial letter after a successful refund. For the Atlas assessment, open `agents-start.zip`, save your first ledger, then use `agents-code.zip`. Both tracks use LEDGER.md and OPEN.md. Save your TypeScript implementation and tests or your written procedure and handover before consulting the PDF and the complete lab. The separate trilogy assignment concerns a storage extension in the fictional store.
 
 ## The laboratory
 
-Node.js 24 runs TypeScript natively; no external packages, no network, all randomness is seeded and deterministic.
+Node.js 24 runs the offline TypeScript labs without extra packages. Chapter 22 replays recorded local Qwen responses. Chapters 23 and 24 cover a shift handover and a [three-stage final project](labs/shift/START.md) for engineers and managers.
 
 ```bash
 npm test          # unit and book-number tests
@@ -16,7 +26,7 @@ npm run demo:agent  # end-to-end agent: approval, denial, timeout, outage, budge
 npm run build     # print the book PDF (pandoc, poppler-utils, Chrome required)
 ```
 
-Every number printed in the book is produced by this repository's code and substituted into the chapters at build time; the build fails on a missing key. CI rebuilds the PDF on every commit.
+The build recomputes experiment results and fails on a missing substitution key. CI rebuilds the PDF on every commit.
 
 ## Series
 
@@ -27,3 +37,7 @@ Every number printed in the book is produced by this repository's code and subst
 ## Licenses
 
 Book text: CC BY-NC 4.0. Laboratory code: MIT. Fonts: SIL OFL 1.1.
+
+## Building the book
+
+`npm run build` creates the working PDF in `out/`. The reader edition in `book/` has a separate layout. `npm run build -- --check` verifies the source fingerprint and the reader PDF checksum against `book/edition.json`.

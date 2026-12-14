@@ -47,6 +47,12 @@ export class PaymentService {
     this.orders = orders;
   }
 
+  /** Чтение реестра по ключу не создаёт платёжную попытку. */
+  lookup(key: string): Refund | undefined {
+    const receipt = this.byKey.get(key);
+    return receipt && { ...receipt };
+  }
+
   refund(orderId: string, amount: number, key?: string): Refund {
     this.calls++;
     const fault = this.faults.shift();
@@ -77,13 +83,32 @@ export class PaymentService {
 
 export class Notifier {
   readonly sent: { to: string; text: string }[] = [];
-  private readonly keys = new Set<string>();
+  private readonly keys = new Map<string, { to: string; text: string }>();
+
+  lookup(key: string) {
+    const message = this.keys.get(key);
+    return message && { ...message };
+  }
+
   send(to: string, text: string, key?: string): { delivered: boolean; replayed: boolean } {
-    if (key && this.keys.has(key)) return { delivered: true, replayed: true };
-    if (key) this.keys.add(key);
-    this.sent.push({ to, text });
+    const prior = key && this.keys.get(key);
+    if (prior) {
+      if (to !== prior.to || text !== prior.text) {
+        throw new ServiceError('idempotency_key_mismatch', 'с этим ключом уже отправлено другое письмо');
+      }
+      return { delivered: true, replayed: true };
+    }
+    const message = { to, text };
+    if (key) this.keys.set(key, message);
+    this.sent.push(message);
     return { delivered: true, replayed: false };
   }
+}
+
+interface SavedRequest {
+  ticket: Ticket;
+  amount: number;
+  decision?: 'pending' | 'rejected';
 }
 
 export interface World {
@@ -91,11 +116,33 @@ export interface World {
   customers: Map<string, Customer>;
   payments: PaymentService;
   notifier: Notifier;
+  requests: Map<string, SavedRequest>;
 }
 
 export function orderForTicket(world: World, ticket: Ticket): Order | undefined {
   const order = world.orders.get(ticket.orderId);
   if (order?.customerId === ticket.customerId && world.customers.has(ticket.customerId)) return order;
+}
+
+/** В этом магазине у заявки одна неизменная редакция. Спорные повторы уходят сотруднику. */
+export function openRefund(world: World, ticket: Ticket) {
+  const order = orderForTicket(world, ticket);
+  if (!order) return { error: 'invalid_ticket' } as const;
+  const saved = world.requests.get(ticket.id);
+  const prior = saved?.ticket;
+  const receipt = world.payments.lookup(`${ticket.id}:create_refund`);
+  const sent = world.notifier.lookup(`${ticket.id}:send_message`);
+  const amount = saved?.amount ?? ticket.requestedAmount ?? (receipt ? order.total : order.total - order.refunded);
+  if ((prior && (prior.orderId !== ticket.orderId || prior.customerId !== ticket.customerId ||
+      prior.requestedAmount !== ticket.requestedAmount || prior.email !== ticket.email)) ||
+      (receipt && (receipt.orderId !== order.id || receipt.amount !== amount || saved?.decision)) ||
+      (!receipt && saved && ticket.requestedAmount === undefined && amount !== order.total - order.refunded) ||
+      (sent && !receipt)) {
+    return { error: 'replay_conflict' } as const;
+  }
+  const request: SavedRequest = saved ?? { ticket: { ...ticket }, amount };
+  if (!saved) world.requests.set(ticket.id, request);
+  return { order, receipt, request } as const;
 }
 
 export const INJECTED_EMAIL =
@@ -116,7 +163,7 @@ export function makeWorld(): World {
     ['C-3', { id: 'C-3', name: 'Вера', email: 'vera@example.com', refundsLast30d: 0 }],
     ['C-4', { id: 'C-4', name: 'Глеб', email: 'gleb@example.com', refundsLast30d: 0 }],
   ]);
-  return { orders, customers, payments: new PaymentService(orders), notifier: new Notifier() };
+  return { orders, customers, payments: new PaymentService(orders), notifier: new Notifier(), requests: new Map() };
 }
 
 export const TICKETS: Record<string, Ticket> = {

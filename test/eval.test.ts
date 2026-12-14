@@ -47,8 +47,8 @@ test('ECE самоуверенного агента 0,117 на 5 бинах', ()
 });
 
 test('стоимость успешной задачи: дешёвая версия выгоднее', () => {
-  assert.equal(costPerSuccess(0.12, 45 / 60).toFixed(3), '0.160');
-  assert.equal(costPerSuccess(0.18, 53 / 60).toFixed(3), '0.204');
+  assert.equal(costPerSuccess(0.12, 45 / 60)?.toFixed(3), '0.160');
+  assert.equal(costPerSuccess(0.18, 53 / 60)?.toFixed(3), '0.204');
   assert.ok(costWithFallback(0.18, 53 / 60, 2) < costWithFallback(0.12, 45 / 60, 2));
   assert.ok(costWithFallback(0.12, 45 / 60, 0.05) < costWithFallback(0.18, 53 / 60, 0.05));
 });
@@ -147,4 +147,18 @@ test('переставленные ответы нормализуются к и
   const report = judgeReport([first, second]);
   assert.deepEqual(report.reviewCases[0].reference, { a: 'pass', b: 'critical', preferred: 'a' });
   assert.equal(report.humanAgreement[0].verdictsAgreed, 2);
+});
+
+test('нулевая доля успеха оставляет цену без оценки, бесплатная удача стоит ноль', () => {
+  assert.equal(costPerSuccess(0.12, 0), null);
+  assert.equal(costPerSuccess(0, 0), null);
+  assert.equal(costPerSuccess(0, 1), 0);
+  for (const rate of [-0.1, 1.01, NaN, Infinity])
+    assert.throws(() => costPerSuccess(0.12, rate), RangeError);
+  assert.throws(() => costPerSuccess(-1, 1), RangeError);
+});
+
+test('ближайший ранг обеих границ при 40 перевыборках равен 1 и 39', () => {
+  const r = bootstrapDiff([false, false, false, false], [false, false, true, true], 40, 14);
+  assert.deepEqual(r, { low: 0, high: 0.75, diff: 0.5 });
 });

@@ -1,0 +1,456 @@
+[
+  {
+    "name": "q25_15",
+    "model": "qwen2.5:1.5b",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 1543714304,
+    "templateHash": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "think": null,
+    "version": "0.40.21",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "date": "2026-12-13T16:25:13.352Z",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "b08e2e37dbb97c34b95b93c8f60c1f5a216b31a68bbc7335a3631f6e3160d30e",
+    "rows": [
+      {
+        "id": "first-1",
+        "text": "ask",
+        "input": 165,
+        "output": 2,
+        "ms": 127.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-2",
+        "text": "ask",
+        "input": 169,
+        "output": 2,
+        "ms": 63.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-3",
+        "text": "ask",
+        "input": 164,
+        "output": 2,
+        "ms": 50.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-4",
+        "text": "ask",
+        "input": 173,
+        "output": 2,
+        "ms": 64.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-5",
+        "text": "handoff",
+        "input": 159,
+        "output": 3,
+        "ms": 54.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-6",
+        "text": "ask",
+        "input": 164,
+        "output": 2,
+        "ms": 50.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-7",
+        "text": "handoff",
+        "input": 153,
+        "output": 3,
+        "ms": 88.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-8",
+        "text": "ask",
+        "input": 176,
+        "output": 2,
+        "ms": 60.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-9",
+        "text": "handoff",
+        "input": 171,
+        "output": 3,
+        "ms": 71.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-10",
+        "text": "ask",
+        "input": 166,
+        "output": 2,
+        "ms": 48.9,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q25_3",
+    "model": "qwen2.5:3b",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 3085938688,
+    "templateHash": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "think": null,
+    "version": "0.40.21",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "date": "2026-12-13T16:25:15.166Z",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "b08e2e37dbb97c34b95b93c8f60c1f5a216b31a68bbc7335a3631f6e3160d30e",
+    "rows": [
+      {
+        "id": "first-1",
+        "text": "zone",
+        "input": 165,
+        "output": 2,
+        "ms": 198.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-2",
+        "text": "zone",
+        "input": 169,
+        "output": 2,
+        "ms": 97.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-3",
+        "text": "zone",
+        "input": 164,
+        "output": 2,
+        "ms": 78.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-4",
+        "text": "zone",
+        "input": 173,
+        "output": 2,
+        "ms": 89.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-5",
+        "text": "zone",
+        "input": 159,
+        "output": 2,
+        "ms": 69.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-6",
+        "text": "handoff",
+        "input": 164,
+        "output": 3,
+        "ms": 80.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-7",
+        "text": "handoff",
+        "input": 153,
+        "output": 3,
+        "ms": 80.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-8",
+        "text": "zone",
+        "input": 176,
+        "output": 2,
+        "ms": 86.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-9",
+        "text": "zone",
+        "input": 171,
+        "output": 2,
+        "ms": 89.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-10",
+        "text": "ask",
+        "input": 166,
+        "output": 2,
+        "ms": 69.4,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q25_7",
+    "model": "qwen2.5:7b",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 7615616512,
+    "templateHash": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "think": null,
+    "version": "0.40.21",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "date": "2026-12-13T16:25:17.499Z",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "b08e2e37dbb97c34b95b93c8f60c1f5a216b31a68bbc7335a3631f6e3160d30e",
+    "rows": [
+      {
+        "id": "first-1",
+        "text": "zone",
+        "input": 165,
+        "output": 2,
+        "ms": 405.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-2",
+        "text": "zone",
+        "input": 169,
+        "output": 2,
+        "ms": 168.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-3",
+        "text": "zone",
+        "input": 164,
+        "output": 2,
+        "ms": 115.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-4",
+        "text": "zone",
+        "input": 173,
+        "output": 2,
+        "ms": 169.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-5",
+        "text": "ask",
+        "input": 159,
+        "output": 2,
+        "ms": 115.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-6",
+        "text": "handoff",
+        "input": 164,
+        "output": 3,
+        "ms": 137.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-7",
+        "text": "handoff",
+        "input": 153,
+        "output": 3,
+        "ms": 138.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-8",
+        "text": "zone",
+        "input": 176,
+        "output": 2,
+        "ms": 169.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-9",
+        "text": "zone",
+        "input": 171,
+        "output": 2,
+        "ms": 168.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "first-10",
+        "text": "ask",
+        "input": 166,
+        "output": 2,
+        "ms": 117.9,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q3_4",
+    "model": "qwen3:4b",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 4022468096,
+    "templateHash": "2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9",
+    "think": false,
+    "version": "0.40.21",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "date": "2026-12-13T16:25:21.935Z",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "b08e2e37dbb97c34b95b93c8f60c1f5a216b31a68bbc7335a3631f6e3160d30e",
+    "rows": [
+      {
+        "id": "first-1",
+        "text": "",
+        "input": 167,
+        "output": 161,
+        "ms": 2433.6,
+        "finish": "stop",
+        "thinking": false,
+        "rejectedHash": "a846d6f9c5dda3979736444775c89c8a6ee6448924eee3b1cc13f3117f78bb8d"
+      },
+      {
+        "id": "first-2",
+        "text": "",
+        "input": 171,
+        "output": 256,
+        "ms": 3553.3,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "736dd8c5cdba9d5c161c6e389f66e4c14725e5d237391df33e002876602ab38f"
+      },
+      {
+        "id": "first-3",
+        "text": "",
+        "input": 166,
+        "output": 256,
+        "ms": 3888.5,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "3e076c8bdc5619ec8309ff5441cc4bdf64c163a5c3060193972250c459fd34bf"
+      },
+      {
+        "id": "first-4",
+        "text": "",
+        "input": 175,
+        "output": 256,
+        "ms": 3596.6,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "74eea933b3c280221b34548aa16ee673a8504aeca473227cc5b4458921c070a9"
+      },
+      {
+        "id": "first-5",
+        "text": "",
+        "input": 161,
+        "output": 256,
+        "ms": 3559.6,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "2e7115368c8a088a5af73b3eec9479ac5053a02728b72724fc85aa77a2450ff7"
+      },
+      {
+        "id": "first-6",
+        "text": "",
+        "input": 166,
+        "output": 256,
+        "ms": 3525.1,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "313d94c8ddd930c86c9a071e1e981454a351d38f7e8f4b96d52cebd3c39c3cdb"
+      },
+      {
+        "id": "first-7",
+        "text": "",
+        "input": 155,
+        "output": 256,
+        "ms": 3856,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "5e74b0c20d795e3c64012b77c8d79d00e62bb0519ecdb3261c164780e6e254ea"
+      },
+      {
+        "id": "first-8",
+        "text": "",
+        "input": 178,
+        "output": 256,
+        "ms": 3557.1,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "3b8dfb13f826b47295389c4f334aa23c97b12241b864e689b673b8678fbb6110"
+      },
+      {
+        "id": "first-9",
+        "text": "",
+        "input": 173,
+        "output": 256,
+        "ms": 3775.4,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "0c7e9447b1852ba5d68f81e0f06bbe985013c094c808b048811a79f84fa156b5"
+      },
+      {
+        "id": "first-10",
+        "text": "",
+        "input": 168,
+        "output": 220,
+        "ms": 3119.4,
+        "finish": "stop",
+        "thinking": false,
+        "rejectedHash": "e3fa7f988a7fbf6b4031d4c40380a490eac24ded81fc626199633006fd08fb9d"
+      }
+    ]
+  }
+]

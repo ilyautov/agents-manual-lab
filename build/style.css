@@ -118,7 +118,7 @@ body {
   grid-template-columns: 8mm minmax(0, 1fr) 9mm;
   align-items: baseline;
   gap: 3mm;
-  padding: 1.3pt 0;
+  padding: .3pt 0;
   font-size: 10pt;
   line-height: 1.25;
   border-bottom: 0;
@@ -131,8 +131,8 @@ body {
   color: var(--ink);
   font-size: 10pt;
   font-weight: 700;
-  padding: 4pt 0 1.5pt;
-  margin-top: 6pt;
+  padding: 3pt 0 1pt;
+  margin-top: 4pt;
   break-after: avoid;
 }
 
@@ -144,7 +144,8 @@ section.chapter { break-before: page; }
   margin-inline: auto;
 }
 .chapter-close { break-inside: avoid; }
-h1, h2, h3 { color: var(--ink); font-weight: 700; line-height: 1.2; break-after: avoid; hyphens: none; }
+/* При переносе Chrome сохраняет пробел между словами и в закладке PDF. */
+h1, h2, h3 { color: var(--ink); font-weight: 700; line-height: 1.2; break-after: avoid; hyphens: none; white-space: pre-wrap; }
 h1 { font-size: 24pt; margin: 0 0 11pt; }
 h1[data-kicker]::before, h2[data-kicker]::before {
   content: attr(data-kicker);

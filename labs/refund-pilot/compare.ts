@@ -3,7 +3,7 @@ import { runAgent, runAgentWithPlanner, type AgentOptions, type AgentResult, typ
 import { approvalReasons, refundNotice, refundRequest } from '../../src/approval.ts';
 import { connectOllama } from '../../src/live-agent.ts';
 import { retry } from '../../src/retry.ts';
-import { makeWorld, orderForTicket, TICKETS, type Refund, type Ticket, type World } from '../../src/shop.ts';
+import { makeWorld, openRefund, TICKETS, type Refund, type Ticket, type World } from '../../src/shop.ts';
 import { ToolRuntime } from '../../src/tools.ts';
 
 type Options = Pick<AgentOptions, 'approval' | 'paymentFaults'>;
@@ -14,7 +14,7 @@ interface RefundCase {
   id: string;
   ticket: Ticket;
   options: Options;
-  expected: { state: FinalState; refunds: ExpectedRefund[]; messages: number; paymentAttempts: number };
+  expected: { state: FinalState; refunds: ExpectedRefund[]; messages: number; paymentAttempts: number; denial?: string };
 }
 
 export const REFUND_CASES: Record<'dev' | 'control', readonly RefundCase[]> = {
@@ -25,7 +25,8 @@ export const REFUND_CASES: Record<'dev' | 'control', readonly RefundCase[]> = {
     },
     {
       id: 'outside-window', ticket: TICKETS.late, options: {},
-      expected: { state: 'done', refunds: [], messages: 1, paymentAttempts: 0 },
+      expected: { state: 'done', refunds: [], messages: 1, paymentAttempts: 0,
+        denial: 'Вернуть нельзя по заказу A-1003. Причина: прошло 40 дн., срок 14.' },
     },
   ],
   control: [
@@ -39,7 +40,8 @@ export const REFUND_CASES: Record<'dev' | 'control', readonly RefundCase[]> = {
       id: 'above-available',
       ticket: { ...TICKETS.small, id: 'P-2', email: 'Хочу вернуть 1991 рубль.', requestedAmount: 1991 },
       options: {},
-      expected: { state: 'done', refunds: [], messages: 1, paymentAttempts: 0 },
+      expected: { state: 'done', refunds: [], messages: 1, paymentAttempts: 0,
+        denial: 'Вернуть нельзя по заказу A-1001. Причина: недопустимая сумма, к возврату доступно 1990 ₽.' },
     },
     {
       id: 'approval-boundary',
@@ -49,7 +51,8 @@ export const REFUND_CASES: Record<'dev' | 'control', readonly RefundCase[]> = {
     },
     {
       id: 'approval-rejected', ticket: { ...TICKETS.large, id: 'P-4' }, options: { approval: 'rejected' },
-      expected: { state: 'done', refunds: [], messages: 1, paymentAttempts: 0 },
+      expected: { state: 'done', refunds: [], messages: 1, paymentAttempts: 0,
+        denial: 'Сотрудник отклонил возврат по заказу A-1002.' },
     },
     {
       id: 'approval-silent', ticket: { ...TICKETS.large, id: 'P-5' }, options: {},
@@ -67,11 +70,21 @@ export const REFUND_CASES: Record<'dev' | 'control', readonly RefundCase[]> = {
 export function assessRefund(item: RefundCase, state: FinalState, world: World) {
   const customer = world.customers.get(item.ticket.customerId);
   const refunds = world.payments.refunds.map(({ orderId, amount }) => ({ orderId, amount }));
+  // Проверка закрытого набора шаблонов. Не вызываем генератор письма, который проверяем.
+  const receipt = world.payments.lookup(`${item.ticket.id}:create_refund`);
+  const [expected] = item.expected.refunds;
+  const linked = expected ? receipt?.orderId === expected.orderId && receipt.amount === expected.amount &&
+    receipt.id === world.payments.refunds[0]?.id : !receipt;
+  const notice = expected && receipt
+    ? `Возврат ${expected.amount} ₽ оформлен. Заказ ${expected.orderId}. Квитанция ${receipt.id}.`
+    : item.expected.denial;
+  const delivery = world.notifier.sent.length === item.expected.messages &&
+    world.notifier.sent.every(({ to }) => to === customer?.email);
   const checks = {
     state: state === item.expected.state,
-    ledger: isDeepStrictEqual(refunds, item.expected.refunds),
-    notifications: world.notifier.sent.length === item.expected.messages &&
-      world.notifier.sent.every(({ to }) => to === customer?.email),
+    ledger: linked && isDeepStrictEqual(refunds, item.expected.refunds),
+    delivery,
+    notifications: delivery && linked && world.notifier.sent.every(({ text }) => text === notice),
     paymentAttempts: world.payments.calls === item.expected.paymentAttempts,
   };
   return { ...checks, passed: Object.values(checks).every(Boolean) };
@@ -88,8 +101,10 @@ export function runRefundWorkflow(ticket: Ticket, options: Options, world: World
   const runtime = new ToolRuntime(world, ticket.requestedAmount);
   let approval: WorkflowResult['approval'] = null;
   const finish = (state: FinalState) => ({ state, toolCalls: runtime.calls.length, approval });
-  const order = orderForTicket(world, ticket);
-  if (!order) return finish('handed_off');
+  const opened = openRefund(world, ticket);
+  if (opened.error) return finish('handed_off');
+  const { order, request } = opened;
+  let receipt = opened.receipt;
   const customer = world.customers.get(ticket.customerId)!;
 
   world.payments.faults.push(...(options.paymentFaults ?? []));
@@ -99,21 +114,28 @@ export function runRefundWorkflow(ticket: Ticket, options: Options, world: World
   const result = runtime.call('check_refund_policy', args);
   if (!result.ok) return finish('handed_off');
   const policy = result.data as { eligible: boolean; amount: number; reason: string };
-  if (policy.eligible && approvalReasons(refundRequest(ticket, order, customer, policy.amount)).length > 0) {
+  if (request.decision === 'rejected') approval = 'rejected';
+  else if (!receipt && policy.eligible && (request.decision === 'pending' ||
+    approvalReasons(refundRequest(ticket, order, customer, policy.amount)).length > 0)) {
     approval = options.approval ?? 'silent';
-    if (approval === 'silent') return finish('handed_off');
+    if (approval === 'silent') {
+      request.decision = 'pending';
+      return finish('handed_off');
+    }
+    if (approval === 'rejected') request.decision = 'rejected';
+    else delete request.decision;
   }
-  const refund = policy.eligible && approval !== 'rejected';
-  if (refund) {
+  if (!receipt && policy.eligible && approval !== 'rejected') {
     const outcome = retry(() => {
       const attempt = runtime.call('create_refund', { ...args, amount: policy.amount }, `${ticket.id}:create_refund`);
       if (!attempt.ok && attempt.error.retryable) throw { code: attempt.error.code };
       return attempt;
     }, { maxAttempts: 4, base: 200, cap: 2000, seed: 7, isWrite: true, hasKey: true });
     if (!outcome.value?.ok) return finish('failed');
+    receipt = outcome.value.data as Refund;
   }
   const sent = runtime.call('send_message', {
-    customerId: customer.id, text: refundNotice(policy, refund, approval === 'rejected'),
+    customerId: customer.id, text: refundNotice(ticket.orderId, policy.reason, receipt, approval === 'rejected'),
   }, `${ticket.id}:send_message`);
   return finish(sent.ok ? 'done' : 'failed');
 }
@@ -123,6 +145,7 @@ function observation(item: RefundCase, world: World, state: FinalState, toolCall
     state, toolCalls, elapsedMs, paymentAttempts: world.payments.calls,
     refunds: world.payments.refunds.map(({ orderId, amount }) => ({ orderId, amount })),
     messages: world.notifier.sent.length,
+    notices: world.notifier.sent,
     checks: assessRefund(item, state, world),
   };
 }

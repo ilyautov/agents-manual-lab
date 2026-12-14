@@ -2,13 +2,23 @@
   "name": "agents-book-lab",
   "private": true,
   "type": "module",
-  "version": "2026.12.10",
+  "version": "2026.12.14",
   "description": "Лаборатория к книге «Инженерия агентов»: детерминированные опыты на TypeScript",
   "license": "MIT",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
+    "shift": "node labs/shift/run.ts",
+    "agent:generations": "node labs/generations/run.ts",
+    "agent:generations:record": "node labs/generations/record.ts",
+    "polka:shifts": "node labs/polka/shifts.ts",
+    "refund:continue": "node labs/refund-pilot/continuation.ts",
+    "polka:mix": "node labs/polka/mix.ts",
+    "polka:outcomes": "node labs/polka/outcomes.ts",
+    "polka:sample": "node labs/polka/sample.ts",
+    "polka:review": "node labs/polka/review.ts",
+    "polka:accept": "node labs/polka/accept.ts",
     "test": "node --test \"test/*.test.ts\"",
     "numbers": "node scripts/numbers.ts",
     "build": "node build/build.mjs",
@@ -41,10 +51,13 @@
     "release:live": "node labs/release-engineer/live.ts",
     "release:feedback": "node labs/release-engineer/feedback.ts",
     "release:state": "node labs/release-state/run.ts",
+    "eval:ranking": "node labs/eval-methods/ranking.ts",
     "eval:judge": "node labs/eval-methods/judge.ts",
     "release:incident": "node labs/release-incident/run.ts",
     "release:security": "node labs/release-security/run.ts",
     "release:ops": "node labs/atlas-ops/run.ts",
-    "release:routing": "node labs/atlas-routing/run.ts"
+    "release:routing": "node labs/atlas-routing/run.ts",
+    "shift:relay": "node labs/shift/relay.ts",
+    "shift:issue": "node labs/shift/issue.ts"
   }
 }

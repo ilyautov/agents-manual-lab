@@ -27,32 +27,50 @@
 | waiting_approval | возврат ждёт решения человека | человек |
 | done | задача решена, клиент уведомлён | |
 | failed | задача не решена, причина записана | |
-| handed_off | работа передана человеку с отчётом | |
+| handed_off | автомат остановил работу для передачи человеку | |
 
 <figure>
-<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" font-family="Book Sans" font-size="12">
-<defs><marker id="m2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2724"/></marker>
-<marker id="m2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6B706C"/></marker></defs>
-<rect x="0" y="0" width="680" height="250" fill="#F6F4EE"/>
-<rect x="10" y="98" width="70" height="34" rx="17" fill="#D9DBD3"/><text x="45" y="119" text-anchor="middle" fill="#2B302D">idle</text>
-<rect x="120" y="98" width="100" height="34" rx="5" fill="#B5DD4C"/><text x="170" y="119" text-anchor="middle" fill="#1F2724" font-weight="700">planning</text>
-<rect x="290" y="20" width="100" height="34" rx="5" fill="#B5DD4C"/><text x="340" y="41" text-anchor="middle" fill="#1F2724" font-weight="700">acting</text>
-<rect x="290" y="150" width="100" height="34" rx="5" fill="#B5DD4C"/><text x="340" y="171" text-anchor="middle" fill="#1F2724" font-weight="700">observing</text>
-<rect x="100" y="200" width="140" height="34" rx="5" fill="#F4C77D"/><text x="170" y="221" text-anchor="middle" fill="#1F2724" font-weight="700">waiting_approval</text>
-<rect x="540" y="20" width="120" height="34" rx="17" fill="#A8DDE1"/><text x="600" y="41" text-anchor="middle" fill="#1F2724">done</text>
-<rect x="540" y="98" width="120" height="34" rx="17" fill="#D9DBD3"/><text x="600" y="119" text-anchor="middle" fill="#2B302D">failed</text>
-<rect x="540" y="190" width="120" height="34" rx="17" fill="#D9DBD3"/><text x="600" y="211" text-anchor="middle" fill="#2B302D">handed_off</text>
-<line x1="80" y1="115" x2="118" y2="115" stroke="#1F2724" stroke-width="1.3" marker-end="url(#m2a)"/>
-<path d="M200,98 L288,44" fill="none" stroke="#1F2724" stroke-width="1.3" marker-end="url(#m2a)"/><text x="214" y="64" fill="#2B302D" font-size="11">plan_ready</text>
-<line x1="340" y1="54" x2="340" y2="148" stroke="#1F2724" stroke-width="1.3" marker-end="url(#m2a)"/><text x="348" y="104" fill="#2B302D" font-size="11">tool_done</text>
-<path d="M290,160 L222,128" fill="none" stroke="#1F2724" stroke-width="1.3" marker-end="url(#m2a)"/><text x="234" y="160" fill="#2B302D" font-size="11">continue</text>
-<line x1="170" y1="132" x2="170" y2="198" stroke="#1F2724" stroke-width="1.3" marker-end="url(#m2a)"/><text x="100" y="170" fill="#2B302D" font-size="11">need_approval</text>
-<path d="M240,208 C290,200 300,120 318,56" fill="none" stroke="#1F2724" stroke-width="1.3" marker-end="url(#m2a)"/><text x="250" y="104" fill="#2B302D" font-size="11">approved</text>
-<path d="M390,158 L538,46" fill="none" stroke="#1F2724" stroke-width="1.3" marker-end="url(#m2a)"/><text x="440" y="86" fill="#2B302D" font-size="11">goal_met (guard)</text>
-<line x1="390" y1="167" x2="538" y2="120" stroke="#6B706C" stroke-width="1.2" marker-end="url(#m2g)"/><text x="462" y="152" fill="#6B706C" font-size="11">give_up</text>
-<path d="M240,224 L538,210" fill="none" stroke="#6B706C" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#m2g)"/><text x="330" y="242" fill="#6B706C" font-size="11">approval_timeout</text>
+<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" font-family="Book Sans" font-size="12" fill="#1F2724">
+<defs>
+<marker id="m2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2724"/></marker>
+</defs>
+<rect width="680" height="250" fill="#F6F4EE"/>
+<g text-anchor="middle" font-size="13">
+<rect x="8" y="52" width="64" height="34" rx="17" fill="#D9DBD3"/><text x="40" y="74">idle</text>
+<rect x="134" y="52" width="100" height="34" rx="5" fill="#B5DD4C"/><text x="184" y="74" font-weight="700">planning</text>
+<rect x="338" y="52" width="92" height="34" rx="5" fill="#B5DD4C"/><text x="384" y="74" font-weight="700">acting</text>
+<rect x="518" y="52" width="116" height="34" rx="5" fill="#B5DD4C"/><text x="576" y="74" font-weight="700">observing</text>
+<rect x="108" y="132" width="152" height="34" rx="5" fill="#F4C77D"/><text x="184" y="154" font-weight="700">waiting_approval</text>
+<rect x="124" y="206" width="120" height="34" rx="17" fill="#D9DBD3"/><text x="184" y="228">handed_off</text>
+<rect x="474" y="206" width="110" height="34" rx="17" fill="#A8DDE1"/><text x="529" y="228">done</text>
+<rect x="594" y="206" width="80" height="34" rx="17" fill="#D9DBD3"/><text x="634" y="228">failed</text>
+</g>
+<g fill="none" stroke="#1F2724" stroke-width="1.6" marker-end="url(#m2a)">
+<path d="M72 69 H132"/>
+<path d="M234 69 H336"/>
+<path d="M430 69 H516"/>
+<path d="M576 52 V24 H184 V50"/>
+<path d="M160 86 V130"/>
+<path d="M208 132 V88"/>
+<path d="M260 149 H384 V88"/>
+<path d="M184 166 V204" stroke-dasharray="5 3"/>
+<path d="M538 86 V204"/>
+<path d="M614 86 V204"/>
+</g>
+<g text-anchor="middle">
+<text x="102" y="60">start</text>
+<text x="286" y="60">plan_ready</text>
+<text x="474" y="60">tool_done</text>
+<text x="380" y="16">continue</text>
+<text x="320" y="140">approved</text>
+</g>
+<text x="151" y="113" text-anchor="end">need_approval</text>
+<text x="217" y="113">rejected</text>
+<text x="193" y="191">approval_timeout</text>
+<text x="529" y="150" text-anchor="end">goal_met (guard)</text>
+<text x="623" y="150">give_up</text>
 </svg>
-<figcaption>Основные переходы автомата агента. Пунктир показывает передачу человеку. Охранное условие проверяет переход в done из observing и из planning. На схеме опущены стрелка goal_met из planning и переходы budget_exhausted в handed_off.</figcaption>
+<figcaption>Основные переходы автомата. Пунктир ведёт к передаче человеку. Условие guard проверяется на пути в done из observing и из planning. На схеме опущены переходы goal_met и give_up из planning и все переходы budget_exhausted.</figcaption>
 </figure>
 
 Переход задаётся событием. Таблица задаёт допустимые пары состояния и события. Тесты проверяют переходы и отказы.
@@ -81,7 +99,7 @@ export function next(state: State, event: AgentEvent): State {
 
 ## Охранные условия
 
-Таблица говорит, какие переходы возможны. Охранное условие (guard) говорит, разрешён ли переход сейчас. В нашем агенте переход по событию `goal_met` проходит, только если рантайм видел успешный `send_message` и, когда возврат положен, успешный `create_refund`. Модель может сколько угодно писать «готово»: автомат не перейдёт в `done`, пока факты не подтверждены.
+Таблица говорит, какие переходы возможны. Охранное условие (guard) говорит, разрешён ли переход сейчас. Для перехода по событию `goal_met` рантайму нужен успешный `send_message`. Если возврат положен и сотрудник его не отклонил, нужна ещё квитанция. Её можно получить при вызове `create_refund` или найти в реестре при повторной подаче заявки.
 
 ```ts
 export function goalVeto(ctx): string | null {
@@ -89,7 +107,9 @@ export function goalVeto(ctx): string | null {
   if (!ctx.notified) return 'клиент не уведомлён';
   return null;
 }
-const m = new Machine({ goal_met: () => goalVeto(ctx) });
+const m = new Machine({
+  goal_met: () => goalVeto({ ...ctx, refundId: ctx.receipt?.id })
+});
 ```
 
 Факты `refundId` и `notified` выставляет рантайм по результатам инструментов, а не по тексту модели. Это и есть разделение ролей из введения: модель предлагает, рантайм знает. Вето не роняет прогон: автомат остаётся в `planning`, а причина отказа уходит модели как наблюдение. В лаборатории есть и сценарий из начала главы: планировщик один раз объявляет задачу решённой, не вызвав `create_refund`. Guard отклоняет переход, агент оформляет возврат и заканчивает работу за {{agent.falseFinish.steps}} шагов вместо {{agent.small.steps}}.
@@ -98,9 +118,9 @@ const m = new Machine({ goal_met: () => goalVeto(ctx) });
 
 **Проверяемость.** Тест перебирает все {{machine.eventPairs}} пар «состояние, событие»: {{machine.transitions}} разрешённых дают ровно то состояние, что записано в таблице, остальные {{machine.eventForbidden}} бросают ошибку.
 
-**Читаемая история.** Каждый переход пишется в историю: `idle>planning`, `planning>acting`, `acting>observing`. По истории переходов видно, где агент провёл время и где остановился.
+**Читаемая история.** В массиве переходов видно, как агент дошёл до остановки. Время каждого вызова ищите в отдельной трассе (глава 11). У самих переходов в `src/machine.ts` отметок времени нет.
 
-**Штатная остановка.** У бюджета, таймаута одобрения и отказа есть свои терминальные состояния. Агент не обрывается посреди работы, а приходит в `handed_off` с причиной.
+**Штатная остановка.** Исчерпание бюджета и таймаут согласования ведут в `handed_off`. Отказ сотрудника возвращает агента в `planning`, ведь клиент ещё ждёт ответа.
 
 ::: {.warn data-title="Типичная ошибка"}
 Состояния заводят, но переходы оставляют на усмотрение модели: в промпте пишут «если нужен человек, перейди в waiting_approval». Модель иногда не переходит, и автомат становится украшением. Переходы выполняет рантайм по фактам: сумма выше порога, значит `need_approval`, что бы ни ответила модель.
@@ -120,9 +140,10 @@ while (!isTerminal(m.state)) {
     if (action.kind === 'finish') { m.send('goal_met'); /* вето guard ловится */ continue; }
     if (action.kind === 'give_up') { m.send('give_up'); continue; }
     pending = action.call;
-    const allowed = checkCall(sandboxCtx(ctx, world), pending).allowed;
+    const allowed = runtimeDecision(ctx, world, pending).allowed;
     const needs = allowed && pending.tool === 'create_refund' && ctx.approvedAmount === null &&
-      approvalReasons(requestOf(ctx, world, pending.args.amount as number)).length > 0;
+      (request.decision === 'pending' ||
+       approvalReasons(requestOf(ctx, world, pending.args.amount as number)).length > 0);
     m.send(needs ? 'need_approval' : 'plan_ready');
   } else if (m.state === 'waiting_approval') { /* ответ человека */ }
   else if (m.state === 'acting') { /* песочница, повторы, вызов */ m.send('tool_done'); }
@@ -134,7 +155,13 @@ while (!isTerminal(m.state)) {
 
 ## Автомат, журнал и тесты
 
-Автомат полезен, только если его состояние переживает процесс. Каждый переход записывается в журнал (глава 7) вместе с событием и временем. При перезапуске агент читает последнее состояние и продолжает из него: если заявка была в `waiting_approval`, новый процесс не будет заново читать заказ и проверять политику, он будет ждать ответа человека.
+Борис ждёт возврата за кофемашину. Пока сотрудник читает его заявку, сервер перезапускают. От приложения требуется сохранить вне процесса, кто и какую сумму согласует, по какому заказу и для какой версии заявки. При возобновлении надо сверить ответ с сохранённым запросом и текущей заявкой.
+
+В `src/agent.ts` каждый запуск создаёт новый автомат. Он разыгрывает ожидание `waiting_approval` в памяти. Передать следующему запуску учебный магазин можно, тогда он увидит прежние квитанции. Историю переходов это не восстановит. В главе 7 мы отдельно проверим и повторную подачу, и продолжение работы из файла после смены процесса.
+
+::: {.lab data-title="Что увидела Анна"}
+Выполните `npm run refund:continue`. Откройте раздел `negative`. В этом контрольном примере мы подставили Анне письмо с отказом. Сопоставьте квитанцию и текст с разделом `exact`. В обоих случаях приложение вернуло `done`. Какой вопрос о письме пропустило охранное условие? В главе 5 найдём момент, когда платёж уже был, а письма ещё не было.
+:::
 
 Таблица переходов удобна и для тестов. Кроме полного перебора пар есть тест сильнее: он прогоняет сценарии агента и проверяет историю переходов. В лаборатории заявка Анны начинается с `idle>planning`, `planning>acting`, `acting>observing`, а заявка Бориса обязательно содержит `planning>waiting_approval`. Если после правки кода крупный возврат перестал проходить через ожидание, тест упадёт, даже если итог формально тот же.
 
@@ -148,17 +175,31 @@ while (!isTerminal(m.state)) {
 
 Обратный совет тоже важен: не заводите состояние на каждый шаг модели. Состояние отражает ситуацию, в которой допустимы разные действия. Если в двух состояниях разрешено одно и то же, это одно состояние.
 
-## Что сделать на практике
+## Когда можно закрыть заявку
 
-1. Выписать состояния задачи с точки зрения бизнеса, а не модели: «ждём человека», «деньги отправлены», «клиент уведомлён».
-2. Описать переходы таблицей, всё остальное запретить.
-3. Для каждого перехода в терминальное состояние определить guard, проверяемый по фактам.
-4. Хранить текущее состояние вне процесса (база, журнал), чтобы его пережил перезапуск.
-5. Отдельно предусмотреть состояние «передано человеку»: агент, который не умеет сдаваться, будет крутиться до лимита.
+1. Выпишите состояния, знакомые сотруднику поддержки. Для возврата нужны «ждём человека», «деньги отправлены», «клиент уведомлён».
+2. Опишите переходы таблицей и запретите остальные.
+3. Для каждого завершающего перехода задайте проверку по фактам.
+4. Сохраняйте состояние в базе или журнале, чтобы после перезапуска продолжить работу.
+5. Предусмотрите передачу сотруднику до исчерпания лимита.
 
 ::: {.lab data-title="Лаборатория"}
 `npm run demo:machine` печатает таблицу переходов и пример запрещённого перехода. `test/machine.test.ts` проверяет {{machine.states}} состояний и {{machine.transitions}} переходов, полный перебор пар «состояние, событие» и то, что guard не пускает в `done` без уведомления клиента. `test/agent.test.ts` проверяет, что guard отклоняет завершение, когда письмо отправлено, а положенного возврата нет.
 :::
+
+## Развилка после решения сотрудника
+
+Сотрудник отказал в возврате и закрыл карточку. Пока программа готовила письмо, закончился бюджет задачи. На следующий день в очередь попала та же заявка. Какие данные следует вернуть новому исполнителю? Уберите из своей схемы одно поле и попробуйте получить ошибочную выплату.
+
+Сравните три истории. В первой решения ещё нет. Во второй сотрудник уже отказал. В третьей он одобрил возврат, платёж выполнен, но уведомление ещё не ушло. Внешне эти задачи похожи. Покупатель ждёт письма, у исполнителя нет завершённого хода. Что отличает их друг от друга в данных?
+
+| Наблюдение | Что проверить при продолжении |
+|---|---|
+| Запрос на согласование открыт | Ту ли операцию ждёт сотрудник, не истёк ли срок |
+| Сохранён отказ | Относится ли решение к этой заявке, отправили ли объяснение |
+| Есть платёжная квитанция | Совпали ли сумма и заказ, какое сообщение получил покупатель |
+
+Укажите два разных места хранения. Кто может подтвердить волю сотрудника? Кто может подтвердить движение денег? Если один источник недоступен, поясните, какие переходы временно придётся закрыть.
 
 ::: {.check data-title="Проверьте себя"}
 1. Почему из `waiting_approval` по событию `rejected` агент идёт в `planning`, а не в `done`?

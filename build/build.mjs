@@ -3,7 +3,7 @@
 // Запуск из корня книги: node build/build.mjs
 import { spawn, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdtempSync, readFileSync, readdirSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -73,7 +73,8 @@ function headingsOf(html) {
 
 function cover() {
   const image = pathToFileURL(join(ROOT, book.coverImage)).href;
-  const title = book.title.split('\n').map((line) => `<span>${esc(line)}</span>`).join('');
+  const title = book.title.split('\n').map((line, i, lines) =>
+    `<span>${esc(line)}${i < lines.length - 1 ? ' ' : ''}</span>`).join('');
   return `<div class="cover">
   <div class="eyebrow">${esc(book.eyebrow)}</div>
   <h1 class="cover-title notoc">${title}</h1>
@@ -119,7 +120,7 @@ function toc(chapters, heads, pages) {
       `<span class="toc-title">${esc(heading.text)}</span><span class="toc-page">${pages?.[index] ?? '000'}</span></a></li>`;
     return startsPart ? [`<li class="toc-part">${esc(part.title)}</li>`, row] : [row];
   }).join('\n');
-  return `<nav class="toc" aria-labelledby="toc-heading"><h1 class="notoc" id="toc-heading">Содержание</h1><ol>${items}</ol></nav>`;
+  return `<nav class="toc" aria-label="Содержание"><h1 class="notoc" id="toc-heading">Содержание</h1><ol>${items}</ol></nav>`;
 }
 
 function buildFingerprint() {
@@ -140,7 +141,7 @@ function recordedFingerprint(texts) {
 }
 
 function colophon(fingerprint, marked) {
-  const rows = [['Автор', book.author], ['Редакция', book.edition], ['Контакт', book.contact], ['Условия', book.license]]
+  const rows = [['Автор', book.author], ['Текст', book.edition], ['Контакт', book.contact], ['Условия', book.license]]
     .map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
   const mark = marked ? '<span class="mk">@@END@@</span>' : '';
   return `<section class="colophon">${mark}<h1 class="notoc" data-kicker="ВЫХОДНЫЕ СВЕДЕНИЯ">Об издании</h1>
@@ -283,10 +284,16 @@ async function main() {
   if (/\?\?[\w.]+\?\?/.test(texts.join(''))) throw new Error('В PDF остались неподставленные значения');
   if (recordedFingerprint(texts) !== fingerprint) throw new Error('PDF не содержит отпечаток исходников');
   if (process.argv.includes('--check')) {
-    if (!existsSync(DOWNLOAD) || recordedFingerprint(pageTexts(DOWNLOAD)) !== fingerprint) {
-      throw new Error(`PDF для скачивания устарел. Скопируйте свежую сборку в ${DOWNLOAD}`);
+    // Художественную вёрстку выпускают отдельно. Сверяем обе части одной редакции.
+    const edition = JSON.parse(readFileSync(join(ROOT, 'book', 'edition.json'), 'utf8'));
+    if (edition.sourceFingerprint !== fingerprint) {
+      throw new Error('Изменились исходники книги. Сверьте готовое издание с новой сборкой до обновления book/edition.json.');
     }
-    console.log('PDF для скачивания соответствует исходникам');
+    const digest = createHash('sha256').update(readFileSync(DOWNLOAD)).digest('hex');
+    if (digest !== edition.readerSha256) {
+      throw new Error('Контрольная сумма читательского PDF не совпадает с book/edition.json.');
+    }
+    console.log('Проверены отпечаток исходников и SHA-256 читательского PDF.');
   }
   console.log(`${pdfPath}\n${texts.filter((t) => t.trim()).length} страниц; главы на страницах: ${pages.join(', ')}`);
 }

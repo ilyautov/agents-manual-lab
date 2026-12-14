@@ -9,6 +9,7 @@ export interface ContextModel { base: number; growth: number; output: number }
 export const CONTEXT: ContextModel = { base: 2000, growth: 600, output: 150 };
 
 export interface Usage { input: number; output: number; ms: number }
+export const HANDOFF_RESERVE: Usage = { input: 3000, output: 400, ms: 1500 };
 
 export function stepUsage(i: number, ctx: ContextModel = CONTEXT, ms = 1200): Usage {
   return { input: ctx.base + ctx.growth * i, output: ctx.output, ms };
@@ -72,6 +73,20 @@ export class BudgetTracker {
     this.used.ms += u.ms;
   }
 
+  /** Попытка инструмента не добавляет вызова модели. Пауза нужна, только если поместится и повтор. */
+  fitsTime(ms: number): boolean {
+    return this.used.ms + ms + this.reserve.ms <= this.limits.ms;
+  }
+
+  /** Слишком малый начальный лимит допускает только передачу без генерации отчёта. */
+  spendReserve(): boolean {
+    const { used, reserve: r, limits } = this;
+    if (used.steps + 1 > limits.steps || used.tokens + r.input + r.output > limits.tokens ||
+        used.cost + usageCost(r, this.prices) > limits.cost || used.ms + r.ms > limits.ms) return false;
+    this.charge(r);
+    return true;
+  }
+
   /** Время работы инструментов и пауз между повторами тоже расходует бюджет времени. */
   chargeTime(ms: number): void {
     this.used.ms += ms;
@@ -80,8 +95,7 @@ export class BudgetTracker {
 
 /** Запуск длинной задачи под лимитом: сколько шагов успели и почему остановились. */
 export function runUnderBudget(limits: Limits, wantedSteps: number) {
-  const reserve: Usage = { input: 3000, output: 400, ms: 1500 };
-  const t = new BudgetTracker(limits, reserve);
+  const t = new BudgetTracker(limits, HANDOFF_RESERVE);
   let stopped: string | null = null;
   for (let i = 0; i < wantedSteps; i++) {
     const u = stepUsage(i);
@@ -90,6 +104,7 @@ export function runUnderBudget(limits: Limits, wantedSteps: number) {
     t.charge(u);
   }
   const workSteps = t.used.steps;
-  if (stopped) t.charge(reserve);
-  return { workSteps, stopped, used: { ...t.used }, withinLimit: t.used.cost <= limits.cost };
+  if (stopped) t.spendReserve();
+  const withinLimit = (['steps', 'tokens', 'cost', 'ms'] as const).every((key) => t.used[key] <= limits[key]);
+  return { workSteps, stopped, used: { ...t.used }, withinLimit };
 }

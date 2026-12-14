@@ -361,3 +361,13 @@
 
 [157] Dekoninck J. et al. [A Unified Approach to Routing and Cascading for LLMs](https://arxiv.org/abs/2410.10347). Правила выбора следующей модели и зависимость результата от точности оценки качества.
 :::
+
+## Как проверить исход обращения
+
+::: refs
+[161] Intercom. [Fin AI Agent reporting](https://www.intercom.com/help/en/articles/7837533-fin-ai-agent-reporting). Что подтверждает покупатель и как отчёт трактует молчание.
+
+[162] Brynjolfsson E., Li D., Raymond L. [Generative AI at Work](https://academic.oup.com/qje/article/140/2/889/7990658). Поэтапное внедрение подсказок в поддержке и различия по опыту сотрудников.
+
+[160] Anthropic. [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Как проверить конечное состояние после работы агента.
+:::

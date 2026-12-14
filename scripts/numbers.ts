@@ -23,6 +23,13 @@ import {
 } from '../src/eval.ts';
 import { APPROVAL_WAIT_MS, DEFAULT_LIMITS, runAgent, scenarios } from '../src/agent.ts';
 import { BAD_PLAN, GOOD_PLAN, RULES, validatePlan } from '../src/planning.ts';
+import { matchedMix } from '../labs/polka/mix.ts';
+import { relayNumbers } from '../labs/shift/relay.ts';
+import { shiftNumbers } from '../labs/shift/run.ts';
+import { continuationNumbers } from '../labs/refund-pilot/continuation.ts';
+import { rankingNumbers } from '../labs/eval-methods/ranking.ts';
+import { generationNumbers } from '../labs/generations/run.ts';
+import { polkaNumbers } from '../labs/polka/numbers.ts';
 import { portableNumbers } from '../labs/portable-eval/run.ts';
 import { researchNumbers } from '../labs/research-agent/run.ts';
 import { improvementNumbers } from '../labs/agent-improvement/experiment.ts';
@@ -180,6 +187,7 @@ export function buildNumbers() {
     singles: keyed.singles,
     pairs: keyed.pairs,
     scenarios: keyed.scenarios,
+    exactNaive: naive.exact,
     exactKeyed: keyed.exact,
     doubleRefundKeyed: keyed.doubleRefund,
     doubleRefundNaive: naive.doubleRefund,
@@ -296,6 +304,10 @@ export function buildNumbers() {
   const leakedTask = 'Клиент просит вернуть 3990 рублей за одну из двух подушек, заказ доставлен шесть дней назад, оформите частичный возврат и уведомите клиента';
   const forumPost = 'на форуме выложили задачу клиент просит вернуть 3990 рублей за одну из двух подушек заказ доставлен шесть дней назад оформите частичный возврат и уведомите клиента ответ create_refund 3990';
   const freshTask = 'Покупатель хочет сдать одну подушку из двух, доставка была шесть дней назад, верните её стоимость и сообщите ему';
+  const successPrice = (rate: number, cost: number) => {
+    const price = costPerSuccess(cost, rate);
+    return price === null ? 'нет оценки' : usd(price, 3);
+  };
   const evalN = {
     n, a, b, perCat: n / cats.length, cats: cats.length,
     aPct: pct(a / n), bPct: pct(b / n),
@@ -303,6 +315,8 @@ export function buildNumbers() {
     w20Low: pct(w20.low), w20High: pct(w20.high),
     both: pt.both, aOnly: pt.aOnly, bOnly: pt.bOnly, neither: pt.neither, discordant: pt.aOnly + pt.bOnly,
     diff: pp(boot.diff, 1), diffTasks: b - a,
+    boundaryP: fmt(mcnemarExact(476, 548), 6), centralP: fmt(mcnemarExact(500, 524), 6),
+    extraCost: usd(n * (costB - costA)), breakEven: usd(n * (costB - costA) / (b - a)),
     mcnemarP: fmt(mcnemarExact(pt.aOnly, pt.bOnly), 3),
     bootLow: pp(boot.low, 1), bootHigh: pp(boot.high, 1),
     resamples: int(10_000),
@@ -315,7 +329,7 @@ export function buildNumbers() {
       range: `${fmt(x.from, 1)}–${fmt(x.to, 1)}`, count: x.count, conf: fmt(x.confidence, 2), acc: fmt(x.accuracy, 2),
     }])),
     costA: usd(costA), costB: usd(costB),
-    cpsA: usd(costPerSuccess(costA, a / n), 3), cpsB: usd(costPerSuccess(costB, b / n), 3),
+    cpsA: successPrice(a / n, costA), cpsB: successPrice(b / n, costB),
     fallbackA2: usd(costWithFallback(costA, a / n, 2), 3),
     fallbackB2: usd(costWithFallback(costB, b / n, 2), 3),
     fallbackA005: usd(costWithFallback(costA, a / n, 0.05), 3),
@@ -365,6 +379,12 @@ export function buildNumbers() {
   const humanQwen = observedMtBench('qwen');
   const humanGemma = observedMtBench('gemma');
   return {
+    ranking: rankingNumbers(), polka: polkaNumbers(), shift: shiftNumbers(), relay: relayNumbers(), continuation: continuationNumbers(), generations: generationNumbers(),
+    lessons: { shared: pct(0.95), independent: pct(0.95 ** 20), disjoint: pct(0), accepted: 95 + (5 - 4),
+      four: fmt(100 * 0.95 ** 4, 2), trueAmount: rub(makeWorld().orders.get(TICKETS.small.orderId)!.total), wrongAmount: rub(makeWorld().orders.get(TICKETS.small.orderId)!.total + 1) },
+    mix: Object.fromEntries(matchedMix().map((r,i) => [i === 0 ? 'usual' : 'help', {
+      raw:pct(r.observed), easy:pct(r.easy), hard:pct(r.hard), adjusted:pct(r.adjusted),
+    }])),
     release: releaseNumbers(), cutoff: cutoffNumbers(), retrospective: retrospectiveNumbers(), selectiveJudge: selectiveJudgeNumbers(),
     humanJudge: {
       qwen: { questions: humanQwen.questions, votes: humanQwen.votes, majorityQuestions: humanQwen.majorityQuestions,

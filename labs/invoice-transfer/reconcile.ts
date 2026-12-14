@@ -38,7 +38,7 @@ export interface Bundle {
 }
 
 type Issue = {
-  code: 'request' | 'revision' | 'empty' | 'duplicate' | 'sku' | 'quantity' | 'missing-price'
+  code: 'document-id' | 'line-id' | 'date' | 'request' | 'revision' | 'empty' | 'duplicate' | 'sku' | 'quantity' | 'missing-price'
     | 'unit-price' | 'line-amount' | 'invoice-total';
   refs: string[];
   expected?: number;
@@ -49,8 +49,35 @@ const lineId = (doc: string, line: string) => `${doc}#${line}`;
 const money = (n: number) => Number.isSafeInteger(n) && n >= 0;
 const quantity = (n: number) => Number.isSafeInteger(n) && n > 0;
 
+// Ссылки имеют форму документ#строка. Нумерация строк локальна для документа.
+function distinctIds(rows: { id: string }[]) {
+  const ids = rows.map(({ id }) => id);
+  return ids.every((id) => typeof id === 'string' && id.trim() === id && id !== '' && !id.includes('#'))
+    && new Set(ids).size === ids.length;
+}
+
+function calendarDay(value: string) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value) || value.startsWith('0000-')) return false;
+  const date = new Date(value + 'T00:00:00Z');
+  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value;
+}
+
 export function reconcile({ request, approval, specs, invoice }: Bundle) {
   const issues: Issue[] = [];
+  const documents = [request, approval, ...specs, invoice];
+  if (!distinctIds(documents)) issues.push({ code: 'document-id', refs: documents.map((doc) => doc.id) });
+  for (const doc of documents) {
+    if ('lines' in doc && !distinctIds(doc.lines)) issues.push({ code: 'line-id', refs: [doc.id] });
+    const date = 'issuedOn' in doc ? doc.issuedOn : 'approvedOn' in doc ? doc.approvedOn : doc.effectiveFrom;
+    if (!calendarDay(date)) issues.push({ code: 'date', refs: [doc.id] });
+  }
+  // Не строим доказательства по неоднозначным ссылкам или датам.
+  if (issues.length) {
+    return {
+      invoice: invoice.id, decision: 'hold', revision: null, issues, matches: [],
+      totals: { stated: invoice.total, invoiceSubtotal: null, expectedSubtotal: null },
+    };
+  }
   const applicable = specs.filter(({ id }) => id === approval.specificationId);
   const spec = applicable.length === 1 ? applicable[0] : undefined;
   const authority = spec && spec.requestId === request.id && approval.requestId === request.id
@@ -62,7 +89,7 @@ export function reconcile({ request, approval, specs, invoice }: Bundle) {
   if (!authority) issues.push({ code: 'revision', refs: [approval.id, approval.specificationId] });
   if (!invoice.lines.length) issues.push({ code: 'empty', refs: [invoice.id] });
 
-  // Учебная заявка допускает частичное выставление счёта.
+  // Разрешён пропуск целого товара, количество выставленного товара делить нельзя.
   // Ветка проверки работает со строками выставленного счёта и не обещает сверку остатка поставки.
   const matches: string[][] = [];
   let expectedSubtotal: number | null = authority ? 0 : null;

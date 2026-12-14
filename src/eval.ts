@@ -1,5 +1,5 @@
 /** Главы 12–13: оценка агентов. Wilson, Макнемар, bootstrap, каппа Коэна, ECE, стоимость успеха. */
-import { comb, mulberry32 } from './util.ts';
+import { mulberry32 } from './util.ts';
 
 import { passAtK, passHatK } from './reliability.ts';
 
@@ -18,8 +18,10 @@ export function wilson(successes: number, trials: number, z = 1.96): Interval {
 }
 
 /** Стоимость одной успешной задачи: средняя цена попытки, делённая на долю успеха. */
-export function costPerSuccess(costPerTask: number, successRate: number): number {
-  return costPerTask / successRate;
+export function costPerSuccess(costPerTask: number, successRate: number): number | null {
+  if (!Number.isFinite(costPerTask) || costPerTask < 0 || !(successRate >= 0 && successRate <= 1))
+    throw new RangeError('Цена должна быть неотрицательной, доля успеха в пределах [0, 1]');
+  return successRate === 0 ? null : costPerTask / successRate;
 }
 
 /** Полная стоимость задачи с учётом того, что неудачу доделывает человек. */
@@ -30,10 +32,20 @@ export function costWithFallback(costPerTask: number, successRate: number, failu
 /** Точный двусторонний тест Макнемара: биномиальный тест по несогласным парам b и c. */
 export function mcnemarExact(b: number, c: number): number {
   const n = b + c;
+  if (![b, c, n].every(Number.isSafeInteger) || b < 0 || c < 0)
+    throw new RangeError('Нужны целые неотрицательные счётчики и точная сумма');
+  const mid = Math.floor(n / 2);
   const k = Math.min(b, c);
+  if (k === mid) return 1;
+  let weight = 1;
+  let half = n % 2 === 0 ? 0.5 : 1;
   let tail = 0;
-  for (let i = 0; i <= k; i++) tail += comb(n, i);
-  return Math.min(1, (2 * tail) / 2 ** n);
+  for (let i = mid; i > 0 && weight > 0; i--) {
+    weight *= i / (n - i + 1);
+    half += weight;
+    if (i - 1 <= k) tail += weight;
+  }
+  return tail / half;
 }
 
 /** Перцентильный интервал среднего; каждая переданная строка служит единицей перевыборки. */
@@ -50,10 +62,13 @@ function bootstrapMean(values: readonly number[], resamples: number, seed: numbe
     diffs.push(sum / n);
   }
   diffs.sort((x, y) => x - y);
+  // При level=0.95 выражение (1-level)/2 даёт 0.025000000000000022.
+  // Убираем погрешность у целого ранга, иначе нижняя граница сдвинется на элемент.
+  const quantile = (p: number) => diffs[Math.ceil(Number((p * resamples).toPrecision(14))) - 1];
   return {
     diff: values.reduce((sum, value) => sum + value, 0) / n,
-    low: diffs[Math.floor(((1 - level) / 2) * resamples)],
-    high: diffs[Math.ceil(((1 + level) / 2) * resamples) - 1],
+    low: quantile((1 - level) / 2),
+    high: quantile((1 + level) / 2),
   };
 }
 
@@ -170,7 +185,7 @@ export function pairedDataset(): TaskOutcome[] {
   return out;
 }
 
-export function pairedTable(rows: TaskOutcome[]) {
+export function pairedTable(rows: readonly Pick<TaskOutcome, 'a' | 'b'>[]) {
   return {
     both: rows.filter((r) => r.a && r.b).length,
     aOnly: rows.filter((r) => r.a && !r.b).length,

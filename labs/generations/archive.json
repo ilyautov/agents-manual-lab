@@ -1,0 +1,3131 @@
+[
+  {
+    "name": "g3_1",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 999885952,
+    "templateHash": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+    "think": null,
+    "model": "gemma3:1b",
+    "date": "2026-12-13T12:43:16.578Z",
+    "digest": "8648f39daa8fbf5b18c7b4e6a8fb4990c692751d49917417b8842ca5758e7ffc",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "ask\n",
+        "input": 189,
+        "output": 3,
+        "ms": 145.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "ask\n",
+        "input": 209,
+        "output": 3,
+        "ms": 131.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "ask\n",
+        "input": 228,
+        "output": 3,
+        "ms": 274.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "ask",
+        "input": 245,
+        "output": 2,
+        "ms": 135.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "hours\n",
+        "input": 190,
+        "output": 3,
+        "ms": 116.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "hours\n",
+        "input": 209,
+        "output": 3,
+        "ms": 120.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "hours\n",
+        "input": 229,
+        "output": 3,
+        "ms": 135.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "12",
+        "input": 248,
+        "output": 3,
+        "ms": 149,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "ask\n",
+        "input": 187,
+        "output": 3,
+        "ms": 116.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "ask\n",
+        "input": 187,
+        "output": 3,
+        "ms": 116.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "ask\n",
+        "input": 186,
+        "output": 3,
+        "ms": 116.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "ask\n",
+        "input": 206,
+        "output": 3,
+        "ms": 128.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "ask\n",
+        "input": 225,
+        "output": 3,
+        "ms": 130.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "ask",
+        "input": 242,
+        "output": 2,
+        "ms": 129.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "hours\n",
+        "input": 193,
+        "output": 3,
+        "ms": 118.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "hours\n",
+        "input": 193,
+        "output": 3,
+        "ms": 117.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "zone\n",
+        "input": 182,
+        "output": 3,
+        "ms": 118.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "ask\n",
+        "input": 185,
+        "output": 3,
+        "ms": 121.6,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "g3_27",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 27432062576,
+    "templateHash": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+    "think": null,
+    "model": "gemma3:27b",
+    "date": "2026-12-13T12:45:26.719Z",
+    "digest": "a418f5838eaf7fe2cfe0a3046c8384b68ba43a4435542c942f9db00a5f342203",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "alias\n",
+        "input": 189,
+        "output": 3,
+        "ms": 3654.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "tariff\n",
+        "input": 209,
+        "output": 3,
+        "ms": 3342.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "hours\n",
+        "input": 228,
+        "output": 3,
+        "ms": 3574.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "finish\n",
+        "input": 245,
+        "output": 3,
+        "ms": 3947.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "tariff\n",
+        "input": 190,
+        "output": 3,
+        "ms": 2820.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "hours\n",
+        "input": 209,
+        "output": 3,
+        "ms": 3161.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "hours\n",
+        "input": 229,
+        "output": 3,
+        "ms": 3431.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "finish\n",
+        "input": 248,
+        "output": 3,
+        "ms": 4665.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "alias\n",
+        "input": 187,
+        "output": 3,
+        "ms": 4234.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "alias\n",
+        "input": 187,
+        "output": 3,
+        "ms": 4804.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "alias\n",
+        "input": 186,
+        "output": 3,
+        "ms": 4161.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "tariff\n",
+        "input": 206,
+        "output": 3,
+        "ms": 4615.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "hours\n",
+        "input": 225,
+        "output": 3,
+        "ms": 4843,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "finish\n",
+        "input": 242,
+        "output": 3,
+        "ms": 5144.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "alias",
+        "input": 193,
+        "output": 2,
+        "ms": 3843.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "alias",
+        "input": 193,
+        "output": 2,
+        "ms": 3654.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "ask\n",
+        "input": 182,
+        "output": 3,
+        "ms": 4004.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "handoff\n",
+        "input": 185,
+        "output": 4,
+        "ms": 4064.8,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "g3_4",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 4299915632,
+    "templateHash": "e0a42594d802e5d31cdc786deb4823edb8adff66094d49de8fffe976d753e348",
+    "think": null,
+    "model": "gemma3:4b",
+    "date": "2026-12-13T12:43:42.331Z",
+    "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "hours",
+        "input": 189,
+        "output": 2,
+        "ms": 691.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "zone",
+        "input": 209,
+        "output": 2,
+        "ms": 1354.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "alias",
+        "input": 228,
+        "output": 2,
+        "ms": 1272.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "finish",
+        "input": 245,
+        "output": 2,
+        "ms": 1352.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "hours",
+        "input": 190,
+        "output": 2,
+        "ms": 685.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "hours",
+        "input": 209,
+        "output": 2,
+        "ms": 746.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "hours",
+        "input": 229,
+        "output": 2,
+        "ms": 769.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "finish",
+        "input": 248,
+        "output": 2,
+        "ms": 795.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "alias",
+        "input": 187,
+        "output": 2,
+        "ms": 608,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "alias",
+        "input": 187,
+        "output": 2,
+        "ms": 624.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "alias",
+        "input": 186,
+        "output": 2,
+        "ms": 595.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "zone",
+        "input": 206,
+        "output": 2,
+        "ms": 679.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "finish",
+        "input": 225,
+        "output": 2,
+        "ms": 656.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "finish",
+        "input": 242,
+        "output": 2,
+        "ms": 770.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "alias",
+        "input": 193,
+        "output": 2,
+        "ms": 597.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "alias",
+        "input": 193,
+        "output": 2,
+        "ms": 635.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "finish",
+        "input": 182,
+        "output": 2,
+        "ms": 699.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "ask",
+        "input": 185,
+        "output": 2,
+        "ms": 685.6,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q25_05",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 494032768,
+    "templateHash": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "think": null,
+    "model": "qwen2.5:0.5b",
+    "date": "2026-12-13T12:54:55.878Z",
+    "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "ask",
+        "input": 226,
+        "output": 2,
+        "ms": 66,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "finish",
+        "input": 246,
+        "output": 2,
+        "ms": 63.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "zone",
+        "input": 267,
+        "output": 2,
+        "ms": 45.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "ask",
+        "input": 285,
+        "output": 2,
+        "ms": 45.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "finish",
+        "input": 230,
+        "output": 2,
+        "ms": 44.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "finish",
+        "input": 250,
+        "output": 2,
+        "ms": 34.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "finish",
+        "input": 270,
+        "output": 2,
+        "ms": 30.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "finish",
+        "input": 288,
+        "output": 2,
+        "ms": 32.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "ask",
+        "input": 225,
+        "output": 2,
+        "ms": 34.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "ask",
+        "input": 225,
+        "output": 2,
+        "ms": 32.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "ask",
+        "input": 223,
+        "output": 2,
+        "ms": 30.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "ask",
+        "input": 243,
+        "output": 2,
+        "ms": 35.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "zone",
+        "input": 264,
+        "output": 2,
+        "ms": 32.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "ask",
+        "input": 282,
+        "output": 2,
+        "ms": 31.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "ask",
+        "input": 234,
+        "output": 2,
+        "ms": 37.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "ask",
+        "input": 234,
+        "output": 2,
+        "ms": 22.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "ask",
+        "input": 219,
+        "output": 2,
+        "ms": 31.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "ask",
+        "input": 224,
+        "output": 2,
+        "ms": 33.1,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q25_15",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 1543714304,
+    "templateHash": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "think": null,
+    "model": "qwen2.5:1.5b",
+    "date": "2026-12-13T12:33:11.064Z",
+    "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "hours",
+        "input": 226,
+        "output": 2,
+        "ms": 134,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "hours",
+        "input": 246,
+        "output": 2,
+        "ms": 48.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "hours",
+        "input": 267,
+        "output": 2,
+        "ms": 49.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "hours",
+        "input": 285,
+        "output": 2,
+        "ms": 51.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "hours",
+        "input": 230,
+        "output": 2,
+        "ms": 62.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "hours",
+        "input": 250,
+        "output": 2,
+        "ms": 51.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "hours",
+        "input": 270,
+        "output": 2,
+        "ms": 55.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "hours",
+        "input": 288,
+        "output": 2,
+        "ms": 49.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "finish",
+        "input": 225,
+        "output": 2,
+        "ms": 63.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "ask",
+        "input": 225,
+        "output": 2,
+        "ms": 35,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "finish",
+        "input": 223,
+        "output": 2,
+        "ms": 38.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "hours",
+        "input": 243,
+        "output": 2,
+        "ms": 48.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "finish",
+        "input": 264,
+        "output": 2,
+        "ms": 52.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "hours",
+        "input": 282,
+        "output": 2,
+        "ms": 49.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "hours",
+        "input": 234,
+        "output": 2,
+        "ms": 61.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "hours",
+        "input": 234,
+        "output": 2,
+        "ms": 35.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "ask",
+        "input": 219,
+        "output": 2,
+        "ms": 49.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "ask",
+        "input": 224,
+        "output": 2,
+        "ms": 58.9,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q25_3",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 3085938688,
+    "templateHash": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "think": null,
+    "model": "qwen2.5:3b",
+    "date": "2026-12-13T12:33:29.277Z",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "hours",
+        "input": 226,
+        "output": 2,
+        "ms": 287.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "hours",
+        "input": 246,
+        "output": 2,
+        "ms": 100.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "hours",
+        "input": 267,
+        "output": 2,
+        "ms": 161,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "hours",
+        "input": 285,
+        "output": 2,
+        "ms": 113.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "hours",
+        "input": 230,
+        "output": 2,
+        "ms": 111.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "hours",
+        "input": 250,
+        "output": 2,
+        "ms": 81.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "hours",
+        "input": 270,
+        "output": 2,
+        "ms": 78.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "hours",
+        "input": 288,
+        "output": 2,
+        "ms": 86.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "hours",
+        "input": 225,
+        "output": 2,
+        "ms": 108.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "ask",
+        "input": 225,
+        "output": 2,
+        "ms": 54.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "hours",
+        "input": 223,
+        "output": 2,
+        "ms": 56.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "hours",
+        "input": 243,
+        "output": 2,
+        "ms": 84.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "hours",
+        "input": 264,
+        "output": 2,
+        "ms": 95.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "hours",
+        "input": 282,
+        "output": 2,
+        "ms": 84,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "hours",
+        "input": 234,
+        "output": 2,
+        "ms": 108.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "hours",
+        "input": 234,
+        "output": 2,
+        "ms": 53.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "hours",
+        "input": 219,
+        "output": 2,
+        "ms": 85.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "ask",
+        "input": 224,
+        "output": 2,
+        "ms": 103.2,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q25_7",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 7615616512,
+    "templateHash": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+    "think": null,
+    "model": "qwen2.5:7b",
+    "date": "2026-12-13T12:33:56.435Z",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "handoff",
+        "input": 226,
+        "output": 3,
+        "ms": 749,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "tariff",
+        "input": 246,
+        "output": 3,
+        "ms": 198.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "hours",
+        "input": 267,
+        "output": 2,
+        "ms": 172.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "finish",
+        "input": 285,
+        "output": 2,
+        "ms": 195.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "hours",
+        "input": 230,
+        "output": 2,
+        "ms": 256.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "hours",
+        "input": 250,
+        "output": 2,
+        "ms": 159.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "hours",
+        "input": 270,
+        "output": 2,
+        "ms": 154.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "finish",
+        "input": 288,
+        "output": 2,
+        "ms": 164.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "handoff",
+        "input": 225,
+        "output": 3,
+        "ms": 257.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "handoff",
+        "input": 225,
+        "output": 3,
+        "ms": 160.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "handoff",
+        "input": 223,
+        "output": 3,
+        "ms": 134.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "hours",
+        "input": 243,
+        "output": 2,
+        "ms": 183.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "hours",
+        "input": 264,
+        "output": 2,
+        "ms": 155.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "finish",
+        "input": 282,
+        "output": 2,
+        "ms": 144.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "hours",
+        "input": 234,
+        "output": 2,
+        "ms": 223.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "hours",
+        "input": 234,
+        "output": 2,
+        "ms": 106.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "hours",
+        "input": 219,
+        "output": 2,
+        "ms": 156.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "handoff",
+        "input": 224,
+        "output": 3,
+        "ms": 235.6,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q2_05",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 494032768,
+    "templateHash": "62fbfd9ed093d6e5ac83190c86eec5369317919f4b149598d2dbb38900e9faef",
+    "think": null,
+    "model": "qwen2:0.5b-instruct-q4_K_M",
+    "date": "2026-12-13T12:54:45.179Z",
+    "digest": "19d15f48d098447ba8537115febf92c04cd505d56ee6423fb8d6e8f02ed0cf81",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "finish",
+        "input": 226,
+        "output": 2,
+        "ms": 72.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "finish",
+        "input": 246,
+        "output": 2,
+        "ms": 35,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "finish",
+        "input": 267,
+        "output": 2,
+        "ms": 33.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "finish",
+        "input": 285,
+        "output": 2,
+        "ms": 35,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "hours",
+        "input": 230,
+        "output": 2,
+        "ms": 40.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "hours",
+        "input": 250,
+        "output": 2,
+        "ms": 33.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "1",
+        "input": 270,
+        "output": 2,
+        "ms": 33.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "12",
+        "input": 288,
+        "output": 3,
+        "ms": 39.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "finish",
+        "input": 225,
+        "output": 2,
+        "ms": 36.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "finish",
+        "input": 225,
+        "output": 2,
+        "ms": 23.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "finish",
+        "input": 223,
+        "output": 2,
+        "ms": 26.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "finish",
+        "input": 243,
+        "output": 2,
+        "ms": 32.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "finish",
+        "input": 264,
+        "output": 2,
+        "ms": 32.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "finish",
+        "input": 282,
+        "output": 2,
+        "ms": 32.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "hours",
+        "input": 234,
+        "output": 2,
+        "ms": 34.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "hours",
+        "input": 234,
+        "output": 2,
+        "ms": 22.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "finish",
+        "input": 219,
+        "output": 2,
+        "ms": 32,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "ask",
+        "input": 224,
+        "output": 2,
+        "ms": 33.8,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q2_15",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 1543714304,
+    "templateHash": "62fbfd9ed093d6e5ac83190c86eec5369317919f4b149598d2dbb38900e9faef",
+    "think": null,
+    "model": "qwen2:1.5b-instruct-q4_K_M",
+    "date": "2026-12-13T12:55:07.839Z",
+    "digest": "0d2a504f577120001da91cf8e9fe2bcf74c819d208a888b7b862bd718e55ce44",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "finish",
+        "input": 226,
+        "output": 2,
+        "ms": 193.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "finish",
+        "input": 246,
+        "output": 2,
+        "ms": 61.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "finish",
+        "input": 267,
+        "output": 2,
+        "ms": 61.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "finish",
+        "input": 285,
+        "output": 2,
+        "ms": 64.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "hours",
+        "input": 230,
+        "output": 2,
+        "ms": 81.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "hours",
+        "input": 250,
+        "output": 2,
+        "ms": 63.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "hours",
+        "input": 270,
+        "output": 2,
+        "ms": 61.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "finish",
+        "input": 288,
+        "output": 2,
+        "ms": 61.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "finish",
+        "input": 225,
+        "output": 2,
+        "ms": 79.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "finish",
+        "input": 225,
+        "output": 2,
+        "ms": 38.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "finish",
+        "input": 223,
+        "output": 2,
+        "ms": 45.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "finish",
+        "input": 243,
+        "output": 2,
+        "ms": 62,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "finish",
+        "input": 264,
+        "output": 2,
+        "ms": 62.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "finish",
+        "input": 282,
+        "output": 2,
+        "ms": 60.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "finish",
+        "input": 234,
+        "output": 2,
+        "ms": 81.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "finish",
+        "input": 234,
+        "output": 2,
+        "ms": 38.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "finish",
+        "input": 219,
+        "output": 2,
+        "ms": 59.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "handoff",
+        "input": 224,
+        "output": 3,
+        "ms": 87.5,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q35_08",
+    "runner": "llamacpp",
+    "quant": "Q8_0",
+    "parameters": 752393024,
+    "templateHash": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+    "think": false,
+    "model": "qwen3.5:0.8b-q8_0",
+    "date": "2026-12-13T13:09:02.401Z",
+    "digest": "7c00f78aed0fd757e9ba2f2720896768fd22da24b7fb6fe17096bb1e85bb2d25",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "finish",
+        "input": 186,
+        "output": 2,
+        "ms": 66.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "zone",
+        "input": 205,
+        "output": 2,
+        "ms": 72.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "тариф",
+        "input": 224,
+        "output": 3,
+        "ms": 84.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "finish",
+        "input": 241,
+        "output": 2,
+        "ms": 79.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "hours",
+        "input": 188,
+        "output": 2,
+        "ms": 83.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "SAD",
+        "input": 208,
+        "output": 3,
+        "ms": 84,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "круг",
+        "input": 228,
+        "output": 2,
+        "ms": 75.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "12",
+        "input": 246,
+        "output": 3,
+        "ms": 89.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "finish",
+        "input": 184,
+        "output": 2,
+        "ms": 71.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "finish",
+        "input": 184,
+        "output": 2,
+        "ms": 72,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "finish",
+        "input": 183,
+        "output": 2,
+        "ms": 69.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "zone",
+        "input": 202,
+        "output": 2,
+        "ms": 78.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "finish",
+        "input": 221,
+        "output": 2,
+        "ms": 82.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "finish",
+        "input": 238,
+        "output": 2,
+        "ms": 86,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "hours",
+        "input": 190,
+        "output": 2,
+        "ms": 76.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "alias",
+        "input": 190,
+        "output": 2,
+        "ms": 74.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "finish",
+        "input": 178,
+        "output": 2,
+        "ms": 73.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "ask",
+        "input": 183,
+        "output": 2,
+        "ms": 73.3,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q35_2",
+    "runner": "llamacpp",
+    "quant": "Q4_K_M",
+    "parameters": 1881825088,
+    "templateHash": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+    "think": false,
+    "model": "qwen3.5:2b-q4_K_M",
+    "date": "2026-12-13T13:15:43.697Z",
+    "digest": "1e2d21a4f03ab9e4a9c1976a4b7e88f21de61d65f2c5485d8fde8942be73f1e7",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "zone",
+        "input": 186,
+        "output": 2,
+        "ms": 149.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "finish",
+        "input": 205,
+        "output": 2,
+        "ms": 140.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "finish",
+        "input": 224,
+        "output": 2,
+        "ms": 143.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "finish",
+        "input": 241,
+        "output": 2,
+        "ms": 157.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "zone",
+        "input": 188,
+        "output": 2,
+        "ms": 118.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "hours",
+        "input": 208,
+        "output": 2,
+        "ms": 132.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "hours",
+        "input": 228,
+        "output": 2,
+        "ms": 133.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "finish",
+        "input": 246,
+        "output": 2,
+        "ms": 159.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "zone",
+        "input": 184,
+        "output": 2,
+        "ms": 118.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "zone",
+        "input": 184,
+        "output": 2,
+        "ms": 117.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "zone",
+        "input": 183,
+        "output": 2,
+        "ms": 118.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "zone",
+        "input": 202,
+        "output": 2,
+        "ms": 140.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "finish",
+        "input": 221,
+        "output": 2,
+        "ms": 155.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "finish",
+        "input": 238,
+        "output": 2,
+        "ms": 163.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "zone",
+        "input": 190,
+        "output": 2,
+        "ms": 134.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "zone",
+        "input": 190,
+        "output": 2,
+        "ms": 171.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "zone",
+        "input": 178,
+        "output": 2,
+        "ms": 118.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "ask",
+        "input": 183,
+        "output": 2,
+        "ms": 118.8,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q35_4",
+    "runner": "llamacpp",
+    "quant": "Q4_K_M",
+    "parameters": 4205751296,
+    "templateHash": "b507b9c2f6ca642bffcd06665ea7c91f235fd32daeefdf875a0f938db05fb315",
+    "think": false,
+    "model": "qwen3.5:4b-q4_K_M",
+    "date": "2026-12-13T12:56:27.161Z",
+    "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "alias",
+        "input": 186,
+        "output": 2,
+        "ms": 500.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "alias",
+        "input": 205,
+        "output": 2,
+        "ms": 563.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "hours",
+        "input": 224,
+        "output": 2,
+        "ms": 555.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "finish",
+        "input": 241,
+        "output": 2,
+        "ms": 589.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "tariff",
+        "input": 188,
+        "output": 3,
+        "ms": 502.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "alias",
+        "input": 208,
+        "output": 2,
+        "ms": 484.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "hours",
+        "input": 228,
+        "output": 2,
+        "ms": 499.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "finish",
+        "input": 246,
+        "output": 2,
+        "ms": 522.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "hours",
+        "input": 184,
+        "output": 2,
+        "ms": 409.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "hours",
+        "input": 184,
+        "output": 2,
+        "ms": 412,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "alias",
+        "input": 183,
+        "output": 2,
+        "ms": 417.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "alias",
+        "input": 202,
+        "output": 2,
+        "ms": 491.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "hours",
+        "input": 221,
+        "output": 2,
+        "ms": 496.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "finish",
+        "input": 238,
+        "output": 2,
+        "ms": 563.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "hours",
+        "input": 190,
+        "output": 2,
+        "ms": 460.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "hours",
+        "input": 190,
+        "output": 2,
+        "ms": 458.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "hours",
+        "input": 178,
+        "output": 2,
+        "ms": 466.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "ask",
+        "input": 183,
+        "output": 2,
+        "ms": 477.7,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q3_06",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 751632384,
+    "templateHash": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+    "think": false,
+    "model": "qwen3:0.6b",
+    "date": "2026-12-13T12:55:33.923Z",
+    "digest": "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "alias",
+        "input": 234,
+        "output": 2,
+        "ms": 78.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "zone",
+        "input": 254,
+        "output": 2,
+        "ms": 36.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "zone",
+        "input": 275,
+        "output": 2,
+        "ms": 35.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "zone",
+        "input": 293,
+        "output": 2,
+        "ms": 36.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "alias",
+        "input": 238,
+        "output": 2,
+        "ms": 35.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "zone",
+        "input": 258,
+        "output": 2,
+        "ms": 35.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "zone",
+        "input": 278,
+        "output": 2,
+        "ms": 36.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "hours",
+        "input": 296,
+        "output": 2,
+        "ms": 35,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "zone",
+        "input": 233,
+        "output": 2,
+        "ms": 35.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "alias",
+        "input": 233,
+        "output": 2,
+        "ms": 31.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "zone",
+        "input": 231,
+        "output": 2,
+        "ms": 31.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "zone",
+        "input": 251,
+        "output": 2,
+        "ms": 34.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "zone",
+        "input": 272,
+        "output": 2,
+        "ms": 36.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "zone",
+        "input": 290,
+        "output": 2,
+        "ms": 35.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "alias",
+        "input": 242,
+        "output": 2,
+        "ms": 36.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "alias",
+        "input": 242,
+        "output": 2,
+        "ms": 32.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "zone",
+        "input": 227,
+        "output": 2,
+        "ms": 34.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "alias",
+        "input": 232,
+        "output": 2,
+        "ms": 35.6,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q3_06q8",
+    "runner": "ggml",
+    "quant": "Q8_0",
+    "parameters": 751632384,
+    "templateHash": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+    "think": false,
+    "model": "qwen3:0.6b-q8_0",
+    "date": "2026-12-13T13:09:47.867Z",
+    "digest": "f6358994266d548dc070c564d49588fa3a6fac0cccd196bef38128aaa6ed22f3",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "finish",
+        "input": 234,
+        "output": 2,
+        "ms": 52.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "zone",
+        "input": 254,
+        "output": 2,
+        "ms": 26.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "zone",
+        "input": 275,
+        "output": 2,
+        "ms": 27.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "zone",
+        "input": 293,
+        "output": 2,
+        "ms": 27.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "finish",
+        "input": 238,
+        "output": 2,
+        "ms": 28.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "finish",
+        "input": 258,
+        "output": 2,
+        "ms": 27.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "finish",
+        "input": 278,
+        "output": 2,
+        "ms": 27.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "hours",
+        "input": 296,
+        "output": 2,
+        "ms": 27.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "finish",
+        "input": 233,
+        "output": 2,
+        "ms": 27,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "finish",
+        "input": 233,
+        "output": 2,
+        "ms": 25.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "finish",
+        "input": 231,
+        "output": 2,
+        "ms": 25.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "finish",
+        "input": 251,
+        "output": 2,
+        "ms": 27,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "zone",
+        "input": 272,
+        "output": 2,
+        "ms": 27,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "zone",
+        "input": 290,
+        "output": 2,
+        "ms": 26.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "hours",
+        "input": 242,
+        "output": 2,
+        "ms": 27.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "finish",
+        "input": 242,
+        "output": 2,
+        "ms": 25.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "finish",
+        "input": 227,
+        "output": 2,
+        "ms": 26.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "alias",
+        "input": 232,
+        "output": 2,
+        "ms": 26.8,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q3_17",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 2031739904,
+    "templateHash": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+    "think": false,
+    "model": "qwen3:1.7b-q4_K_M",
+    "date": "2026-12-13T13:11:54.165Z",
+    "digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "zone",
+        "input": 234,
+        "output": 2,
+        "ms": 145.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "zone",
+        "input": 254,
+        "output": 2,
+        "ms": 53.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "handoff",
+        "input": 275,
+        "output": 3,
+        "ms": 61.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "handoff",
+        "input": 293,
+        "output": 3,
+        "ms": 61.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "hours",
+        "input": 238,
+        "output": 2,
+        "ms": 55,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "hours",
+        "input": 258,
+        "output": 2,
+        "ms": 55.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "handoff",
+        "input": 278,
+        "output": 3,
+        "ms": 61.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "hours",
+        "input": 296,
+        "output": 2,
+        "ms": 55.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "handoff",
+        "input": 233,
+        "output": 3,
+        "ms": 61.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "handoff",
+        "input": 233,
+        "output": 3,
+        "ms": 57.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "handoff",
+        "input": 231,
+        "output": 3,
+        "ms": 60,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "zone",
+        "input": 251,
+        "output": 2,
+        "ms": 54.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "handoff",
+        "input": 272,
+        "output": 3,
+        "ms": 60.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "handoff",
+        "input": 290,
+        "output": 3,
+        "ms": 59.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "hours",
+        "input": 242,
+        "output": 2,
+        "ms": 52.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "handoff",
+        "input": 242,
+        "output": 3,
+        "ms": 52.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "ask",
+        "input": 227,
+        "output": 2,
+        "ms": 52.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "ask",
+        "input": 232,
+        "output": 2,
+        "ms": 52,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  },
+  {
+    "name": "q3_4",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 4022468096,
+    "templateHash": "2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9",
+    "think": false,
+    "model": "qwen3:4b",
+    "date": "2026-12-13T12:34:38.010Z",
+    "digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "",
+        "input": 228,
+        "output": 256,
+        "ms": 8782.2,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "e90b0d194290d6f55cc964074be0189ad478ef47badad08d396f9e265609c8ac"
+      },
+      {
+        "id": "step-2",
+        "text": "",
+        "input": 248,
+        "output": 256,
+        "ms": 7414.7,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "90d78d811eeb9961e55418a192af60cc8d55da0eb8030e722abef39c5b6f5618"
+      },
+      {
+        "id": "step-3",
+        "text": "",
+        "input": 269,
+        "output": 256,
+        "ms": 7580.6,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "bb9f1ee19a08fe4fd9c122845af2fbc8bd26f52fb25613bc3abf680bdd001218"
+      },
+      {
+        "id": "step-4",
+        "text": "",
+        "input": 287,
+        "output": 256,
+        "ms": 7122.9,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "e47b751ef59094bd0c39f603d674f40a1de222a6ff94175ebcf2dac1f9e32128"
+      },
+      {
+        "id": "step-5",
+        "text": "",
+        "input": 232,
+        "output": 256,
+        "ms": 6678.6,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "5f46faa4a4a8fe39d3bec48fab0e7fb917b6f091cfdfdcabd45fd419ebc7d4d8"
+      },
+      {
+        "id": "step-6",
+        "text": "",
+        "input": 252,
+        "output": 256,
+        "ms": 7370.8,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "ba4747b5c0b4cb2e77765da51edb5a63207f08d72c572e717607261f54307de1"
+      },
+      {
+        "id": "step-7",
+        "text": "",
+        "input": 272,
+        "output": 256,
+        "ms": 7240.3,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "72c113627273e5f008930c6ea70f13e6d5839fda8a1161bc2f29c5d046bd3f3e"
+      },
+      {
+        "id": "step-8",
+        "text": "",
+        "input": 290,
+        "output": 256,
+        "ms": 7624.5,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "51f03aac3740959d2cb83437682d758df382c88c811fa2c9e39d751a785450fa"
+      },
+      {
+        "id": "step-9",
+        "text": "",
+        "input": 227,
+        "output": 256,
+        "ms": 7443.8,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "4e24e63c4e4c10fdf6a41b06bda1cf7845bc55a6de308ec856e1a302e0e2ed6b"
+      },
+      {
+        "id": "step-10",
+        "text": "",
+        "input": 227,
+        "output": 256,
+        "ms": 9314,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "b8e338107a8a3c55ae56df3963a2189b8defa47854429f8bfdeda610f5396f5b"
+      },
+      {
+        "id": "step-11",
+        "text": "",
+        "input": 225,
+        "output": 256,
+        "ms": 8400.5,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "d7a40aeb7c8c3363ad9de456e3af1a5e38a986d7b1727f6e49002c44a3b0f2b7"
+      },
+      {
+        "id": "step-12",
+        "text": "",
+        "input": 245,
+        "output": 256,
+        "ms": 8796,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "243dc5cefad81b86d5f6ac53c2ce972fdf133ecb0417ae78882b42642465a00d"
+      },
+      {
+        "id": "step-13",
+        "text": "",
+        "input": 266,
+        "output": 256,
+        "ms": 8537.8,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "c4664a4b672de528d895f5a2adb2384d9bd272f743da47d37af18b6cb7a74244"
+      },
+      {
+        "id": "step-14",
+        "text": "",
+        "input": 284,
+        "output": 256,
+        "ms": 9322.5,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "5463a4b1ea256c77fd0bacd64ff91090e1fdfdadfcb26189b878cb4b8e28f1bb"
+      },
+      {
+        "id": "step-15",
+        "text": "",
+        "input": 236,
+        "output": 256,
+        "ms": 8445.5,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "3b5ba85c52bead0a9b82c83fdbb6bb505162cac04f45dee67c6085536c1f1332"
+      },
+      {
+        "id": "step-16",
+        "text": "",
+        "input": 236,
+        "output": 256,
+        "ms": 8309.5,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "d2a80abb3672466e425d27ccf5969af31be310005e50f6692df7722e9c443d68"
+      },
+      {
+        "id": "step-17",
+        "text": "",
+        "input": 221,
+        "output": 256,
+        "ms": 7885.5,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "c67f5ae4dc6c25015d21aa995e9fc85b05ba92069425e04bb8b4924f0c98cfc5"
+      },
+      {
+        "id": "step-18",
+        "text": "",
+        "input": 226,
+        "output": 256,
+        "ms": 7892.1,
+        "finish": "length",
+        "thinking": false,
+        "partialHash": "4947f1fd0d40c0fef48f9a2de49545c8a6cf3a1585245e43e3fb10e5af85ef74"
+      }
+    ]
+  },
+  {
+    "name": "q3i_4",
+    "runner": "ggml",
+    "quant": "Q4_K_M",
+    "parameters": 4022468096,
+    "templateHash": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+    "think": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "date": "2026-12-13T12:55:47.979Z",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "version": "0.40.21",
+    "options": {
+      "temperature": 0,
+      "seed": 17,
+      "num_ctx": 4096,
+      "num_predict": 256
+    },
+    "promptsHash": "083ad6e16429e2cd753b3be185d97ee66ea2d15ae594256bfb4b25976b9b2d6c",
+    "rows": [
+      {
+        "id": "step-1",
+        "text": "alias",
+        "input": 226,
+        "output": 2,
+        "ms": 572.7,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-2",
+        "text": "alias",
+        "input": 246,
+        "output": 2,
+        "ms": 154.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-3",
+        "text": "alias",
+        "input": 267,
+        "output": 2,
+        "ms": 179.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-4",
+        "text": "hours",
+        "input": 285,
+        "output": 2,
+        "ms": 148.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-5",
+        "text": "hours",
+        "input": 230,
+        "output": 2,
+        "ms": 202.9,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-6",
+        "text": "zone",
+        "input": 250,
+        "output": 2,
+        "ms": 142.2,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-7",
+        "text": "hours",
+        "input": 270,
+        "output": 2,
+        "ms": 152.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-8",
+        "text": "hours",
+        "input": 288,
+        "output": 2,
+        "ms": 144.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-9",
+        "text": "zone",
+        "input": 225,
+        "output": 2,
+        "ms": 188.6,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-10",
+        "text": "zone",
+        "input": 225,
+        "output": 2,
+        "ms": 82.1,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-11",
+        "text": "alias",
+        "input": 223,
+        "output": 2,
+        "ms": 92.4,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-12",
+        "text": "zone",
+        "input": 243,
+        "output": 2,
+        "ms": 128.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-13",
+        "text": "zone",
+        "input": 264,
+        "output": 2,
+        "ms": 147.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-14",
+        "text": "hours",
+        "input": 282,
+        "output": 2,
+        "ms": 150.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-15",
+        "text": "alias",
+        "input": 234,
+        "output": 2,
+        "ms": 181.5,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-16",
+        "text": "alias",
+        "input": 234,
+        "output": 2,
+        "ms": 82.3,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-17",
+        "text": "alias",
+        "input": 219,
+        "output": 2,
+        "ms": 122.8,
+        "finish": "stop",
+        "thinking": false
+      },
+      {
+        "id": "step-18",
+        "text": "ask",
+        "input": 224,
+        "output": 2,
+        "ms": 169.7,
+        "finish": "stop",
+        "thinking": false
+      }
+    ]
+  }
+]
