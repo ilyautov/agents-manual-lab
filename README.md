@@ -1,16 +1,16 @@
 # Инженерия агентов
 
-<a href="https://github.com/ilyautov/agents-manual-lab/releases/download/v1.6/Inzheneria_agentov.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Инженерия агентов"></a>
+<a href="https://github.com/ilyautov/agents-manual-lab/releases/download/v1.7/Inzheneria_agentov.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Инженерия агентов"></a>
 
-**[Скачать книгу (PDF, 225 стр.)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.6/Inzheneria_agentov.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r3/02-Agents.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+**[Скачать книгу (PDF, 226 стр.)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.7/Inzheneria_agentov.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r4/02-Agents.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7)
 
-**Первое занятие на 15–20 минут.** Откройте «Выдать купон ещё раз?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
+**Первое занятие на 15–20 минут.** Откройте «Выдать купон ещё раз?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.21-r7/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
 
 **Лаборатория к главам.** Распакуйте `02-Agents.zip` целиком и откройте `START.html` в этой папке. Там же лежат задания для самостоятельной защиты.
 
 Анне вернули 1 990 ₽ за наушники и прислали отказ. В журнале стоит `done`. Какую проверку пропустила программа? В лаборатории запустите `npm run refund:continue` и сопоставьте письмо с квитанцией. В выпускной работе читатель отвечает за смену редакции Atlas. Инженер сдаёт программу на TypeScript, руководитель защищает решение о выпуске и передаёт дела следующему сотруднику. Вторая книга серии «LLM на практике» после «Теории LLM и практики AI-лаборатории».
 
-[![Тесты](https://img.shields.io/badge/тесты-299-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.14-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![Тесты](https://img.shields.io/badge/тесты-299-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.21-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
 [Релизы](../../releases/latest) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](../../issues/new/choose) · [Интерактивный автомат](interactive/index.html) · [Рабочие бланки](templates/README.md)
 
@@ -20,7 +20,7 @@
 
 [Что такое ИИ-агент](chapters/00-intro.md). От письма Анне к публикации в справочнике Atlas. Кто выбирает следующий шаг и где проверить, выполнило ли его приложение?
 
-Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · Редакция «Кадры Горо» · 2026.12.14
+Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · Редакция «Кадры Горо» · 2026.12.21
 
 ---
 

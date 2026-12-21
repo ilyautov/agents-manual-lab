@@ -2,7 +2,7 @@
   "name": "agents-book-lab",
   "private": true,
   "type": "module",
-  "version": "2026.12.14",
+  "version": "2026.12.21",
   "description": "Лаборатория к книге «Инженерия агентов»: детерминированные опыты на TypeScript",
   "license": "MIT",
   "engines": {

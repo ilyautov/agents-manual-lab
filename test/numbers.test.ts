@@ -14,8 +14,8 @@ test('ключевые числа книги', () => {
   assert.equal(n.rel.p99n20, '0,82');
   assert.equal(n.journal.scenarios, 120);
   assert.equal(n.eval.mcnemarP, '0,096');
-  // В таблице v1.6 вычитаются уже округлённые границы. Исходную ширину проверяет eval.test.ts.
-  assert.deepEqual(n.eval.widths.n100, { low: '66%', high: '82%', width: 16 });
+  // В таблице даны округлённые границы, в пояснении также приведена ширина до округления границ.
+  assert.deepEqual(n.eval.widths.n100, { low: '66%', high: '82%', width: 16, exactWidth: '16,76 п. п.', roundedWidth: '17 п. п.' });
   assert.equal(n.dag.makespan, '2 250');
   assert.equal(n.release.holdout, 8);
   assert.equal(n.release.adaptive.runs, 32);

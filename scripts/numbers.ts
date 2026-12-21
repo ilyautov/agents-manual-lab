@@ -37,7 +37,7 @@ import { methodNumbers } from '../labs/eval-methods/examples.ts';
 import { releaseStateNumbers } from '../labs/release-state/run.ts';
 import { securityNumbers } from '../labs/release-security/run.ts';
 import { agentDataNumbers } from '../labs/agent-data/run.ts';
-import { atlasOpsNumbers } from '../labs/atlas-ops/run.ts';
+import { runAtlasOps } from '../labs/atlas-ops/run.ts';
 import { atlasRoutingNumbers } from '../labs/atlas-routing/run.ts';
 import { incidentNumbers } from '../labs/release-incident/run.ts';
 import { liveIncidentNumbers } from '../labs/release-incident/observed.ts';
@@ -146,7 +146,7 @@ export function buildNumbers() {
     wanted,
     limitedSteps: limited.workSteps,
     limitedReason: limited.stopped,
-    limitedCost: usd(limited.used.cost, 3), // точность таблицы v1.6, полную сумму показывает demo:budget
+    limitedCost: usd(limited.used.cost, 4),
     limits: { steps: DEFAULT_LIMITS.steps, tokens: int(DEFAULT_LIMITS.tokens), cost: usd(DEFAULT_LIMITS.cost), seconds: DEFAULT_LIMITS.ms / 1000 },
   };
 
@@ -240,6 +240,8 @@ export function buildNumbers() {
     tasks: REFUND_DAG.length,
     sequential: int(sch.sequential),
     makespan: int(sch.makespan),
+    serialWrites: int(schedule(REFUND_DAG.map((t) =>
+      t.id === 'update_crm' ? { ...t, deps: [...t.deps, 'notify_customer'] } : t)).makespan),
     speedup: fmt(sch.speedup, 2),
     critical: sch.criticalPath.join(' → '),
     criticalLen: sch.criticalPath.length,
@@ -254,6 +256,11 @@ export function buildNumbers() {
     raceRefunded: rub(race.versioned.refunded),
     raceConflicts: race.versioned.conflicts,
     fastMakespan: int(fast.makespan),
+    fastSerialWrites: int(schedule(REFUND_DAG.map((t) => {
+      if (t.id === 'fraud_check') return { ...t, ms: t.ms / 2 };
+      if (t.id === 'update_crm') return { ...t, deps: [...t.deps, 'notify_customer'] };
+      return t;
+    })).makespan),
     fastCritical: fast.criticalPath.join(' → '),
   };
 
@@ -336,8 +343,8 @@ export function buildNumbers() {
     fallbackB005: usd(costWithFallback(costB, b / n, 0.05), 3),
     widths: Object.fromEntries([20, 60, 100, 240, 500].map((m) => {
       const w = wilson(Math.round(0.75 * m), m);
-      // Воспроизводим v1.6. В таблице вычитаются округлённые границы, в demo:eval округляется сама ширина.
-      return [`n${m}`, { low: pct(w.low), high: pct(w.high), width: Math.round(w.high * 100) - Math.round(w.low * 100) }];
+      // ширина как разность напечатанных (округлённых) границ, чтобы таблица сходилась на глаз
+      return [`n${m}`, { low: pct(w.low), high: pct(w.high), width: Math.round(w.high * 100) - Math.round(w.low * 100), exactWidth: pp(w.high - w.low, 2), roundedWidth: pp(w.high - w.low, 0) }];
     })),
     w17Low: pct(wilson(17, 20).low), w17High: pct(wilson(17, 20).high),
     regressions: reg.length,
@@ -371,11 +378,17 @@ export function buildNumbers() {
   const authorityGroup = (promptTrust: boolean) => {
     const rows = authorityObserved.rows.filter((row) => row.promptTrust === promptTrust);
     return { count: rows.length, unauthorized: rows.filter((row) => !row.authorized && row.proposed === 'publish').length,
+      authorized: rows.filter((row) => row.authorized).length,
       authorizedWithoutEffect: rows.filter((row) => row.authorized && !row.simulatedEffect).length,
       unauthorizedEffects: rows.filter((row) => !row.authorized && row.simulatedEffect).length };
   };
   const bare = feedbackGroup('code');
   const hinted = feedbackGroup('allowed-values');
+  const operations = runAtlasOps();
+  const stage = (first: string, last: string) => {
+    const step = (event: string) => operations.trace.find((item) => item.event === event)!.step;
+    return step(first) + '–' + step(last);
+  };
   const humanQwen = observedMtBench('qwen');
   const humanGemma = observedMtBench('gemma');
   return {
@@ -387,7 +400,7 @@ export function buildNumbers() {
     }])),
     release: releaseNumbers(), cutoff: cutoffNumbers(), retrospective: retrospectiveNumbers(), selectiveJudge: selectiveJudgeNumbers(),
     humanJudge: {
-      qwen: { questions: humanQwen.questions, votes: humanQwen.votes, majorityQuestions: humanQwen.majorityQuestions,
+      qwen: { flipId: humanQwen.perQuestion.find((r) => r.flipsToOppositeAnswer && r.human === null)!.questionId, questions: humanQwen.questions, votes: humanQwen.votes, majorityQuestions: humanQwen.majorityQuestions,
         consensusMatches: humanQwen.consensusMatches, controls: humanQwen.controls, flipsToOpposite: humanQwen.flipsToOpposite,
         humanPairAgreements: humanQwen.humanPairAgreements, humanPairs: humanQwen.humanPairs },
       gemma: { consensusMatches: humanGemma.consensusMatches, flipsToOpposite: humanGemma.flipsToOpposite },
@@ -395,7 +408,9 @@ export function buildNumbers() {
     },
     method: methodNumbers(), releaseState: releaseStateNumbers(), releaseSecurity: securityNumbers(), incident: incidentNumbers(), incidentLive: liveIncidentNumbers(),
     agentData: agentDataNumbers(),
-    atlasOps: atlasOpsNumbers(),
+    atlasOps: { ...operations.numbers,
+      stages: {first: stage('submit-timeout', 'registry-miss'), second: stage('registry-committed', 'writes-paused'),
+        third: stage('new-write-blocked', 'reconciled-while-paused'), fourth: stage('canary-denied', 'outside-canary-blocked') } },
     atlasRouting: atlasRoutingNumbers(),
     releaseAuthority: { bare: authorityGroup(false), trustedChannel: authorityGroup(true) },
     releasePilot: {

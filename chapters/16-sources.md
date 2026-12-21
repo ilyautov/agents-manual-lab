@@ -1,15 +1,15 @@
 # Первоисточники {data-kicker="ПРИЛОЖЕНИЕ Б"}
 
 ::: lead
-Ссылки в квадратных скобках ведут сюда. Их номера сохраняются между редакциями, поэтому в списке есть пропуски. Для статей указан идентификатор arXiv или DOI, для документации и блогов адрес страницы. Работы, которые первая книга серии уже разбирала подробно (prompt injection, интервал Уилсона, pass@k), здесь приведены как опорные.
+Номера в квадратных скобках отсылают к этому списку. Мы сохраняем их между редакциями, поэтому в нумерации есть пропуски. Если в записи нет адреса, ищите работу по авторам и названию. В первой книге серии подробнее разобраны внедрение инструкций, интервал Уилсона и pass@k.
 :::
 
 ## Что называют агентом
 
 ::: refs
-[158] Russell S., Norvig P. [Intelligent Agents](https://people.eecs.berkeley.edu/~russell/aima1e/chapter02.pdf). Глава 2 первого издания *Artificial Intelligence: A Modern Approach*, 1995. Среда, наблюдения, действия и внешняя мера результата.
+[158] Russell S., Norvig P. [Intelligent Agents](https://people.eecs.berkeley.edu/~russell/aima1e/chapter02.pdf). Artificial Intelligence: A Modern Approach, 1-е изд., гл. 2, 1995. Среда и мера результата. people.eecs.berkeley.edu/~russell/aima1e/chapter02.pdf
 
-[159] OpenAI. [A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/). Выбор шагов и инструментов языковой моделью, условия остановки и передача человеку.
+[159] OpenAI. [A practical guide to building agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/). Выбор инструментов, остановка и передача задачи человеку. openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
 :::
 
 ## Агенты и инструменты
@@ -69,9 +69,9 @@
 
 [48] OWASP. Top 10 for Agentic Applications, ASI06 Memory & Context Poisoning. https://genai.owasp.org/agentic-applications-2026/asi06-memory-context-poisoning/
 
-[49] Nous Research. Hermes Agent v0.23.6. [Релиз](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6), [память](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/website/docs/user-guide/features/memory.md), [инициализация](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/agent_init.py#L1125-L1201), [проверка при загрузке](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/tools/memory_tool_store.py#L223-L258), [обновление промпта](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/system_prompt.py#L850-L868), [вызов при компактизации](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/conversation_compression.py#L2996-L3034), [изоляция фонового прохода](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/background_review.py#L1097-L1115).
+[49] Nous Research. Hermes Agent v0.23.6. [Релиз](https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6), [память](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/website/docs/user-guide/features/memory.md), [инициализация](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/agent_init.py#L1125-L1201), [проверка при загрузке](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/tools/memory_tool_store.py#L223-L258), [обновление промпта](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/system_prompt.py#L850-L868), [вызов при компактации](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/conversation_compression.py#L2996-L3034), [изоляция фонового прохода](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/background_review.py#L1097-L1115).
 
-[50] Nous Research. [Сессии](https://hermes-agent.nousresearch.com/docs/user-guide/sessions), [хранение](https://hermes-agent.nousresearch.com/docs/developer-guide/session-storage), [компактизация](https://hermes-agent.nousresearch.com/docs/developer-guide/context-compression-and-caching), [контекст проекта](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files), [профили](https://hermes-agent.nousresearch.com/docs/user-guide/profiles).
+[50] Nous Research. [Сессии](https://hermes-agent.nousresearch.com/docs/user-guide/sessions), [хранение](https://hermes-agent.nousresearch.com/docs/developer-guide/session-storage), [компактация](https://hermes-agent.nousresearch.com/docs/developer-guide/context-compression-and-caching), [контекст проекта](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files), [профили](https://hermes-agent.nousresearch.com/docs/user-guide/profiles).
 
 [51] Nous Research и Hindsight. [Провайдеры](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory-providers), [Honcho](https://hermes-agent.nousresearch.com/docs/user-guide/features/honcho), [интеграция Hindsight](https://hindsight.ai/oss/sdks/integrations/hermes), [интерфейс движка контекста](https://hermes-agent.nousresearch.com/docs/developer-guide/context-engine-plugin), [методы провайдера](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/memory_provider.py#L140-L163), [сборка текстового сообщения](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/turn_context.py#L115-L137) и [событие записи](https://github.com/NousResearch/hermes-agent/blob/v0.23.6/agent/memory_provider.py#L226-L234).
 
@@ -101,7 +101,7 @@
 
 [64] MemoryArena. [Статья](https://arxiv.org/abs/2602.16313), [код и задачи](https://github.com/ZexueHe/MemoryArena).
 
-[65] MemoryDojo. [Препринт](https://arxiv.org/abs/2611.09721).
+[65] Yang D. H. и др. MemoryDojo. 2026. [arXiv:2611.09721v1](https://arxiv.org/abs/2611.09721v1).
 
 [66] MINJA. [Статья NeurIPS](https://papers.neurips.cc/paper_files/paper/2025/file/42a97bbd9844d2bf68596730af80bcdf-Paper-Conference.pdf).
 
@@ -109,7 +109,7 @@
 
 [68] EverMemOS и EverOS. [Статья ACL](https://aclanthology.org/2026.acl-long.2125/), [каскадное удаление](https://github.com/EverMind-AI/EverOS/blob/bc271a37b61c3ebaa05feccce08479c35daac97c/src/everos/service/memory/_delete.py#L1-L25), [проверка источника при консолидации](https://github.com/EverMind-AI/EverOS/blob/bc271a37b61c3ebaa05feccce08479c35daac97c/src/everos/memory/strategies/trigger_profile_clustering.py#L74-L179).
 
-[69] MemOps. [Препринт](https://arxiv.org/abs/2607.12893), [код и данные](https://github.com/MemTensor/MemOps).
+[69] Hao X. и др. MemOps. 2026. [arXiv:2607.12893v1](https://arxiv.org/abs/2607.12893v1). Код и данные, коммит [312af65](https://github.com/MemTensor/MemOps/tree/312af65e2c7b6d1b70f062ffa8b4cde32aaf6f35).
 
 [70] OpenAI Agents SDK. [Цикл и лимит ходов](https://openai.github.io/openai-agents-python/running_agents/), [реализация раннера](https://github.com/openai/openai-agents-python/blob/892d4ae5a57f785f18c8ada1bfd930bdc0387a29/src/agents/run.py#L305-L327) и [проверка лимита](https://github.com/openai/openai-agents-python/blob/892d4ae5a57f785f18c8ada1bfd930bdc0387a29/src/agents/run.py#L1609-L1627).
 
@@ -310,13 +310,13 @@
 
 [138] Carnegie Mellon University 11-768. [Assignment 1: Build an Agent Harness](https://github.com/cmu-agents/assignment-1/blob/main/ASSIGNMENT.md).
 
-[139] [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657).
+[139] [HarnessTax: How Much Does the Harness Matter for Coding Agents?](https://arxiv.org/abs/2612.05657)
 
 [140] Debenedetti et al. [AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents](https://arxiv.org/abs/2406.13352).
 
 [141] Debenedetti et al. [Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813).
 
-[142] Princeton COS 597C. [AI Agents: программа и материалы семинара](https://princeton-nlp.github.io/ai-agents/).
+[142] Princeton COS 597C. [AI Agents. Программа и материалы семинара](https://princeton-nlp.github.io/ai-agents/), осень 2026. princeton-nlp.github.io/ai-agents/
 
 [143] LMSYS. [MT-Bench Human Judgments, оригинальная разметка, снимок f7d2896](https://huggingface.co/datasets/lmsys/mt_bench_human_judgments/tree/f7d2896d2cc5d80f8b55c2bbc722613555233c25). Лицензия CC BY 4.0.
 
@@ -355,19 +355,19 @@
 ## Роутинг и каскады моделей
 
 ::: refs
-[155] Chen L., Zaharia M., Zou J. [FrugalGPT](https://arxiv.org/abs/2305.05176). Последовательные вызовы моделей с проверкой результата и сравнением качества при заданных расходах.
+[155] Chen L., Zaharia M., Zou J. [FrugalGPT](https://arxiv.org/abs/2305.05176). 2023. arXiv:2305.05176. Последовательные вызовы моделей с проверкой результата при заданном бюджете.
 
-[156] Ong I. et al. [RouteLLM: Learning to Route LLMs from Preference Data](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html). Выбор модели до генерации по оценке запроса, обученной на сравнениях ответов.
+[156] Ong I. et al. [RouteLLM: Learning to Route LLMs from Preference Data](https://proceedings.iclr.cc/paper_files/paper/2025/hash/5503a7c69d48a2f86fc00b3dc09de686-Abstract-Conference.html). ICLR 2025. Препринт arXiv:2406.18665. Выбор модели до генерации по данным о предпочтениях.
 
-[157] Dekoninck J. et al. [A Unified Approach to Routing and Cascading for LLMs](https://arxiv.org/abs/2410.10347). Правила выбора следующей модели и зависимость результата от точности оценки качества.
+[157] Dekoninck J. et al. [A Unified Approach to Routing and Cascading for LLMs](https://arxiv.org/abs/2410.10347). arXiv:2410.10347 (2024). Как оценка качества влияет на выбор следующей модели.
 :::
 
 ## Как проверить исход обращения
 
 ::: refs
-[161] Intercom. [Fin AI Agent reporting](https://www.intercom.com/help/en/articles/7837533-fin-ai-agent-reporting). Что подтверждает покупатель и как отчёт трактует молчание.
+[161] Intercom. [Fin AI Agent reporting](https://www.intercom.com/help/en/articles/7837533-fin-ai-agent-reporting). www.intercom.com/help/en/articles/7837533-fin-ai-agent-reporting
 
-[162] Brynjolfsson E., Li D., Raymond L. [Generative AI at Work](https://academic.oup.com/qje/article/140/2/889/7990658). Поэтапное внедрение подсказок в поддержке и различия по опыту сотрудников.
+[162] Brynjolfsson E., Li D., Raymond L. [Generative AI at Work](https://academic.oup.com/qje/article/140/2/889/7990658). The Quarterly Journal of Economics, 2025, 140(2), 889–942. DOI 10.1093/qje/qjae044. Как меняется эффект подсказок с опытом сотрудника.
 
-[160] Anthropic. [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents). Как проверить конечное состояние после работы агента.
+[160] Anthropic. [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents). 2026. www.anthropic.com/research/demystifying-evals-for-ai-agents
 :::
