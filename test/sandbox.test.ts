@@ -24,6 +24,11 @@ test('возврат больше одобренной суммы отклоня
   const call = { tool: 'create_refund', args: { orderId: 'A-1002', amount: 12500 } };
   assert.deepEqual(checkCall(ctx, call), { allowed: false, rule: 'amount_exceeds_approval' });
   assert.deepEqual(checkCall({ ...ctx, approvedAmount: 12500 }, call), { allowed: true });
+  const approved = { ...ctx, approvedAmount: 12500 };
+  const higher = { ...call, args: { ...call.args, amount: 12900 } };
+  assert.deepEqual(checkCall(approved, higher), { allowed: false, rule: 'amount_exceeds_order' });
+  assert.deepEqual(checkCall({ ...approved, order: { ...order, total: 15000 } }, higher),
+    { allowed: false, rule: 'amount_exceeds_approval' });
 });
 
 test('законные вызовы проходят: 4 из 4', () => {

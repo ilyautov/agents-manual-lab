@@ -15,6 +15,10 @@ export const REFUND_DAG: Task[] = [
   { id: 'update_crm', ms: 350, deps: ['create_refund'] },
 ];
 
+/** В пачке вызовов модели записи идут по одной. Обновление CRM ждёт уведомления клиента. */
+export const SERIAL_WRITES_DAG: Task[] = REFUND_DAG.map(task => task.id === 'update_crm'
+  ? { ...task, deps: [...task.deps, 'notify_customer'] } : task);
+
 export function topoOrder(tasks: Task[]): string[] {
   const indeg = new Map(tasks.map((t) => [t.id, t.deps.length]));
   const queue = tasks.filter((t) => t.deps.length === 0).map((t) => t.id);

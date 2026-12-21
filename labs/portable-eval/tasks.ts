@@ -52,7 +52,12 @@ const cases = [
   },
 ] as const;
 
-export const tasks: readonly Task[] = cases.map(({ task }) => task);
+const reportInstruction = 'Сохраните в report.json один объект JSON со строковыми полями date, sourceId, revision, passage и quote. '
+  + 'Укажите в date дату события в формате ГГГГ-ММ-ДД. Остальные четыре поля скопируйте без изменений из одного фрагмента, подтверждающего дату.';
+
+export const tasks: readonly Task[] = cases.map(({ task }) => ({
+  ...task, instruction: `${task.instruction} ${reportInstruction}`,
+}));
 
 // Эталон доступен оценщику. Публикуемый артефакт задачи содержит только Task.
 export function referenceReport(taskId: string): Report {

@@ -20,6 +20,7 @@ test('время ответа 200 прогонов: p50 6,1 с, p95 16,9 с, с�
 
 test('первый ошибочный спан при недоступном платёжном шлюзе', () => {
   const r = scenarios().outage;
+  assert.deepEqual(r.spans.filter((s) => s.parentId === null).map((s) => s.name), ['agent.run']);
   const cause = rootCause(r.spans)!;
   assert.equal(cause.attrs.code, 'unavailable');
   assert.deepEqual(pathTo(r.spans, cause.id), ['agent.run', 'tool.create_refund', 'attempt']);
@@ -50,6 +51,9 @@ test('ранний таймаут после успешного повтора �
 
 test('диагностика отделяет восстановление, отказ реестра и пробел наблюдений', () => {
   const rows = diagnosisExamples();
+  const noSignal = rows.filter((row) => row.expectedSignal === null);
+  assert.equal(noSignal.length, 3);
+  assert.deepEqual(noSignal.filter((row) => !row.success).map((row) => row.id), ['unexplained-stop']);
   assert.deepEqual(rows.map(({ id, signal, repair }) => [id, signal, repair]), [
     ['clean', null, null],
     ['recovered', null, null],

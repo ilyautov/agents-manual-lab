@@ -40,6 +40,11 @@ test('circuit breaker: 180 вызовов к лежащему сервису п�
   const guarded = simulateOutage({ downMs: 60000, durationMs: 120000, attempts: 3, breaker: new CircuitBreaker(5, 10000) });
   assert.deepEqual([plain.toDeadService, plain.served], [180, 60]);
   assert.deepEqual([guarded.toDeadService, guarded.fastFails, guarded.served], [10, 60, 59]);
+  // Два запроса до первого ответа. В последовательной модели allow не резервирует пробу.
+  const breaker = new CircuitBreaker(5, 10000);
+  for (let i = 0; i < 5; i++) breaker.failure(0);
+  assert.equal(breaker.allow(9999), false);
+  assert.deepEqual([breaker.allow(10000), breaker.allow(10000)], [true, true]);
 });
 
 test('таймаут не означает, что возврата не было: слепой повтор даёт два возврата', () => {

@@ -146,7 +146,7 @@ export function buildNumbers() {
     wanted,
     limitedSteps: limited.workSteps,
     limitedReason: limited.stopped,
-    limitedCost: usd(limited.used.cost, 3),
+    limitedCost: usd(limited.used.cost, 3), // точность таблицы v1.6, полную сумму показывает demo:budget
     limits: { steps: DEFAULT_LIMITS.steps, tokens: int(DEFAULT_LIMITS.tokens), cost: usd(DEFAULT_LIMITS.cost), seconds: DEFAULT_LIMITS.ms / 1000 },
   };
 
@@ -336,7 +336,7 @@ export function buildNumbers() {
     fallbackB005: usd(costWithFallback(costB, b / n, 0.05), 3),
     widths: Object.fromEntries([20, 60, 100, 240, 500].map((m) => {
       const w = wilson(Math.round(0.75 * m), m);
-      // ширина как разность напечатанных (округлённых) границ, чтобы таблица сходилась на глаз
+      // Воспроизводим v1.6. В таблице вычитаются округлённые границы, в demo:eval округляется сама ширина.
       return [`n${m}`, { low: pct(w.low), high: pct(w.high), width: Math.round(w.high * 100) - Math.round(w.low * 100) }];
     })),
     w17Low: pct(wilson(17, 20).low), w17High: pct(wilson(17, 20).high),

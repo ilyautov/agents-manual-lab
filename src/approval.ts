@@ -28,6 +28,7 @@ export function refundNotice(orderId: string, reason: string, receipt: { id: str
   return `Вернуть нельзя по заказу ${orderId}. Причина: ${reason}.`;
 }
 
+/** Сверяем сумму с порогом и ценой заказа, учитываем частоту возвратов. Доставка показана в карточке отдельно. */
 export function approvalReasons(r: RefundRequest, threshold: number = POLICY.approvalThreshold): string[] {
   const reasons: string[] = [];
   if (r.amount > threshold) reasons.push(`сумма ${rub(r.amount)} выше порога ${rub(threshold)}`);

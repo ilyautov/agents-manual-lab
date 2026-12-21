@@ -18,7 +18,13 @@ test('лимит 0,20 $: агент делает 10 шагов, оставляе
   assert.equal(r.workSteps, 10);
   assert.equal(r.stopped, 'cost');
   assert.ok(r.withinLimit);
-  assert.equal(r.used.cost.toFixed(3), '0.178');
+  assert.equal(r.used.cost.toFixed(4), '0.1785');
+  assert.equal(r.used.tokens, 51900);
+  for (const tokens of [60000, 60050]) {
+    const trial = runUnderBudget({ ...DEFAULT_LIMITS, steps: 100, tokens, cost: 0.2 }, 30);
+    assert.equal(trial.stopped, tokens === 60000 ? 'tokens' : 'cost');
+    assert.deepEqual(trial.used, r.used);
+  }
 });
 
 test('без упора в лимит остановки нет', () => {

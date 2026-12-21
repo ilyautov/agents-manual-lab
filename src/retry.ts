@@ -85,6 +85,7 @@ export class CircuitBreaker {
     this.cooldownMs = cooldownMs;
   }
 
+  /** Вызовы в опыте последовательны. Для параллельных проб нужен отдельный лимит. */
   allow(now: number): boolean {
     if (this.state === 'open' && now - this.openedAt >= this.cooldownMs) this.state = 'half_open';
     return this.state !== 'open';

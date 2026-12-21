@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { auditBenchmark, grade, portableNumbers, replayRelease } from '../labs/portable-eval/run.ts';
+import { referenceReport } from '../labs/portable-eval/tasks.ts';
 
 test('эталон проходит оба оценщика, ложная дата отклоняется обоими', () => {
   const { oracle, wrongDate } = auditBenchmark();
@@ -22,11 +23,34 @@ test('оценщик отклоняет артефакт с отсутствую
   assert.equal(grade('atlas-audit-export', { date: 20250304 }, 'evidence'), 'invalid-report');
 });
 
-test('CLI считает повреждённый JSON отклонённым артефактом, ошибку доступа выделяет отдельно', () => {
+test('CLI выдаёт формат без ключа и различает зачёт, повреждённый JSON и ошибку доступа', () => {
   const dir = mkdtempSync(join(tmpdir(), 'atlas-report-'));
   const file = join(dir, 'report.json');
   const cli = fileURLToPath(new URL('../labs/portable-eval/run.ts', import.meta.url));
   try {
+    for (const id of ['atlas-audit-export', 'atlas-webhook-events']) {
+      const exported = spawnSync(process.execPath, [cli, '--task', id], { encoding: 'utf8' });
+      assert.equal(exported.status, 0);
+      const task = JSON.parse(exported.stdout);
+      assert.deepEqual(Object.keys(task).sort(), ['documents', 'id', 'instruction']);
+      assert.equal(task.id, id);
+      assert.match(task.instruction, /report\.json.*JSON.*строковыми полями/u);
+      assert.match(task.instruction, /ГГГГ-ММ-ДД/u);
+      assert.doesNotMatch(task.instruction, /\d{4}-\d{2}-\d{2}/u);
+      for (const doc of task.documents) {
+        assert.deepEqual(Object.keys(doc).sort(), ['passage', 'quote', 'revision', 'sourceId']);
+      }
+      const report = referenceReport(id);
+      for (const field of Object.keys(report)) assert.match(task.instruction, new RegExp(`\\b${field}\\b`));
+      assert.ok(task.documents.length > 1);
+      const passage = task.documents.find((doc: { quote: string }) => doc.quote === report.quote);
+      const submission = { ...passage, date: report.date };
+      assert.deepEqual(submission, report);
+      writeFileSync(file, JSON.stringify(submission));
+      const accepted = spawnSync(process.execPath, [cli, '--grade', id, file], { encoding: 'utf8' });
+      assert.equal(accepted.status, 0);
+      assert.equal(accepted.stdout.trim(), 'pass');
+    }
     writeFileSync(file, '{"date":');
     const reject = spawnSync(process.execPath, [cli, '--grade', 'atlas-audit-export', file], { encoding: 'utf8' });
     assert.equal(reject.status, 1);

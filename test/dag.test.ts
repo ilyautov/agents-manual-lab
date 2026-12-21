@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { interleavings, raceDemo, REFUND_DAG, runRace, schedule, topoOrder } from '../src/dag.ts';
+import { interleavings, raceDemo, REFUND_DAG, runRace, schedule, SERIAL_WRITES_DAG, topoOrder } from '../src/dag.ts';
 
 test('критический путь 2250 мс против 3550 мс последовательно', () => {
   const s = schedule(REFUND_DAG);
@@ -8,6 +8,9 @@ test('критический путь 2250 мс против 3550 мс посл�
   assert.equal(s.makespan, 2250);
   assert.deepEqual(s.criticalPath, ['read_order', 'fraud_check', 'create_refund', 'update_crm']);
   assert.equal(s.speedup.toFixed(2), '1.58');
+  const serial = schedule(SERIAL_WRITES_DAG);
+  assert.equal(serial.makespan, 2550);
+  assert.deepEqual(serial.criticalPath, ['read_order', 'fraud_check', 'create_refund', 'notify_customer', 'update_crm']);
 });
 
 test('цикл в графе обнаруживается', () => {

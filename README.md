@@ -2,7 +2,7 @@
 
 <a href="https://github.com/ilyautov/agents-manual-lab/releases/download/v1.6/Inzheneria_agentov.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Инженерия агентов"></a>
 
-**[Скачать книгу (PDF, 225 стр.)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.6/Inzheneria_agentov.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.6/02-Agents.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
+**[Скачать книгу (PDF, 225 стр.)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.6/Inzheneria_agentov.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r3/02-Agents.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.14)
 
 **Первое занятие на 15–20 минут.** Откройте «Выдать купон ещё раз?» сразу за обложкой PDF. Для занятия хватит бумаги и ручки. Можно также распаковать [всю трилогию](https://github.com/ilyautov/llm-manual-lab/releases/download/trilogy-2026.12.14/LLM-Goro.zip) и в её `START.html` выбрать «Первое занятие».
 
@@ -32,7 +32,7 @@
 
 ## С чего начать в редакции «Кадры Горо»
 
-**Чтение.** Возьмите PDF и полную лабораторию `agents-manual-lab.zip` этой редакции. Команды выполняются из папки с package.json на Node.js 24. Для первого опыта сравните `exact` и `negative` в отчёте по возврату. Во втором случае автор специально подставил письмо с отказом. Сверьте `checks.notifications`. Платёж и письмо учебные.
+**Чтение.** Распакуйте `agents-manual-lab.zip` из комплекта `02-Agents.zip`. Выполняйте команды из папки с `package.json` на Node.js 24. В отчёте `npm run refund:continue` сравните `exact.after.checks.notifications` и `negative.checks.notifications`. Во втором случае автор специально подставил письмо с отказом. Платёж и письмо учебные.
 
 **Самостоятельная защита Atlas.** Сначала `agents-start.zip` и START.md. Сохраните первую ведомость. Затем в отдельной папке откройте `agents-code.zip` и CODE.md. Обе роли заполняют LEDGER.md и OPEN.md. Инженер сдаёт `student.ts` и собственные проверки. Руководитель защищает письменный регламент без кода. Зафиксируйте первую версию и сверку открытых операций с коллегой. Только теперь открывайте полный комплект и разбор главы 24. Ведущий может собрать обе выдачи из этого репозитория командой `npm run shift:issue -- 73 class-73` в новую папку.
 
@@ -102,7 +102,15 @@ npm run demo:eval      # Уилсон, Макнемар, bootstrap, каппа, 
 
 `npm run live` запускает один случай с локальной Ollama, `npm run live:evaluate` сравнивает оба планировщика по каждому сценарию. В офлайн-командах модель не вызывается.
 
-Остальные демо: `demo:reliability`, `demo:tools`, `demo:planning`, `demo:budget`, `demo:approval`, `demo:dag`, `demo:trace`.
+В лаборатории от 21 декабря можно повторить три расчёта из книги с разными условиями.
+
+| Команда | Что сравнить |
+|---|---|
+| `npm run demo:budget` | Лимиты 60 000 и 60 050 токенов. При бюджете 0,20 доллара меняется причина остановки. В обоих случаях десять шагов и передача задачи стоят 0,1785 доллара. |
+| `npm run demo:dag` | Уведомление и обновление CRM могут идти одновременно или по очереди. Работа займёт 2250 или 2550 мс соответственно. |
+| `npm run demo:eval` | Для 75 успехов из 100 ширина интервала Уилсона равна 16,76 п. п. В [таблице v1.6](labs/eval-methods/README.md) вычитались округлённые границы, поэтому там 16 п. п. Округление самой ширины даёт 17 п. п. |
+
+Другие опыты запускаются командами `demo:reliability`, `demo:tools`, `demo:planning`, `demo:approval`, `demo:trace` через `npm run`.
 
 [Практикум «Инцидент при восстановлении возврата»](labs/refund-replay/README.md). Разберите трассу, исправьте запуск и проверьте результат на другом сбое. Около 30 минут.
 

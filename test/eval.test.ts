@@ -7,9 +7,11 @@ import {
 import { methodNumbers, repeatedExample } from '../labs/eval-methods/examples.ts';
 import { judgeReport, ratingForm, type Rating } from '../labs/eval-methods/judge.ts';
 
-test('Уилсон: 45 из 60 даёт 63–84%, 15 из 20 даёт 53–89%', () => {
+test('Уилсон: A и B на 60 задачах и отдельный пример с 15 успехами из 20', () => {
   const a = wilson(45, 60);
   assert.deepEqual([Math.round(a.low * 100), Math.round(a.high * 100)], [63, 84]);
+  const b = wilson(53, 60);
+  assert.deepEqual([Math.round(b.low * 100), Math.round(b.high * 100)], [78, 94]);
   const s = wilson(15, 20);
   assert.deepEqual([Math.round(s.low * 100), Math.round(s.high * 100)], [53, 89]);
 });
@@ -75,10 +77,10 @@ test('8 прогонов на задачу: успех 0,82 в среднем, �
   assert.equal(m.passHat.toFixed(2), '0.49');
 });
 
-test('ширина интервала при доле 75%: 240 задач вдвое уже, чем 60', () => {
+test('ширину интервала Уилсона для доли 75% округляем после вычитания', () => {
   const width = (n: number) => { const w = wilson(Math.round(0.75 * n), n); return w.high - w.low; };
-  assert.equal(Math.round(width(60) * 100), 21);
-  assert.equal(Math.round(width(240) * 100), 11);
+  assert.deepEqual([20, 60, 100, 240, 500].map(n => Math.round(width(n) * 100)), [36, 21, 17, 11, 8]);
+  assert.equal((width(100) * 100).toFixed(2), '16.76');
   assert.ok(width(500) < width(240));
 });
 

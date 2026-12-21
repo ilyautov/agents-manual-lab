@@ -105,6 +105,16 @@ test('сохранённые прогоны различают устранен�
   assert.equal(counts.all.futureCitations, 5);
   assert.equal(counts.cutoff.futureCitations, 0);
   assert.equal(counts.cutoff.falseConfirmations, counts.all.falseConfirmations);
+  for (const mode of MODES) {
+    const rows = counts.byExpectation.positive[mode];
+    assert.equal(rows.positiveMisses, 7);
+    assert.equal(rows.invalid, 0);
+    assert.equal(rows.total - rows.confirmations, 6);
+    assert.equal(rows.confirmations - rows.correctConfirmations, 1);
+    assert.equal(counts.qwen[mode].positiveMisses, 6);
+    assert.equal(counts.qwen[mode].confirmations, 0);
+    assert.equal(counts.gemma[mode].positiveMisses, 1);
+  }
   assert.equal(counts.attestation.passed, counts.cases);
   assert.equal(counts.paired.onlyAll, 0);
   assert.equal(counts.paired.onlyCutoff, 0);

@@ -1,6 +1,9 @@
 import { runUnderBudget, taskCost } from './budget.ts';
 for (const n of [4, 8, 12, 20]) {
   const c = taskCost(n);
-  console.log(`${String(n).padStart(2)} шагов: ${c.input + c.output} токенов, ${c.cost.toFixed(3)} $`);
+  console.log(`Шаги: ${String(n).padStart(2)}. ${c.input + c.output} токенов, ${c.cost.toFixed(4).replace('.', ',')} $`);
 }
-console.log('лимит 0,20 $:', runUnderBudget({ steps: 100, tokens: 1e9, cost: 0.2, ms: 1e9 }, 30));
+for (const tokens of [1e9, 60000, 60050]) {
+  const run = runUnderBudget({ steps: 100, tokens, cost: 0.2, ms: 1e9 }, 30);
+  console.log(`Лимиты 0,20 $ и ${tokens} токенов`, run);
+}
