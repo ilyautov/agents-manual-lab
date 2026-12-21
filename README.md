@@ -1,5 +1,7 @@
 # Инженерия агентов
 
+**Локальная редакция 8 от 22 декабря 2026 года.** Для [PDF этой ветки](book/Inzheneria_agentov.pdf) используйте приложение `02-Agents.zip` с меткой `agents-2026.12.22-r8` из папки с книгой. Ниже приведены ссылки на опубликованную седьмую редакцию и её приложение.
+
 <a href="https://github.com/ilyautov/agents-manual-lab/releases/download/v1.7/Inzheneria_agentov.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Инженерия агентов"></a>
 
 **[Скачать книгу (PDF, 226 стр.)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.7/Inzheneria_agentov.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r4/02-Agents.zip) · [Три книги и общая выпускная работа](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7)

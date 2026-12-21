@@ -1,5 +1,7 @@
 # Agent Engineering (in Russian)
 
+**Local edition 8, December 22, 2026.** For [this branch’s PDF](book/Inzheneria_agentov.pdf), use the accompanying `02-Agents.zip` marked `agents-2026.12.22-r8`. The public links below refer to edition 7 and its companion files.
+
 <a href="https://github.com/ilyautov/agents-manual-lab/releases/download/v1.7/Inzheneria_agentov.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Инженерия агентов"></a>
 
 **[Book in Russian (PDF, 226 pages)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.7/Inzheneria_agentov.pdf)** · [Lab (ZIP)](https://github.com/ilyautov/llm-manual-lab/releases/download/labs-2026.12.21-r4/02-Agents.zip) · [All three books and the joint project](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r7)

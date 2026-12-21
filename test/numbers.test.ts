@@ -10,6 +10,11 @@ test('форматирование по-русски', () => {
 
 test('ключевые числа книги', () => {
   const n = buildNumbers();
+  assert.equal(n.agent.outageNoLimit.refundAttempts, 32);
+  assert.equal(n.releaseFeedback.hintedReads, 6);
+  assert.deepEqual([n.eval.gatewayP, n.eval.gatewayAll], ['0,6', '13%']);
+  assert.deepEqual(n.releaseSeeds, {first:17, second:31});
+  assert.equal(n.polka.labeled, 5);
   assert.equal(n.rel.p95n20, '0,36');
   assert.equal(n.rel.p99n20, '0,82');
   assert.equal(n.journal.scenarios, 120);

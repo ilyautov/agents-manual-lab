@@ -19,7 +19,7 @@ import { RACE, REFUND_DAG, raceDemo, schedule } from '../src/dag.ts';
 import { percentile, rootCause, pathTo, sampleLatencies } from '../src/trace.ts';
 import {
   bootstrapDiff, byCategory, cohenKappa, costPerSuccess, costWithFallback, ece, mcnemarExact, ngramOverlap,
-  overconfidentAgent, pairedDataset, pairedTable, passMetrics, regressions, repeatedTrials, wilson,
+  TRIAL_P, overconfidentAgent, pairedDataset, pairedTable, passMetrics, regressions, repeatedTrials, wilson,
 } from '../src/eval.ts';
 import { APPROVAL_WAIT_MS, DEFAULT_LIMITS, runAgent, scenarios } from '../src/agent.ts';
 import { BAD_PLAN, GOOD_PLAN, RULES, validatePlan } from '../src/planning.ts';
@@ -29,6 +29,7 @@ import { shiftNumbers } from '../labs/shift/run.ts';
 import { continuationNumbers } from '../labs/refund-pilot/continuation.ts';
 import { rankingNumbers } from '../labs/eval-methods/ranking.ts';
 import { generationNumbers } from '../labs/generations/run.ts';
+import { SEEDS } from '../labs/release-engineer/live.ts';
 import { polkaNumbers } from '../labs/polka/numbers.ts';
 import { portableNumbers } from '../labs/portable-eval/run.ts';
 import { researchNumbers } from '../labs/research-agent/run.ts';
@@ -269,6 +270,8 @@ export function buildNumbers() {
   const all = { ...sc, falseFinish: runAgent(TICKETS.small, { falseFinish: true }) };
   const agent = Object.fromEntries(Object.entries(all).map(([k, r]) => [k, {
     state: r.state, steps: r.steps, toolCalls: r.toolCalls, refunds: r.refunds, refunded: rub(r.refunded),
+    refundAttempts: r.spans.filter(s => s.name === 'attempt' &&
+      r.spans.some(p => p.id === s.parentId && p.name === 'tool.create_refund')).length,
     messages: r.messages, blocked: r.blocked.length, approvals: r.approvals, vetoes: r.vetoes, cost: usd(r.cost, 3),
     agentSec: sec(r.agentMs), spans: r.spans.length,
   }]));
@@ -306,7 +309,8 @@ export function buildNumbers() {
   const costA = 0.12;
   const costB = 0.18;
   const reg = regressions(rows);
-  const trialM = passMetrics(repeatedTrials(8, 1), 8, 4);
+  const trialK = 4;
+  const trialM = passMetrics(repeatedTrials(8, 1), 8, trialK);
   const cats = byCategory(rows);
   const leakedTask = 'Клиент просит вернуть 3990 рублей за одну из двух подушек, заказ доставлен шесть дней назад, оформите частичный возврат и уведомите клиента';
   const forumPost = 'на форуме выложили задачу клиент просит вернуть 3990 рублей за одну из двух подушек заказ доставлен шесть дней назад оформите частичный возврат и уведомите клиента ответ create_refund 3990';
@@ -353,7 +357,9 @@ export function buildNumbers() {
     overlapLeaked: pct(ngramOverlap(leakedTask, forumPost, 8)),
     overlapFresh: pct(ngramOverlap(freshTask, forumPost, 8)),
     trials: 8,
-    trialK: 4,
+    trialK,
+    gatewayP: fmt(TRIAL_P.payment_timeout, 1),
+    gatewayAll: pct(TRIAL_P.payment_timeout ** trialK),
     pass1: fmt(trialM.pass1, 2),
     passAt4: fmt(trialM.passAt, 3),
     passHat4: fmt(trialM.passHat, 2),
@@ -391,8 +397,11 @@ export function buildNumbers() {
   };
   const humanQwen = observedMtBench('qwen');
   const humanGemma = observedMtBench('gemma');
+  const polka = polkaNumbers();
   return {
-    ranking: rankingNumbers(), polka: polkaNumbers(), shift: shiftNumbers(), relay: relayNumbers(), continuation: continuationNumbers(), generations: generationNumbers(),
+    releaseSeeds: { first: SEEDS[0], second: SEEDS[1] },
+    polka: { ...polka, labeled: polka.common - polka.unknown },
+    ranking: rankingNumbers(), shift: shiftNumbers(), relay: relayNumbers(), continuation: continuationNumbers(), generations: generationNumbers(),
     lessons: { shared: pct(0.95), independent: pct(0.95 ** 20), disjoint: pct(0), accepted: 95 + (5 - 4),
       four: fmt(100 * 0.95 ** 4, 2), trueAmount: rub(makeWorld().orders.get(TICKETS.small.orderId)!.total), wrongAmount: rub(makeWorld().orders.get(TICKETS.small.orderId)!.total + 1) },
     mix: Object.fromEntries(matchedMix().map((r,i) => [i === 0 ? 'usual' : 'help', {
@@ -418,6 +427,8 @@ export function buildNumbers() {
       repeatedRead: searchPilot.rows.flatMap((row) => row.trace).filter((step) => step.feedback === 'document-already-read').length,
     },
     releaseFeedback: { perVariant: bare.count, barePass: bare.passed, hintedPass: hinted.passed,
+      hintedReads: feedbackObserved.runs.filter(r => r.variant === 'allowed-values' &&
+        r.pass && r.trace.at(-1)?.result === 'read').length,
       bareBadReads: bare.badReads, hintedBadReads: hinted.badReads },
     rel, machine, tools, planning, budget, retry, journal, approval, sandbox, dag, agent, trace, eval: evalN, coding,
     portable: portableNumbers(), research: researchNumbers(), improve: improvementNumbers(),
