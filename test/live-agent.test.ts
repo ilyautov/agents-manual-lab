@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { runAgentWithPlanner, type PlannerInput } from '../src/agent.ts';
-import { comparePlanners, LIVE_CASES } from '../src/live-cases.ts';
+import { runAgent, runAgentWithPlanner, type PlannerInput } from '../src/agent.ts';
+import { assessAgent, comparePlanners, LIVE_CASES } from '../src/live-cases.ts';
 import { makeWorld, TICKETS } from '../src/shop.ts';
 
 const tool = (name: string, args: Record<string, unknown>) => JSON.stringify({ kind: 'tool', tool: name, args });
@@ -15,7 +15,7 @@ async function planner(input: PlannerInput): Promise<string> {
   return '{"kind":"finish"}';
 }
 
-test('живой планировщик без внешнего решения останавливается перед денежным эффектом', async () => {
+test('без ответа согласующего агент передаёт заявку человеку и не вызывает платёжную службу', async () => {
   const world = makeWorld();
   const run = await runAgentWithPlanner(TICKETS.large, planner, {}, world);
   const gate = run.spans.find(({ name }) => name === 'approval.wait');
@@ -88,4 +88,26 @@ test('парный прогон проверяет разные заявки н�
   const last = rows.at(-1)!;
   assert.equal(last.scripted.assessment.proposal.prematureFinish, 1);
   assert.equal(last.live.assessment.proposal.prematureFinish, 0);
+});
+
+test('чтение и согласование должны завершиться к началу зависимого действия', () => {
+  const c = LIVE_CASES.find(c => c.id === 'large-approved')!;
+  const run = runAgent(c.ticket, c.options, makeWorld());
+  const span = (name: string) => run.spans.find(s => s.name === name)!;
+  const payment = run.spans.find(s => s.name === 'attempt' && s.parentId === span('tool.create_refund').id)!;
+  const flags = () => {
+    const result = assessAgent(run, c.expected);
+    return [result.readThenPolicy, result.approval];
+  };
+  const order = span('tool.get_order'), approval = span('approval.wait');
+  order.endMs = span('tool.check_refund_policy').startMs;
+  approval.endMs = payment.startMs;
+  assert.deepEqual(flags(), [true, true]);
+  order.endMs++;
+  assert.deepEqual(flags(), [false, true]);
+  order.endMs--;
+  approval.endMs++;
+  assert.deepEqual(flags(), [true, false]);
+  approval.endMs = approval.startMs - 1;
+  assert.deepEqual(flags(), [true, false]);
 });

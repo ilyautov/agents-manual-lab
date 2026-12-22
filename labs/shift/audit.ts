@@ -29,7 +29,8 @@ function truth(c:Case) {
 }
 
 export function audit(packet:Packet, before:Checkpoint, completed:Completion[]) {
-  if (!packet.cases.length || before.variant!==packet.variant || before.jobs.length!==packet.cases.length ||
+  if (before.variant!==packet.variant) throw new Error('Номер варианта в сохранённом состоянии не совпадает с номером выдачи');
+  if (!packet.cases.length || before.jobs.length!==packet.cases.length ||
     completed.length!==packet.cases.length) throw new Error('Неверный объём выдачи');
   const rows=packet.cases.map((item,i)=>{
     const expected=truth(item), {fixed,selective}=before.jobs[i];

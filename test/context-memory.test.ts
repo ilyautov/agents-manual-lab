@@ -139,3 +139,14 @@ test('сравнение и отдельный процесс показываю
   assert.equal(restart.checks.unchanged.outcome, 'ready');
   assert.equal(restart.checks.updated.outcome, 'needs_approval');
 });
+
+test('пустой ключ платежа блокирует восстановление до чтения источников', () => {
+  for (const paymentKey of ['', '  ', '\t']) {
+    const { sources, reads } = makeSources({ payment: 'pending' });
+    const result = resumeRefund(SCOPE, { ...CHECKPOINT, paymentKey }, sources);
+    assert.equal(result.outcome, 'reconcile_payment');
+    assert.deepEqual(reads, []);
+  }
+  const { sources } = makeSources({ payment: 'pending' });
+  assert.equal(resumeRefund(SCOPE, { ...CHECKPOINT, paymentKey: undefined }, sources).outcome, 'ready');
+});

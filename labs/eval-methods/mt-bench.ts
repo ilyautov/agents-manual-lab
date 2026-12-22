@@ -26,6 +26,7 @@ type Choice = 'a' | 'b' | 'tie';
 type Ballot = { judge: string; winner: Choice };
 type Pair = {
   questionId: number;
+  turn: number;
   models: [string, string];
   question: string;
   answers: [string, string];

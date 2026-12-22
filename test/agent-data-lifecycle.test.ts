@@ -116,7 +116,7 @@ test('повторы отклоняются после удаления, выб�
   });
 });
 
-test('утраченному или отставшему реестру закрыт доступ при чтении и восстановлении', (t) => {
+test('без актуального реестра удалений нельзя читать данные, искать их по индексу или восстанавливать копию', (t) => {
   const { store, ledger, directory } = fixture(t);
   store.remember(target, raw, true);
   const backup = store.backup(join(directory, 'before.sqlite'), 0, 5);

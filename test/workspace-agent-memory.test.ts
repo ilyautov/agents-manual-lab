@@ -19,14 +19,14 @@ const candidate = {
   source: 'run:review-notes#17',
 } as const;
 
-test('сохранённая запись видна после перезапуска с источником и версией', (t) => {
+test('после повторного открытия хранилища у записи сохраняются источник и версия', (t) => {
   const { path, store } = fixture(t);
   const entry = store.put(candidate.scope, candidate.key, candidate.text, candidate.source);
   assert.deepEqual(entry, { ...candidate, revision: 1 });
   assert.deepEqual(new MemoryStore(path).list(), [entry]);
 });
 
-test('черновик ничего не записывает до применения и переживает перезапуск', (t) => {
+test('подготовка не меняет список записей, а черновик можно применить после сериализации и повторного открытия хранилища', (t) => {
   const { path, store } = fixture(t);
   const draft = store.prepare([candidate]);
   assert.deepEqual(store.list(), []);

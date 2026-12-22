@@ -29,3 +29,8 @@ test('последовательные записи гонки не дают: в
   assert.equal(serial.length, 2);
   for (const o of serial) assert.equal(runRace(o, false).overpaid, 0);
 });
+
+test('если задачи нет в списке, диагностика называет обе стороны зависимости', () => {
+  assert.throws(() => topoOrder([{ id: 'a', ms: 1, deps: ['b'] }]),
+    /Задача a зависит от b, но задачи b нет в списке/u);
+});

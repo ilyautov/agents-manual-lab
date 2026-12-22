@@ -93,7 +93,9 @@ test('границы чтения, размер выдачи и вариант �
   assert.throws(()=>open(packet(11),{...ref,decide:t=>({read:t.index[0].id})}));
   const p=packet(77),s=open(p,ref);
   assert.throws(()=>resume(packet(78),s,ref));
-  assert.throws(()=>audit(p,s,[]));
+  const end=resume(p,s,ref);
+  assert.throws(()=>audit(p,{...s,variant:78},end),/Номер варианта в сохранённом состоянии не совпадает с номером выдачи/u);
+  assert.throws(()=>audit(p,s,end.slice(1)),/Неверный объём выдачи/u);
 });
 test('передача через файл в другой процесс и отказ при подмене исходной выдачи',()=>{
   const dir=mkdtempSync(join(tmpdir(),'shift-test-'));

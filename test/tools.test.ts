@@ -8,6 +8,7 @@ const refund = SPECS.find((s) => s.name === 'create_refund')!;
 test('валидация до вызова находит три ошибки и называет поле', () => {
   const errors = validateArgs(refund, { orderId: 'A1004', amount: -500, card: '2200' });
   assert.equal(errors.length, 3);
+  assert.ok(errors.some((e) => e.startsWith('orderId: не подходит под формат')));
   assert.ok(errors.some((e) => e.startsWith('card: лишнее поле')));
   assert.ok(errors.some((e) => e.startsWith('amount: ожидается от 1')));
   assert.deepEqual(validateArgs(refund, { orderId: 'A-1004', amount: 2490 }), []);

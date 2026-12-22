@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { selectiveJudgeNumbers, stablePreference } from '../labs/eval-methods/selective-judge.ts';
 
-test('отказ судьи отличается от ничьей и требует двух сопоставимых решений', () => {
+test('два одинаковых выбора дают решение, включая ничью, а расхождение или пустой список дают отказ', () => {
   const pair = { questionId: 1, human: 'a' as const };
+  assert.equal(stablePreference({ ...pair, ordered: ['a', 'a'] }), 'a');
   assert.equal(stablePreference({ ...pair, ordered: ['a', 'b'] }), null);
   assert.equal(stablePreference({ ...pair, ordered: ['tie', 'tie'] }), 'tie');
   assert.equal(stablePreference({ ...pair, ordered: [] }), null);

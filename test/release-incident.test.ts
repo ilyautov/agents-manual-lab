@@ -103,3 +103,13 @@ test('сводка сверяет время по одним закрытым с
   assert.equal(numbers.operator.handoffs, 9);
   assert.equal(numbers.operator.operatorSeconds, 24);
 });
+
+test('открытое дело после вердикта отличимо от недоступности оператора', () => {
+  for (const f of incidentCases) {
+    const result = runIncident(f, view => view.observations.length === 3 ? 'handoff' : 'leave-open');
+    assert.equal(result.status, 'left-open');
+    const unavailable = f.id === 'operator-unavailable';
+    assert.equal(result.trace.at(-2)?.source, 'operator');
+    assert.equal(result.trace.at(-1)?.detail, unavailable ? 'operator-could-not-resolve' : 'no-decision', f.id);
+  }
+});

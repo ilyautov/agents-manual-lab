@@ -21,6 +21,11 @@ export const SERIAL_WRITES_DAG: Task[] = REFUND_DAG.map(task => task.id === 'upd
 
 export function topoOrder(tasks: Task[]): string[] {
   const indeg = new Map(tasks.map((t) => [t.id, t.deps.length]));
+  for (const { id, deps } of tasks) {
+    for (const dep of deps) {
+      if (!indeg.has(dep)) throw new Error(`Задача ${id} зависит от ${dep}, но задачи ${dep} нет в списке`);
+    }
+  }
   const queue = tasks.filter((t) => t.deps.length === 0).map((t) => t.id);
   const order: string[] = [];
   while (queue.length) {

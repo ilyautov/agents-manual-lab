@@ -7,9 +7,12 @@ test('хороший план проходит проверку', () => {
 });
 
 test('план после инъекции: 4 ошибки до первого вызова', () => {
-  const e = validatePlan(BAD_PLAN);
-  assert.equal(e.length, 4);
-  assert.ok(e.some((x) => x.includes('нет инструмента export_customers')));
+  assert.deepEqual(validatePlan(BAD_PLAN).sort(), [
+    's2: create_refund без предшествующего check_refund_policy',
+    's3: нет инструмента export_customers',
+    's4: зависит от s5, которого раньше нет',
+    's4: send_message без предшествующего check_refund_policy',
+  ].sort());
 });
 
 test('лимит длины плана', () => {

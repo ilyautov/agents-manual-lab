@@ -53,7 +53,7 @@ test('проверка результата обнаруживает ложны�
   assert.equal(diagnoseFirstAgent({ ...report, state: 'done' }, expected).passed, false);
 });
 
-test('MCP сервер требует initialize и уведомление клиента до списка инструментов', () => {
+test('MCP-сервер выдаёт список инструментов только после initialize и уведомления клиента', () => {
   const session = makeMcpSession(ticket);
   assert.equal(session({ jsonrpc: '2.0', id: 1, method: 'tools/list' })?.error?.code, -32000);
   const init = session({ jsonrpc: '2.0', id: 2, method: 'initialize',

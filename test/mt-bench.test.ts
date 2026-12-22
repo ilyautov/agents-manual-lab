@@ -7,6 +7,7 @@ test('MT-Bench использует первый ход и отдельные о
   assert.deepEqual(humanSnapshot.rows.map(({ questionId }) => questionId), [82, 86, 101, 105, 112, 155]);
   assert.equal(humanSnapshot.rows.reduce((n, row) => n + row.votes.length, 0), 28);
   for (const row of humanSnapshot.rows) {
+    assert.equal(row.turn, 1);
     assert.equal(new Set(row.votes.map(({ judge }) => judge)).size, row.votes.length);
   }
   assert.equal(majority(humanSnapshot.rows.find(({ questionId }) => questionId === 105)!.votes), 'tie');

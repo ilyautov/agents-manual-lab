@@ -15,7 +15,9 @@ test('возврат 12 500 ₽ выше порога требует одобр�
   const small = { ...req, amount: 1990 };
   assert.deepEqual(approvalReasons(small), []);
   assert.deepEqual(approvalReasons({ ...small, deliveredDaysAgo: -1 }), []);
-  assert.deepEqual(approvalReasons({ ...small, refundsLast30d: 3 }), ['3 возврата за 30 дней']);
+  for (const refundsLast30d of [3, 5, 21]) {
+    assert.deepEqual(approvalReasons({ ...small, refundsLast30d }), [`возвратов за 30 дней: ${refundsLast30d}`]);
+  }
   assert.deepEqual(approvalReasons({ ...small, orderTotal: 1500 }), ['сумма больше стоимости заказа']);
   assert.deepEqual(approvalReasons({ ...small, amount: 5000, refundsLast30d: 2 }), []);
 });

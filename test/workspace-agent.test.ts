@@ -263,3 +263,15 @@ test('tick без допуска оставляет проверку в очер
   assert.equal(call('jobs')[0].status, 'scheduled');
   assert.equal(call('tick', '--allow-commands').changed[0].status, 'succeeded');
 });
+
+test('подготовка патча различает повтор исходного текста и неоднозначный поиск', async t => {
+  const root = fixture(t);
+  const { Workspace } = await loadWorkspace();
+  const workspace = new Workspace(root);
+  t.after(() => workspace.close());
+  assert.throws(() => workspace.prepare({ ...patch, replacement: patch.old }), /Новый текст совпадает с исходным/u);
+  writeFileSync(join(root, patch.path), before + before);
+  for (const old of [patch.old, '', 'missing']) {
+    assert.throws(() => workspace.prepare({ ...patch, old }), /непустой фрагмент, который встречается в файле ровно один раз/u);
+  }
+});

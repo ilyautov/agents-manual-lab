@@ -43,3 +43,12 @@ test('guard не даёт завершить задачу, пока клиент
   notified = true;
   assert.equal(m.send('goal_met'), 'done');
 });
+
+test('пустая строка означает отказ без пояснения и сохраняет состояние и историю', () => {
+  const m = new Machine({ goal_met: () => '' });
+  m.send('start');
+  assert.throws(() => m.send('goal_met'),
+    (e) => e instanceof GuardVeto && e.event === 'goal_met' && e.reason === 'причина не указана');
+  assert.equal(m.state, 'planning');
+  assert.deepEqual(m.history, [{ from: 'idle', event: 'start', to: 'planning' }]);
+});

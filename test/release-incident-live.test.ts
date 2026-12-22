@@ -31,14 +31,20 @@ test('недоступное завершение и недопустимый о
   assert.deepEqual(decisionFor(publicView, '{"action":"registry"}'), { action: 'registry' });
 });
 
-test('реальный отчёт воспроизводится из сырых ответов и отклоняет подменённый вход', () => {
+test('воспроизведение отчёта проверяет хеш входа, формат ответа, измерения и полноту шагов', () => {
   const saved = readFileSync(new URL('../docs/experiments/release-incident-gemma.json', import.meta.url), 'utf8');
   const rows = replayIncidentReport(saved);
   assert.ok(rows.length > 0);
   assert.ok(rows.every(({ turns }) => turns.length > 0));
   const altered = JSON.parse(saved);
   altered.rows[0].turns[0].inputDigest = '0'.repeat(64);
-  assert.throws(() => replayIncidentReport(JSON.stringify(altered)), /Подменён вход/u);
+  assert.throws(() => replayIncidentReport(JSON.stringify(altered)), /Не совпадает хеш входа модели/u);
+  const invalidResponse = JSON.parse(saved);
+  invalidResponse.rows[0].turns[0].raw = null;
+  assert.throws(() => replayIncidentReport(JSON.stringify(invalidResponse)), /Неверный формат ответа/u);
+  const invalidCount = JSON.parse(saved);
+  invalidCount.rows[0].turns[0].inputTokens = 0;
+  assert.throws(() => replayIncidentReport(JSON.stringify(invalidCount)), /Неверные измерения/u);
   const truncated = JSON.parse(saved);
   truncated.rows[0].turns.pop();
   assert.throws(() => replayIncidentReport(JSON.stringify(truncated)), /Недостающий шаг/u);

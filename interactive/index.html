@@ -51,7 +51,8 @@
       <label><input type="checkbox" id="fRefund"> возврат создан</label>
       <label><input type="checkbox" id="fNotified"> клиент уведомлён</label>
     </div>
-    <div class="note">Повторяет guard из <code>agent.ts</code>: если возврат положен, но не создан, или клиент не уведомлён, переход в <code>done</code> отклоняется, а причина уходит модели как наблюдение.</div>
+    <p id="decision" aria-live="polite">Решение человека пока не получено.</p>
+    <div class="note">Чтобы завершить задачу, уведомите клиента. Если возврат положен, его нужно оформить. После отказа человека (<code>rejected</code>) достаточно уведомления. Причину отклонения <code>goal_met</code> тренажёр покажет в журнале.</div>
   </div>
 
   <div class="card">
@@ -79,17 +80,20 @@ const TRANSITIONS = {
 };
 const TERMINAL = (s) => Object.keys(TRANSITIONS[s]).length === 0;
 let state = 'idle';
+let decision = null;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 
 function guardReason() {
   const eligible = $('fEligible').checked, refund = $('fRefund').checked, notified = $('fNotified').checked;
-  if (eligible && !refund) return 'возврат положен, но не создан';
+  if (eligible && !refund && decision !== 'rejected') return 'возврат положен, но не создан';
   if (!notified) return 'клиент не уведомлён';
   return null;
 }
 
 function render() {
+  $('decision').textContent = decision === 'rejected' ? 'Человек отклонил возврат.'
+    : decision === 'approved' ? 'Человек одобрил возврат.' : 'Решение человека пока не получено.';
   $('states').innerHTML = STATES.map((s) =>
     `<span class="state${s === state ? ' current' : ''}${TERMINAL(s) ? ' terminal' : ''}" data-s="${s}">${s}</span>`).join('') +
     ` <button class="event" id="reset2">сброс</button>`;
@@ -110,11 +114,19 @@ function send(event) {
     if (reason) { log(`guard goal_met: ${reason}. Переход отклонён, автомат остаётся в ${state}`, 'veto'); return; }
   }
   log(`${state} --${event}--> ${to}`, 'ok');
+  if (event === 'need_approval') decision = null;
+  if (event === 'approved' || event === 'rejected') decision = event;
   state = to;
   render();
 }
 
-function reset() { state = 'idle'; log('сброс: автомат в состоянии idle', 'ok'); render(); }
+function reset() {
+  state = 'idle';
+  decision = null;
+  for (const field of ['fEligible', 'fRefund', 'fNotified']) $(field).checked = false;
+  log('сброс: автомат в состоянии idle', 'ok');
+  render();
+}
 function log(text, cls) {
   const el = $('log');
   el.innerHTML = `<span class="${cls}">${esc(text)}</span>\n` + el.innerHTML;

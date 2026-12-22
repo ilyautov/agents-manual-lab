@@ -12,7 +12,7 @@
 
 Анне вернули 1 990 ₽ за наушники и прислали отказ. В журнале стоит `done`. Какую проверку пропустила программа? В лаборатории запустите `npm run refund:continue` и сопоставьте письмо с квитанцией. В выпускной работе читатель отвечает за смену редакции Atlas. Инженер сдаёт программу на TypeScript, руководитель защищает решение о выпуске и передаёт дела следующему сотруднику. Вторая книга серии «LLM на практике» после «Теории LLM и практики AI-лаборатории».
 
-[![Тесты](https://img.shields.io/badge/тесты-299-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.21-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![Тесты](https://img.shields.io/badge/тесты-310-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.21-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
 [Релизы](../../releases/latest) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](../../issues/new/choose) · [Интерактивный автомат](interactive/index.html) · [Рабочие бланки](templates/README.md)
 
@@ -75,7 +75,7 @@
 Для офлайн-лаборатории нужен Node.js 24 с нативным запуском TypeScript. Она работает без сети и внешних пакетов. В опытах со случайностью задано начальное значение генератора, поэтому результаты можно повторить.
 
 ```bash
-npm test               # 299 тестов для лаборатории и книги
+npm test               # 310 тестов для лаборатории и книги
 npm run eval:ranking    # первое место, расхождения и тест Макнемара
 npm run refund:continue # проверить письмо клиенту после повторной подачи заявки
 npm run polka:shifts   # сравнить расходы и ручную очередь двух смен

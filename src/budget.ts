@@ -43,6 +43,13 @@ export class BudgetTracker {
   readonly limits: Limits;
   readonly reserve: Usage;
   readonly prices: Prices;
+  // При целых учебных тарифах числитель стоимости даёт целые микродоллары.
+  private spentMicro = 0;
+
+  private micro(u: Usage): number {
+    return u.input * this.prices.inputPerM + u.output * this.prices.outputPerM;
+  }
+
   used = { steps: 0, tokens: 0, cost: 0, ms: 0 };
 
   constructor(limits: Limits, reserve: Usage, prices: Prices = PRICES) {
@@ -57,7 +64,7 @@ export class BudgetTracker {
     const after = {
       steps: this.used.steps + 2,
       tokens: this.used.tokens + u.input + u.output + r.input + r.output,
-      cost: this.used.cost + usageCost(u, this.prices) + usageCost(r, this.prices),
+      cost: (this.spentMicro + this.micro(u) + this.micro(r)) / 1e6,
       ms: this.used.ms + u.ms + r.ms,
     };
     for (const k of ['steps', 'tokens', 'cost', 'ms'] as const) {
@@ -69,7 +76,8 @@ export class BudgetTracker {
   charge(u: Usage): void {
     this.used.steps += 1;
     this.used.tokens += u.input + u.output;
-    this.used.cost += usageCost(u, this.prices);
+    this.spentMicro += this.micro(u);
+    this.used.cost = this.spentMicro / 1e6;
     this.used.ms += u.ms;
   }
 
@@ -82,7 +90,7 @@ export class BudgetTracker {
   spendReserve(): boolean {
     const { used, reserve: r, limits } = this;
     if (used.steps + 1 > limits.steps || used.tokens + r.input + r.output > limits.tokens ||
-        used.cost + usageCost(r, this.prices) > limits.cost || used.ms + r.ms > limits.ms) return false;
+        (this.spentMicro + this.micro(r)) / 1e6 > limits.cost || used.ms + r.ms > limits.ms) return false;
     this.charge(r);
     return true;
   }

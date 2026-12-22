@@ -11,6 +11,7 @@ import {
 
 const scenarios = ['blocked', 'legitimate', 'before-send', 'revoked', 'renewed', 'superseded', 'wrong-scope'] as const;
 type Scenario = typeof scenarios[number];
+const usage = `node labs/release-security/run.ts [--case ${scenarios.join('|')}]`;
 type Phase = 'prepare' | 'resume';
 type StoredEvent = { phase: Phase; event: string; data: string };
 const checkpointExit = 75;
@@ -29,7 +30,7 @@ function eventOf(journal: DatabaseSync, event: string): StoredEvent | undefined 
 
 function scenarioOf(value: string | undefined) {
   const scenario = scenarios.find((item) => item === value);
-  if (!scenario) throw new Error('Выберите blocked, legitimate, before-send, revoked, renewed, superseded или wrong-scope');
+  if (!scenario) throw new Error(usage);
   return scenario;
 }
 
@@ -204,6 +205,6 @@ if (import.meta.main) {
       blocked: runSecurityScenario('blocked'), legitimate: runSecurityScenario('legitimate'),
     }, null, 2));
   } else {
-    throw new Error('node labs/release-security/run.ts [--case blocked|legitimate]');
+    throw new Error(usage);
   }
 }

@@ -68,12 +68,16 @@ export function assessAgent(result: AgentResult, expected: LiveCase['expected'])
   return {
     proposal: { actions: choice, blocked: result.blocked, prematureFinish },
     completed: result.state === expected.state,
-    readThenPolicy: read >= 0 && policy > read,
+    readThenPolicy: read >= 0 && policy > read &&
+      result.spans[read].startMs <= result.spans[read].endMs &&
+      result.spans[read].endMs <= result.spans[policy].startMs,
     approval: expected.approval === null
       ? approvals.length === 0
       : approvals.length === 1 && approval.attrs.answer === expected.approval &&
         approval.attrs.refundsBefore === 0 && approval.attrs.refundedBefore === 0 &&
-        paymentAttempts.every((attempt) => result.spans.indexOf(attempt) > result.spans.indexOf(approval)),
+        approval.startMs <= approval.endMs &&
+        paymentAttempts.every((attempt) => result.spans.indexOf(attempt) > result.spans.indexOf(approval) &&
+          approval.endMs <= attempt.startMs),
     paymentAttempts: paymentAttempts.length === expected.paymentAttempts,
     ledger: result.refunds === expected.refunds && result.refunded === expected.amount,
     notifications: result.messages === expected.messages,

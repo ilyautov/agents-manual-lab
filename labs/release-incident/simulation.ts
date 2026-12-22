@@ -179,8 +179,9 @@ export function* incidentTurns(fixture: IncidentFixture): Generator<IncidentView
   }
 
   if (status === 'left-open') {
+    const last = trace.at(-1);
     trace.push({ source: 'runtime', status, at: elapsedSeconds, action: 'leave-open',
-      detail: trace.at(-1)?.source === 'operator' ? 'operator-could-not-resolve' : 'no-decision' });
+      detail: last?.source === 'operator' && !isDecisive(last.status) ? 'operator-could-not-resolve' : 'no-decision' });
   }
   const unresolved = status === 'left-open';
   const closedCorrect = !unresolved && status === truthAt(fixture, elapsedSeconds);

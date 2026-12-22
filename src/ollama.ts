@@ -1,5 +1,11 @@
 const ENDPOINT = 'http://127.0.0.1:11434';
 
+function rethrowTimeout(error: unknown) {
+  if (error instanceof Error && error.name === 'TimeoutError') {
+    throw new Error('истёк срок ожидания Ollama', { cause: error });
+  }
+}
+
 export async function requestOllama(path: string, body?: unknown): Promise<unknown> {
   let response: Response;
   try {
@@ -11,11 +17,16 @@ export async function requestOllama(path: string, body?: unknown): Promise<unkno
       }),
     });
   } catch (error) {
-    const timeout = error instanceof Error && error.name === 'TimeoutError';
-    throw new Error(timeout ? 'истёк срок ожидания Ollama' : 'локальный сервер Ollama недоступен');
+    rethrowTimeout(error);
+    throw new Error('локальный сервер Ollama недоступен', { cause: error });
   }
   if (!response.ok) throw new Error(`Ollama HTTP ${response.status}`);
-  return response.json();
+  try {
+    return await response.json();
+  } catch (error) {
+    rethrowTimeout(error);
+    throw error;
+  }
 }
 
 export async function inspectOllama(model: string) {

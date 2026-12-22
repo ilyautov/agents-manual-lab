@@ -236,8 +236,11 @@ export class Workspace {
 
 function change(text: string, patch: Patch) {
   const index = text.indexOf(patch.old);
-  if (!patch.old || patch.old === patch.replacement || index < 0 || text.indexOf(patch.old, index + 1) >= 0) {
-    throw new Error('Патч должен заменить ровно одно уникальное совпадение');
+  if (!patch.old || index < 0 || text.indexOf(patch.old, index + 1) >= 0) {
+    throw new Error('Укажите непустой фрагмент, который встречается в файле ровно один раз');
+  }
+  if (patch.old === patch.replacement) {
+    throw new Error('Новый текст совпадает с исходным. Измените текст замены');
   }
   const after = text.slice(0, index) + patch.replacement + text.slice(index + patch.old.length);
   if (Buffer.byteLength(after) > FILE_BYTES) throw new Error('Патч превышает максимальный размер файла');

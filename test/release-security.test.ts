@@ -100,3 +100,11 @@ for (const [name, reason] of [
     assert.equal(result.trace.some(({ event }: { event: string }) => event === 'effect-verified'), false);
   });
 }
+
+test('при пропущенном и неверном --case подсказка перечисляет все сценарии', () => {
+  for (const args of [['--case'], ['--case', 'invalid']]) {
+    const result = invoke(...args);
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /blocked\|legitimate\|before-send\|revoked\|renewed\|superseded\|wrong-scope/u);
+  }
+});

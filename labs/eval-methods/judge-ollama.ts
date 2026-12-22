@@ -14,7 +14,10 @@ const format = {
 
 async function main() {
   const [model, output] = process.argv.slice(2);
-  if (!model || !output) throw new Error('node labs/eval-methods/judge-ollama.ts <модель> <новый JSON>');
+  if (!model || !output || process.argv.length !== 4 || model.startsWith('--') || output.startsWith('--')) {
+    throw new Error('node labs/eval-methods/judge-ollama.ts <модель> <новый JSON>. ' +
+      'Только исходный порядок. Для перестановки используйте judge.ts packet --reversed и соответствующую форму.');
+  }
   const identity = await inspectOllama(model);
   const packetPath = fileURLToPath(new URL('./judge.ts', import.meta.url));
   const packet = JSON.parse(execFileSync(process.execPath, [packetPath, 'packet'], { encoding: 'utf8' })) as {

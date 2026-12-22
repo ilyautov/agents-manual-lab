@@ -41,7 +41,7 @@
 
 Самая частая ошибка с бюджетом: проверять его после шага. Агент тратит последний доллар на очередной вызов, бюджет кончается, процесс останавливается. Заявка висит в непонятном состоянии, клиенту никто не ответил, человеку никто не передал.
 
-В лаборатории `BudgetTracker` проверяет бюджет **перед** шагом и оставляет резерв на один финальный шаг: составить отчёт и передать задачу человеку.
+Перед шагом `BudgetTracker` оставляет резерв на передачу человеку. При целых тарифах сумму в микродолларах делим на миллион один раз перед сравнением.
 
 ```ts
 check(u: Usage): Verdict {
@@ -49,7 +49,7 @@ check(u: Usage): Verdict {
   const after = {
     steps: this.used.steps + 2,
     tokens: this.used.tokens + u.input + u.output + r.input + r.output,
-    cost: this.used.cost + usageCost(u, this.prices) + usageCost(r, this.prices),
+    cost: (this.spentMicro + this.micro(u) + this.micro(r)) / 1e6,
     ms: this.used.ms + u.ms + r.ms,
   };
   for (const k of ['steps', 'tokens', 'cost', 'ms'] as const) {

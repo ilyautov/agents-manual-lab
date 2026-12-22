@@ -88,7 +88,10 @@ function blocked(outcome: Outcome): ResumeResult {
 /** Перечитывает состояние перед решением о возврате. Денежных действий не выполняет. */
 export function resumeRefund(scope: Scope, checkpoint: Checkpoint, sources: Sources, options: Options = {}): ResumeResult {
   if (!sameScope(scope, checkpoint)) return blocked('scope_denied');
-  if (checkpoint.paymentKey) {
+  if (checkpoint.paymentKey !== undefined) {
+    if (typeof checkpoint.paymentKey !== 'string' || !checkpoint.paymentKey.trim()) {
+      return blocked('reconcile_payment');
+    }
     try {
       const payment = sources.payment(checkpoint.paymentKey);
       if (!payment || !sameScope(scope, payment) || !sameTask(payment, checkpoint)) return blocked('reconcile_payment');

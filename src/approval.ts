@@ -32,7 +32,7 @@ export function refundNotice(orderId: string, reason: string, receipt: { id: str
 export function approvalReasons(r: RefundRequest, threshold: number = POLICY.approvalThreshold): string[] {
   const reasons: string[] = [];
   if (r.amount > threshold) reasons.push(`сумма ${rub(r.amount)} выше порога ${rub(threshold)}`);
-  if (r.refundsLast30d >= 3) reasons.push(`${r.refundsLast30d} возврата за 30 дней`);
+  if (r.refundsLast30d >= 3) reasons.push(`возвратов за 30 дней: ${r.refundsLast30d}`);
   if (r.amount > r.orderTotal) reasons.push('сумма больше стоимости заказа');
   return reasons;
 }

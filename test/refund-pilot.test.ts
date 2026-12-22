@@ -81,7 +81,7 @@ test('сравнение запускает независимые миры и �
   assert.equal(retry.candidates.scripted.paymentAttempts, 2);
 });
 
-test('живой кандидат получает те же условия, а ложное завершение проваливает проверку', async () => {
+test('планировщик получает заявку на 1250 ₽, а после give_up маршрут live не проходит проверку', async () => {
   const inputs: PlannerInput[] = [];
   const [row] = await compareRefunds([partial], async (input) => {
     inputs.push(input);

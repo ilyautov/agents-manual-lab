@@ -23,9 +23,12 @@ export function replayIncidentReport(raw: string) {
     let step = machine.next();
     for (const turn of row.turns) {
       if (step.done) throw new Error(`Лишний шаг: ${row.caseId}`);
-      if (!turn || digest(modelInput(step.value).content) !== turn.inputDigest || typeof turn.raw !== 'string'
-        || ![turn.inputTokens, turn.outputTokens, turn.inferenceMs].every((n) => Number.isSafeInteger(n) && n > 0)) {
-        throw new Error(`Подменён вход модели, ответ или измерение: ${row.caseId}`);
+      if (!turn || digest(modelInput(step.value).content) !== turn.inputDigest) {
+        throw new Error(`Не совпадает хеш входа модели: ${row.caseId}`);
+      }
+      if (typeof turn.raw !== 'string') throw new Error(`Неверный формат ответа модели: ${row.caseId}`);
+      if (![turn.inputTokens, turn.outputTokens, turn.inferenceMs].every((n) => Number.isSafeInteger(n) && n > 0)) {
+        throw new Error(`Неверные измерения: ${row.caseId}. Число токенов и время должны быть целыми и положительными`);
       }
       const reproduced = decisionFor(step.value, turn.raw);
       if (reproduced.action !== turn.action || reproduced.refusal !== turn.refusal) {

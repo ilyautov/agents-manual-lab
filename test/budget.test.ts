@@ -32,3 +32,19 @@ test('без упора в лимит остановки нет', () => {
   assert.equal(r.workSteps, 5);
   assert.equal(r.stopped, null);
 });
+
+test('точного остатка хватает на восьмой шаг и передачу', () => {
+  for (const [cost, steps] of [[0.131399, 7], [0.131400, 8], [0.131401, 8]]) {
+    const limits = { steps: 100, tokens: 1e9, cost, ms: 1e9 };
+    const run = runUnderBudget(limits, 8);
+    assert.equal(run.workSteps, steps, String(cost));
+    assert.equal(run.stopped, steps === 8 ? null : 'cost');
+    assert.equal(run.used.cost, steps === 8 ? 0.1164 : 0.11055);
+    assert.ok(run.withinLimit);
+    const withHandoff = runUnderBudget(limits, 9);
+    assert.equal(withHandoff.stopped, 'cost');
+    assert.equal(withHandoff.workSteps, steps);
+    assert.equal(withHandoff.used.cost, steps === 8 ? 0.1314 : 0.11055);
+    assert.ok(withHandoff.withinLimit);
+  }
+});

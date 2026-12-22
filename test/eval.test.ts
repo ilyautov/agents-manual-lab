@@ -48,7 +48,7 @@ test('ECE самоуверенного агента 0,117 на 5 бинах', ()
   assert.equal(perfect.ece, 0);
 });
 
-test('стоимость успешной задачи: дешёвая версия выгоднее', () => {
+test('цена одного успеха ниже у A, а полная стоимость задачи зависит от цены ручной доработки', () => {
   assert.equal(costPerSuccess(0.12, 45 / 60)?.toFixed(3), '0.160');
   assert.equal(costPerSuccess(0.18, 53 / 60)?.toFixed(3), '0.204');
   assert.ok(costWithFallback(0.18, 53 / 60, 2) < costWithFallback(0.12, 45 / 60, 2));

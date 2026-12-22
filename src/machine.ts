@@ -75,8 +75,12 @@ export class Machine {
 
   send(event: AgentEvent): State {
     const to = next(this.state, event);
-    const veto = this.guards[event]?.();
-    if (veto) throw new GuardVeto(event, veto);
+    // Если условие задано, только null разрешает переход. Любая строка означает отказ.
+    const guard = this.guards[event];
+    if (guard) {
+      const veto = guard();
+      if (veto !== null) throw new GuardVeto(event, veto || 'причина не указана');
+    }
     this.history.push({ from: this.state, event, to });
     this.state = to;
     return to;
