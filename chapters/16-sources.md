@@ -1,7 +1,7 @@
 # Первоисточники {data-kicker="ПРИЛОЖЕНИЕ Б"}
 
 ::: lead
-Номера в квадратных скобках отсылают к этому списку. Мы сохраняем их между редакциями, поэтому в нумерации есть пропуски. Если в записи нет адреса, ищите работу по авторам и названию. В первой книге серии подробнее разобраны внедрение инструкций, интервал Уилсона и pass@k.
+Номера источников сохраняются между редакциями, поэтому в списке есть пропуски. Статью без ссылки ищите по авторам и названию. Для плагинов [53] найдите на GitHub репозиторий и откройте указанный коммит. В томе I разобраны внедрение инструкций, интервал Уилсона и pass@k.
 :::
 
 ## Что называют агентом
@@ -77,7 +77,7 @@
 
 [52] Hermes Agent. [Навыки](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills), [Memory Wiki](https://github.com/NousResearch/hermes-official-plugins/tree/main/memory-wiki), [LLM Wiki](https://github.com/NousResearch/hermes-agent/tree/v0.23.6/optional-skills/research/llm-wiki), [LCM-X](https://hermes-agent.nousresearch.com/docs/plugins/hermes-lcm-x), [траектории](https://hermes-agent.nousresearch.com/docs/developer-guide/trajectory-format).
 
-[53] Сторонние плагины Hermes. [Mnemosyne](https://github.com/mnemosyne-oss/mnemosyne/blob/main/integrations/hermes/README.md), [Mnemos](https://hermes-agent.nousresearch.com/marketplace/mnemos), [Holographic](https://hermes-agent.nousresearch.com/marketplace/holographic).
+[53] Плагины Hermes на GitHub. Mnemosyne ([mnemosyne-oss/mnemosyne](https://github.com/mnemosyne-oss/mnemosyne/blob/4ec2f8f5d310973f7bfd69740d7e84a3b12b3198/integrations/hermes/README.md), коммит 4ec2f8f5d3). Mnemos ([Riley-Coyote/mnemos-mcp](https://github.com/Riley-Coyote/mnemos-mcp/blob/17ff72f12380a434102534bbdfc8b9661035ad2d/hermes-plugin/plugin.yaml), коммит 17ff72f123). Holographic ([itpartypattaya/hermes-plugin-holographic](https://github.com/itpartypattaya/hermes-plugin-holographic/blob/5afe9278670d5d5419cafdd8cc2a241500e56767/plugin.yaml), коммит 5afe927867).
 
 [54] Memory in the Age of AI Agents. [Обзор](https://arxiv.org/abs/2512.13564).
 
