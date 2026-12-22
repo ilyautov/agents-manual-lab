@@ -26,7 +26,11 @@ test('живой протокол различает индекс и наблю�
   for (const mode of ['adaptive', 'version-index'] as const) {
     await runRelease(task, mode, async (message) => {
       const view = JSON.parse(message);
-      assert.equal(Object.hasOwn(view.index[0], 'revision'), mode === 'version-index');
+      assert.ok(view.index.length > 0);
+      for (const item of view.index) {
+        assert.equal(Object.hasOwn(item, 'text'), false);
+        assert.equal(Object.hasOwn(item, 'revision'), mode === 'version-index');
+      }
       if (!view.documentsRead.length) return reply('node-22-april');
       assert.equal(Object.hasOwn(view.documentsRead[0], 'text'), true);
       return reply('finish', ['node-22-april']);

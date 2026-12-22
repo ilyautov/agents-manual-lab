@@ -14,7 +14,7 @@ test('два варианта ранжирования на одних вопр�
   assert.ok(hard.p < 1e-9);
 });
 
-test('480 вопросов RAG, граница для старта 31 и смена знака решения при старте 99', () => {
+test('480 вопросов RAG: верхняя граница интервала ниже нуля при стартах 31 и 42, равна нулю при 99', () => {
   const rows = rankings();
   const run = (seed: number) =>
     bootstrapDiff(rows.map(r => r.bm === 1), rows.map(r => r.random === 1), 2000, seed);

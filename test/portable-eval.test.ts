@@ -19,8 +19,13 @@ test('поверхностный оценщик пропускает дату с
 });
 
 test('оценщик отклоняет артефакт с отсутствующим или нестроковым полем', () => {
-  assert.equal(grade('atlas-audit-export', null, 'evidence'), 'invalid-report');
-  assert.equal(grade('atlas-audit-export', { date: 20250304 }, 'evidence'), 'invalid-report');
+  const id = 'atlas-audit-export';
+  const report = referenceReport(id);
+  const { date, ...withoutDate } = report;
+  assert.equal(grade(id, report, 'evidence'), 'pass');
+  assert.equal(grade(id, null, 'evidence'), 'invalid-report');
+  assert.equal(grade(id, withoutDate, 'evidence'), 'invalid-report');
+  assert.equal(grade(id, { ...report, date: Number(date.replaceAll('-', '')) }, 'evidence'), 'invalid-report');
 });
 
 test('CLI выдаёт формат без ключа и различает зачёт, повреждённый JSON и ошибку доступа', () => {

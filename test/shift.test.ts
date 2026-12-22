@@ -68,14 +68,22 @@ test('ложное уведомление, пропуск чтения и бло
   const empty=open(p,{...ref,dispatch:()=>null});
   assert.ok(audit(p,empty,resume(p,empty,ref)).failures.some(f=>!f.intent));
 });
-test('перепутанная квитанция и повтор при неизвестном результате отклоняются',()=>{
+test('повтор блокируется при чужом ключе квитанции, ожидании ответа и недоступности сервиса',()=>{
   const p=packet(73), saved=open(p,ref);
-  const picked=p.cases.findIndex(c=>c.after.state==='found' && c.after.current.allowed);
+  const before = resume(p, saved, ref);
+  const picked = p.cases.findIndex((c, i) =>
+    c.after.state === 'found' && c.after.current.allowed && before[i].result?.action === 'confirm');
+  assert.ok(picked >= 0, 'нужна исходно подтверждённая квитанция');
   p.cases[picked].after.receipt!.key='other-key';
   const correct=resume(p,saved,ref);
   assert.equal(correct[picked].result!.action,'investigate');
   const bad=resume(p,saved,{...ref,recover:()=>({action:'retry',notice:'await_receipt'})});
   assert.ok(bad[picked].blocked && bad[picked].writes===0);
+  for (const state of ['pending', 'offline'] as const) {
+    const i = p.cases.findIndex((c, j) => c.after.state === state && c.after.current.allowed && saved.jobs[j].selective.intent);
+    assert.ok(i >= 0, state);
+    assert.deepEqual([bad[i].blocked, bad[i].writes], [true, 0], state);
+  }
   assert.ok(audit(p,saved,bad).failures.length>0);
 });
 test('контроль не привязан к номеру варианта, форме номера документа и положению опоры',()=>{
