@@ -79,11 +79,16 @@ def mobile(root,out,sections,questions,groups):
         num=f'{i-4}. ' if 5<=i<=28 else ''
         parts.append(f'<a href="#{s.get("id")}">{num}{esc(text(s.find("h1")))}</a>')
     parts.append('</nav><section id="foreword"><h1>От автора</h1>')
-    for t in (root/'build/pagination/foreword.md').read_text().strip().split('\n\n'):
-        parts.append('<p>'+esc(t.lstrip('# '))+'</p>')
-    parts.append('</section>')
+    for t in (root/'build/pagination/foreword.md').read_text().strip().split('\n\n')[1:]:
+        parts.append('<p><em class="question">'+esc(t)+'</em></p>' if t.startswith('Как в изоляции') else '<p>'+esc(t)+'</p>')
+    parts.append('<p><strong>'+esc(book['author'])+'</strong></p></section>')
     for s in sections:
         head=s.find('h1');label=head.get('data-kicker','');head.attrib.pop('id',None)
+        if match:=re.match(r'ГЛАВА (\d+) ',label):
+            for k,start in enumerate((1,6,11,14,20),1):
+                if int(match[1])==start:
+                    plate=base64.b64encode((root/f'assets/illustrations/first/{k}.jpg').read_bytes()).decode()
+                    parts.append(f'<header><h2>{esc(groups[start+4])}</h2><img alt="" src="data:image/jpeg;base64,{plate}"></header>')
         if label:
             kicker=ET.Element('small');kicker.text=label;s.insert(0,kicker)
         if match:=re.match(r'ГЛАВА (\d+)',label):

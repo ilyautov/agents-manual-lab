@@ -237,11 +237,13 @@ def decorate(doc,toc):
         put(p,54,y,label,10,True,rust);put(p,80,y,name,10);put(p,518,y,str(num),10,True)
         jump(p,(50,y-13,541,y+6),num+3);y+=20 if i<24 else 22
     p=doc[3];intro=(ROOT/'build/pagination/foreword.md').read_text().strip().split('\n\n')
-    put(p,57,62,'ОТ АВТОРА',10,True,rust);put(p,57,110,intro[0][2:],26,True)
-    body=''.join('<p>'+html.escape(t)+'</p>' for t in intro[1:])
-    spare,scale=p.insert_htmlbox((57,140,538,765),body,css=read_css(),archive=pdf.Archive(str(ROOT)))
+    put(p,59,82,intro[0][2:],29,True)
+    p.draw_line((59,39),(98,39),color=rust,width=3)
+    body=''.join('<p class="'+('key' if t.startswith('Как в изоляции') else 'main')+'">'+html.escape(t)+'</p>' for t in intro[1:])
+    css=read_css()+'body{font-size:11.7pt;line-height:1.45}p{margin:0 0 10pt}.key{font-style:italic;font-size:16pt;color:#ac3817;margin:12pt 0 15pt}'
+    spare,scale=p.insert_htmlbox((59,114,536,746),body,css=css,archive=pdf.Archive(str(ROOT)),scale_low=.97)
     if spare<0:raise ValueError('Foreword overflow')
-    put(p,57,796,book['author'],11,True)
+    put(p,462,774-spare,book['author'],11,True)
     for i in range(4,len(doc)):
         p=doc[i];heading=next(t for t in reversed(heads) if t[2]<=i-3)
         idx=heads.index(heading);group=groups[max(g for g in groups if g<=idx)]

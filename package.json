@@ -22,6 +22,7 @@
     "test": "node --test \"test/*.test.ts\"",
     "numbers": "node scripts/numbers.ts",
     "build": "node build/build.mjs",
+    "build:edition": "node build/build.mjs --source --edition",
     "demo:reliability": "node src/demo-reliability.ts",
     "demo:machine": "node src/demo-machine.ts",
     "demo:tools": "node src/demo-tools.ts",

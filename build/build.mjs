@@ -133,6 +133,7 @@ function buildFingerprint() {
   const files = [
     'book.json', 'build/build.mjs', 'build/style.css', 'build/numbers.json', book.coverImage,
     ...(source ? readdirSync(join(ROOT,'build/pagination')).filter(f=>/\.(md|py|css|json)$/.test(f) && !f.startsWith('test_')).sort().map(f=>`build/pagination/${f}`) : []),
+    ...(source ? readdirSync(join(ROOT,'assets/illustrations/first')).sort().map(f=>`assets/illustrations/first/${f}`) : []),
     ...book.chapters.map((file) => `chapters/${file}`), ...fonts,
   ];
   const hash = (data) => createHash('sha256').update(data).digest('hex');
@@ -281,6 +282,9 @@ async function main() {
     const local = resolve(ROOT, '../../tmp/env/bin/python');
     const python = process.env.BOOK_PYTHON || (existsSync(local) ? local : 'python3');
     execFileSync(python, ['-B', source ? 'build/pagination/source.py' : 'build/pagination/reader.py'], {cwd: ROOT, stdio: 'inherit'});
+    if (source && process.argv.includes('--edition')) {
+      execFileSync(python, ['-B', 'build/pagination/release.py'], {cwd: ROOT, stdio: 'inherit'});
+    }
     return;
   }
 
