@@ -248,7 +248,7 @@ ECE (expected calibration error) означает ожидаемую ошибк�
 6. Держать отдельный состязательный набор и закрытую часть основного, проверять утечку.
 
 ::: {.lab data-title="Лаборатория"}
-`npm run eval:portable` проверяет эталон, ошибки и кандидатов. Выгрузите задание в файл командой `node labs/portable-eval/run.ts --task atlas-audit-export > task.json`. Подготовьте `report.json` с полями `date`, `sourceId`, `revision`, `passage` и `quote` (с. 86). Проверьте ответ командой `node labs/portable-eval/run.ts --grade atlas-audit-export report.json`.
+`npm run eval:portable` проверяет эталон, ошибки и кандидатов. Выгрузите задание в файл командой `node labs/portable-eval/run.ts --task atlas-audit-export > task.json`. Подготовьте `report.json` с полями `date`, `sourceId`, `revision`, `passage` и `quote` по инструкции из раздела «Может ли проверяющий принять неверный результат?». Проверьте ответ командой `node labs/portable-eval/run.ts --grade atlas-audit-export report.json`.
 
 `npm run demo:eval` печатает парную таблицу, p-значение, bootstrap-интервал, каппу и таблицу по категориям. `test/eval.test.ts` проверяет таблицу {{eval.both}}/{{eval.aOnly}}/{{eval.bOnly}}/{{eval.neither}}, p ≈ {{eval.mcnemarP}}, интервал до {{eval.bootHigh}}, κ = {{eval.kappa}}, ECE = {{eval.ece}}, {{eval.regressions}} регрессий и проверку n-грамм.
 :::

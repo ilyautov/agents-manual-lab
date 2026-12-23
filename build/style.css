@@ -315,6 +315,30 @@ h2 + p, h3 + p { break-before: avoid; }
 h2 + p:has(+ pre), h2 + p:has(+ div.sourceCode), h3 + p:has(+ div.sourceCode), h2 + p:has(+ table), h2 + p:has(+ div.flow), h2 + p:has(+ figure),
 h3 + p:has(+ :is(pre, table, .ops-timeline)) { break-after: avoid; }
 
+/* Книжные переносы. Блоки выше полосы делятся между строками таблицы
+   или между самостоятельными примерами кода. */
+@media print {
+  .chapter :is(table, figure, .formula, .flow, pre, .sourceCode, .case-panel,
+      .ops-timeline, .note, .warn, .lab, .check, .lab:has(> :is(p, ol, ul, table))) {
+    break-inside: avoid-page;
+  }
+  .chapter table:has(> tbody > tr:nth-child(16)), .chapter table.long-table {
+    break-inside: auto;
+  }
+  .chapter thead { display: table-header-group; break-after: avoid-page; }
+  .chapter :is(thead, tr, li, figcaption, caption) { break-inside: avoid-page; }
+  .chapter tbody > tr:first-child { break-after: avoid-page; }
+  .chapter tbody > tr:last-child { break-before: avoid-page; }
+  .chapter :is(figcaption, h2 + p, h3 + p, .formula + .explanation) { break-before: avoid-page; }
+  .chapter :is(h1, h2, h3, h4, caption, .keep-next),
+  .chapter p:has(+ :is(ul, ol, table, figure, pre, .formula, .sourceCode, .flow, .case-panel)) {
+    break-after: avoid-page;
+  }
+  .chapter :is(p, li, dd, pre) { orphans: 3; widows: 3; }
+  .chapter :is(ol, ul) > li:first-child { break-after: avoid-page; }
+  .chapter :is(ol, ul) > li:last-child { break-before: avoid-page; }
+}
+
 /* Если у главы остался короткий хвост, повторная вёрстка убирает лишние интервалы. */
 .chapter-compact { line-height: 1.45; }
 .chapter-compact > :is(p, ul, ol) { margin-bottom: 5pt; }

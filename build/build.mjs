@@ -2,6 +2,7 @@
 // Числа в тексте подставляются из build/numbers.json, который печатает код лаборатории.
 // Запуск из корня книги: node build/build.mjs
 import { spawn, execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -13,6 +14,8 @@ const OUT = join(ROOT, 'out');
 const DOWNLOAD = join(ROOT, 'book', 'Inzheneria_agentov.pdf');
 const book = JSON.parse(readFileSync(join(ROOT, 'book.json'), 'utf8'));
 const CHROME = process.env.CHROME_PATH ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+const reader = process.argv.includes('--reader');
+const source = !reader && !process.argv.includes('--chrome') && !process.argv.includes('--check');
 
 /** Проверка инструментов до работы: без неё падение выглядит сырым ENOENT без пояснений. */
 function preflight() {
@@ -20,7 +23,7 @@ function preflight() {
   for (const tool of ['pandoc', 'pdftotext', 'pdffonts']) {
     try { execFileSync('which', [tool], { stdio: 'ignore' }); } catch { missing.push(tool); }
   }
-  try { execFileSync(CHROME, ['--version'], { stdio: 'ignore' }); }
+  try { if (!reader && !source) execFileSync(CHROME, ['--version'], { stdio: 'ignore' }); }
   catch { missing.push('Google Chrome (путь задайте переменной CHROME_PATH)'); }
   if (missing.length) {
     throw new Error(`Не найдены инструменты сборки: ${missing.join(', ')}.` +
@@ -129,6 +132,7 @@ function buildFingerprint() {
     .map((file) => `fonts/${file}`);
   const files = [
     'book.json', 'build/build.mjs', 'build/style.css', 'build/numbers.json', book.coverImage,
+    ...(source ? readdirSync(join(ROOT,'build/pagination')).filter(f=>/\.(md|py|css|json)$/.test(f) && !f.startsWith('test_')).sort().map(f=>`build/pagination/${f}`) : []),
     ...book.chapters.map((file) => `chapters/${file}`), ...fonts,
   ];
   const hash = (data) => createHash('sha256').update(data).digest('hex');
@@ -252,6 +256,9 @@ async function main() {
   preflight();
   mkdirSync(OUT, { recursive: true });
   const numbers = loadNumbers();
+  const receipts = JSON.parse(execFileSync(process.execPath, ['labs/refund-pilot/continuation.ts'], {cwd: ROOT, encoding: 'utf8'}));
+  numbers['letters.exact'] = receipts.exact.after.notices[0].text;
+  numbers['letters.negative'] = receipts.negative.message.text;
   const fingerprint = buildFingerprint();
   const plan = chapterPlan();
   const html = plan.chapters.map(({ file }) => renderChapter(file, numbers));
@@ -262,6 +269,20 @@ async function main() {
   });
   const htmlPath = join(ROOT, 'build', 'book.html');
   const pdfPath = join(OUT, book.pdfName);
+  if (reader || source) {
+    if (process.argv.includes('--check')) throw new Error('Для проверки релиза выполните --check отдельно.');
+    const extra = name => readFileSync(join(ROOT, `build/pagination/${name}.md`), 'utf8').trim().split(/\n(?=# )/).map(md => {
+      const id = md.match(/^# .*\{#([\w-]+)\}/)[1];
+      const block = execFileSync('pandoc', ['-f','markdown-implicit_figures','-t','html5','--wrap=none'], {input: md, encoding:'utf8'});
+      return `<section id="${id}" class="chapter supplement">${block.replace(` id="${id}"`, '')}</section>`;
+    }).join('\n');
+    const body = (source ? extra('opening') : '') + renderChapters(plan.chapters, html, new Set(), false) + (source ? extra('practice') : '');
+    writeFileSync(htmlPath, page(plan, heads, null, body, fingerprint, false));
+    const local = resolve(ROOT, '../../tmp/env/bin/python');
+    const python = process.env.BOOK_PYTHON || (existsSync(local) ? local : 'python3');
+    execFileSync(python, ['-B', source ? 'build/pagination/source.py' : 'build/pagination/reader.py'], {cwd: ROOT, stdio: 'inherit'});
+    return;
+  }
 
   const print = async (pages, compact, marked) => {
     const body = renderChapters(plan.chapters, html, compact, marked);

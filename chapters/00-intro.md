@@ -103,7 +103,7 @@
 
 ## От книги к первому опыту
 
-Если проходите защиту Atlas, сначала сдайте работу. Распакуйте `02-Agents.zip`. В `START.html` откройте «После защиты» и распакуйте `agents-manual-lab.zip`. Рядом с `package.json` выполните `node -v`. Нужен Node.js 24. Сверьте метку `agents-2026.12.22-r8` в README. Найдите `labs/shift`.
+Если проходите защиту Atlas, сначала сдайте работу. Скачайте [02-Agents.zip](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.8/02-Agents.zip) и распакуйте архив. В `START.html` откройте «После защиты» и распакуйте `agents-manual-lab.zip`. Рядом с `package.json` выполните `node -v`. Нужен Node.js 24. Сверьте метку `agents-2026.12.22-r8` в README. Найдите `labs/shift`.
 
 ::: {.lab data-title="Откуда взялся отказ"}
 Запустите `npm run agent:first -- diagnose`. У двух отказов одинаковый итог. Какая строка различает их причину? В третьем прогоне найдите `missing_evidence` и посмотрите, что произошло после него.

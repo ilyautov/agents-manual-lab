@@ -1,0 +1,27 @@
+/* Print overrides for the native Story renderer. */
+body, .chapter { margin: 0; padding: 0; }
+h1 { font-size: 25pt; margin: 0 0 14pt; }
+h2 { font-size: 15pt; margin: 10pt 0 6pt; }
+h3 { font-size: 12pt; margin: 8pt 0 5pt; }
+.kicker { font-size: 9pt; color: #ac3916; font-weight: bold; }
+table { width: 100%; border-collapse: collapse; }
+td, th { padding: 3pt; font-size: 8.5pt; border-bottom: .5pt solid #b8b5ae; }
+th { color: #9f3211; background: #f6f4ee; }
+pre { font-size: 8.5pt; white-space: pre-wrap; }
+figure, figcaption, .formula, .flow { display: block; margin: 4pt 0; }
+figcaption { font-size: 9pt; color: #484944; }
+figure img { width: 100%; }
+a { color: #933616; text-decoration: underline; }
+.chapter h1 { font-size: 28pt; margin: 8pt 0 9pt; }
+.chapter .question { font-family: "Book Sans"; font-style: italic; font-size: 13pt; color:#ab3715; margin:0 0 14pt; }
+.chapter .note, .chapter .warn, .chapter .lab, .chapter .check { border:0; border-left:1.3pt solid #bc461c; background:#fcfaf4; padding:3pt 0 3pt 11pt; margin:10pt 0; font-size:10pt; }
+.chapter .note strong, .chapter .warn strong, .chapter .lab strong, .chapter .check strong {color:#a13414;}
+.chapter pre { border:0; padding:8pt 9pt; background:#efede6; color:#171715; }
+.chapter table td, .chapter table th {font-size:9.4pt; padding:4pt; border:0; border-bottom:.55pt solid #cdc9be; background:#fcfaf4; color:#211f1c; }
+.chapter table th {color:#973815;}
+.chapter .scene, .chapter .sequence { background:#f3f1eb; padding:10pt 12pt; margin:8pt 0; color:#201f1d; }
+.chapter .scene .label, .chapter .sequence strong {color:#993414; font-size:10pt; font-weight:bold; }
+.chapter .scene .outcome {display:block; border-top:.6pt solid #c7c3b8; margin-top:5pt; padding:5pt 0; font-size:10pt;}
+.chapter .scene .outcome span {display:block; margin-top:3pt;}
+.chapter .sequence li {font-size:10pt; margin:4pt 0; padding:2pt;}
+.chapter .scene figcaption {font-size:9pt; color:#393830; padding:5pt 0 0;}

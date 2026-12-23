@@ -83,8 +83,13 @@ export const TRANSITIONS: Record<State, Partial<Record<AgentEvent, State>>> = {
     give_up: 'failed', budget_exhausted: 'handed_off',
   },
   acting: { tool_done: 'observing', budget_exhausted: 'handed_off' },
-  observing: { continue: 'planning', goal_met: 'done', give_up: 'failed', budget_exhausted: 'handed_off' },
-  waiting_approval: { approved: 'acting', rejected: 'planning', approval_timeout: 'handed_off' },
+  observing: {
+    continue: 'planning', goal_met: 'done',
+    give_up: 'failed', budget_exhausted: 'handed_off'
+  },
+  waiting_approval: {
+    approved: 'acting', rejected: 'planning', approval_timeout: 'handed_off'
+  },
   done: {}, failed: {}, handed_off: {},
 };
 
@@ -103,7 +108,9 @@ export function next(state: State, event: AgentEvent): State {
 
 ```ts
 export function goalVeto(ctx): string | null {
-  if (ctx.policy?.eligible && !ctx.refundId && ctx.human !== 'rejected') return 'возврат положен, но не создан';
+  if (ctx.policy?.eligible && !ctx.refundId && ctx.human !== 'rejected') {
+    return 'возврат положен, но не создан';
+  }
   if (!ctx.notified) return 'клиент не уведомлён';
   return null;
 }
