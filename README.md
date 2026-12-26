@@ -1,16 +1,18 @@
-# Инженерия агентов
+# Инженерия AI-агентов. Архитектура, надёжность и эксплуатация
 
-<a href="https://github.com/ilyautov/agents-manual-lab/releases/download/v1.8/Inzheneria_agentov.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Инженерия агентов"></a>
+<a href="https://github.com/ilyautov/agents-manual-lab/releases/download/v1.9/Inzheneria_agentov.pdf"><img align="right" src="book/Cover.jpg" width="150" alt="Инженерия AI-агентов. Архитектура, надёжность и эксплуатация"></a>
 
-**[Скачать книгу (PDF, 228 стр.)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.8/Inzheneria_agentov.pdf)** · [Лаборатория (ZIP)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.8/02-Agents.zip) · [Предисловие](book/Foreword.md)
+**[Скачать книгу (PDF, 256 стр.)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.9/Inzheneria_agentov.pdf)** · [Читать на телефоне (HTML)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.9/Agents-mobile.html) · [Лаборатория (ZIP)](https://github.com/ilyautov/agents-manual-lab/releases/download/v1.9/02-Agents.zip) · [От автора](book/Foreword.md)
 
-**Первое занятие на 15–20 минут.** После предисловия «Что можно поручить агенту?» и короткого путеводителя откройте задачу о купоне на с. 1А. Запишите решение по сведениям на 11:02. На с. 1Б появятся новые записи. После сверки на с. 2 переходите к письму Анне на с. 3.
+**Первое занятие на 15–20 минут.** Прочитайте «От автора» и «Как читать эту книгу». На с. 2 решите, можно ли выдать купон ещё раз. Запишите, что вы ответите покупателю по сведениям на 11:02. На с. 3 откройте новые записи, на с. 4 сверьте решение. На с. 5 вас ждёт письмо Анне.
 
-**Лаборатория к главам.** Распакуйте `02-Agents.zip` целиком и откройте `START.html`. Для общей выпускной работы трёх томов понадобятся материалы [предыдущего комплекта трилогии](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8).
+**На телефоне** сохраните `Agents-mobile.html` и откройте его в браузере. Текст и иллюстрации доступны без сети. К задаче «Выдать купон ещё раз?» можно перейти из оглавления.
+
+**Лаборатория к главам.** Распакуйте `02-Agents.zip` целиком и откройте `START.html`. Лаборатория v1.8 подходит к этому изданию. Для общей выпускной работы трёх томов понадобятся материалы [предыдущего комплекта трилогии](https://github.com/ilyautov/llm-manual-lab/releases/tag/trilogy-2026.12.21-r8).
 
 Анне вернули 1 990 ₽ за наушники и прислали отказ. В журнале стоит `done`. Какую проверку пропустила программа? В лаборатории запустите `npm run refund:continue` и сопоставьте письмо с квитанцией. В выпускной работе читатель отвечает за смену редакции Atlas. Инженер сдаёт программу на TypeScript, руководитель защищает решение о выпуске и передаёт дела следующему сотруднику. Вторая книга серии «LLM на практике» после «Теории LLM и практики AI-лаборатории».
 
-[![Тесты](https://img.shields.io/badge/тесты-310-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-2026.12.22-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
+[![Тесты](https://img.shields.io/badge/тесты-310-2ea44f?style=flat-square)](../../actions) [![Редакция](https://img.shields.io/badge/редакция-v1.9-3553ff?style=flat-square)](CHANGELOG.md) [![Книга: CC BY-NC 4.0](https://img.shields.io/badge/книга-CC%20BY--NC%204.0-8a8f98?style=flat-square)](LICENSE-BOOK.md) [![Код: MIT](https://img.shields.io/badge/код-MIT-8a8f98?style=flat-square)](LICENSE-CODE.txt)
 
 [Релизы](../../releases/latest) · [Журнал изменений](CHANGELOG.md) · [Сообщить об ошибке](../../issues/new/choose) · [Интерактивный автомат](interactive/index.html) · [Рабочие бланки](templates/README.md)
 
@@ -20,7 +22,7 @@
 
 [Что такое ИИ-агент](chapters/00-intro.md). От письма Анне к публикации в справочнике Atlas. Кто выбирает следующий шаг и где проверить, выполнило ли его приложение?
 
-Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · Редакция «Кадры Горо» · 2026.12.22
+Автор: Илья Утов · [Telegram-канал](https://t.me/gorilla_under_hood) · Выпуск v1.9 от 26 декабря 2026 года
 
 ---
 
@@ -164,9 +166,13 @@ npm run demo:eval      # Уилсон, Макнемар, bootstrap, каппа, 
 
 ## Сборка PDF
 
-Нужны pandoc, poppler-utils (команды `pdftotext` и `pdffonts`) и Google Chrome; на Linux и Windows путь к Chrome задаётся переменной `CHROME_PATH`. Команда `npm run build` пересчитывает числа, подставляет их в главы из `chapters/`, печатает PDF в `out/` и проверяет результат: заголовки на своих страницах, шрифты встроены, неподставленных значений нет. Настройки книги лежат в `book.json`, вёрстка в `build/style.css`.
+Для сборки нужны Node.js 24, Pandoc, Poppler (`pdftotext` и `pdffonts`) и Python с PyMuPDF 2.2. Укажите путь к интерпретатору в `BOOK_PYTHON`. Главы лежат в `chapters/`, исходник предисловия в [foreword.md](build/pagination/foreword.md).
 
-В `out/` лежит рабочая сборка. Читательский PDF в `book/` проходит отдельную художественную вёрстку. После сверки двух версий запишите в `book/edition.json` отпечаток с последней страницы рабочей сборки и SHA-256 читательского файла. Команда `npm run build -- --check` проверяет обе суммы. Та же проверка работает в CI.
+- `npm run build` пересчитывает числа, подставляет их в главы и проверяет переносы в рабочем PDF.
+- `npm run build:edition` собирает в `out/` читательский PDF (`Agents-first.pdf`), мобильную книгу (`Agents-mobile.html`) и обложку (`Agents-cover.jpg`). В репозитории полная книга хранится как `book/Inzheneria_agentov.pdf`.
+- `npm run build -- --check` собирает контрольный PDF через Chrome и сверяет отпечаток его исходников и SHA-256 читательского PDF с `book/edition.json`. На Linux и Windows задайте `CHROME_PATH`. Эту проверку выполняет и CI.
+
+Перед выпуском сопоставьте обе сборки по содержанию. Проверьте оглавление, номера страниц, ссылки и примеры в читательском файле. Затем обновите `book/` и обе суммы в `edition.json`. Тесты вёрстки запускаются командой `"$BOOK_PYTHON" -B -m unittest discover -s build/pagination -p 'test_*.py'`.
 
 ## Нашли ошибку?
 

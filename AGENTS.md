@@ -11,7 +11,9 @@
 ```bash
 npm test          # тесты; их число должно совпадать со счётчиком в README
 npm run numbers   # build/numbers.json, детерминирован
-npm run build     # PDF в out/, нужны pandoc + poppler-utils + Chrome (CHROME_PATH)
+npm run build     # рабочий PDF, нужны Pandoc, Poppler и Python с PyMuPDF 2.2 (BOOK_PYTHON)
+npm run build:edition   # читательский PDF, HTML и обложка
+npm run build -- --check   # контрольная сборка через Chrome и сверка book/edition.json
 ```
 
 ## Правила правок
